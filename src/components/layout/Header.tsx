@@ -21,7 +21,7 @@ import ThemeToggle from "@/components/ui/ThemeToggle";
 
 const navSteps = [
   { href: "/fondements", label: "La Méthode" },
-  { href: "/recherche", label: "Science & Khalifa" },
+  { href: "/a-propos", label: "Le Fondateur" },
   { href: "/offres", label: "Accompagnement" },
   { href: "/livres", label: "Les Livres" },
   { href: "/prix", label: "Tarifs" },
@@ -80,7 +80,7 @@ export default function Header() {
                 href={step.href}
                 className={`relative text-[12px] xl:text-[12.5px] tracking-wider uppercase transition-colors duration-200 py-1 font-heading whitespace-nowrap ${
                   isActive
-                    ? "text-[#B88E3E] dark:text-[#D4A853] font-bold"
+                    ? "text-[#087B53] dark:text-[#E2BA6E] font-bold"
                     : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] font-medium"
                 }`}
               >
@@ -88,7 +88,7 @@ export default function Header() {
                 {isActive && (
                   <motion.div
                     layoutId="activeNavStep"
-                    className="absolute -bottom-1 left-0 right-0 h-[2px] bg-[#B88E3E] dark:bg-[#D4A853]"
+                    className="absolute -bottom-1 left-0 right-0 h-[2px] bg-[#087B53] dark:bg-[#E2BA6E]"
                     transition={{ type: "spring", stiffness: 380, damping: 30 }}
                   />
                 )}
@@ -103,15 +103,15 @@ export default function Header() {
 
           <Link
             href="/rendez-vous"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[var(--border)] bg-[var(--surface)] hover:border-[#B88E3E] dark:hover:border-[#D4A853] text-[var(--text-primary)] text-[11px] xl:text-[11.5px] font-heading font-semibold uppercase tracking-wider transition-all duration-300 shadow-sm"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[var(--border)] bg-[var(--surface)] hover:border-[#087B53] text-[var(--text-primary)] text-[11px] xl:text-[11.5px] font-heading font-semibold uppercase tracking-wider transition-all duration-300 shadow-sm"
           >
-            <span className="w-2 h-2 rounded-full bg-[#B88E3E] dark:bg-[#D4A853] animate-pulse" />
+            <span className="w-2 h-2 rounded-full bg-[#087B53] dark:bg-[#E2BA6E] animate-pulse" />
             <span>Prendre RDV</span>
           </Link>
 
           <Link
             href="/audit"
-            className="group relative inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#B88E3E] hover:bg-[#8C6214] dark:bg-[#D4A853] dark:hover:bg-[#E8C468] text-[#0A1128] text-[11px] font-heading font-bold uppercase tracking-wider transition-all duration-300 shadow-[0_4px_15px_rgba(184,142,62,0.25)] hover:-translate-y-0.5 active:translate-y-0 whitespace-nowrap"
+            className="group relative inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#087B53] hover:bg-[#065F41] text-white dark:bg-[#E2BA6E] dark:hover:bg-[#F3D28A] dark:text-[#0A1128] text-[11px] font-heading font-bold uppercase tracking-wider transition-all duration-300 shadow-sm hover:-translate-y-0.5 active:translate-y-0 whitespace-nowrap"
           >
             <span>Audit Gratuit</span>
             <ArrowIcon className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
@@ -174,7 +174,7 @@ export default function Header() {
                     onClick={() => setMobileMenuOpen(false)}
                     className={`py-2.5 px-3.5 rounded-xl transition-all ${
                       isActive
-                        ? "bg-[#B88E3E]/15 text-[#B88E3E] dark:text-[#D4A853] font-bold"
+                        ? "bg-[#087B53]/15 text-[#087B53] dark:text-[#E2BA6E] font-bold"
                         : "text-[var(--text-secondary)] hover:bg-[var(--surface)] hover:text-[var(--text-primary)]"
                     }`}
                   >
@@ -188,14 +188,14 @@ export default function Header() {
               <Link
                 href="/rendez-vous"
                 onClick={() => setMobileMenuOpen(false)}
-                className="w-full py-3.5 rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--text-primary)] text-center text-xs font-heading font-semibold uppercase tracking-wider shadow-sm hover:border-[#B88E3E]"
+                className="w-full py-3.5 rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--text-primary)] text-center text-xs font-heading font-semibold uppercase tracking-wider shadow-sm hover:border-[#087B53]"
               >
                 Prendre Rendez-vous
               </Link>
               <Link
                 href="/audit"
                 onClick={() => setMobileMenuOpen(false)}
-                className="w-full py-3.5 rounded-full bg-[#B88E3E] dark:bg-[#D4A853] text-[#0A1128] text-center text-xs font-heading font-bold uppercase tracking-wider shadow-md"
+                className="w-full py-3.5 rounded-full bg-[#087B53] hover:bg-[#065F41] text-white dark:bg-[#E2BA6E] dark:hover:bg-[#F3D28A] dark:text-[#0A1128] text-center text-xs font-heading font-bold uppercase tracking-wider shadow-md"
               >
                 Passer l&apos;Audit Gratuit →
               </Link>
