@@ -1,85 +1,8 @@
 "use client";
 
-import { motion } from "framer-motion";
 import Link from "next/link";
 import ArrowIcon from "@/components/ui/ArrowIcon";
-
-// ══════════════════════════════════════════════════════════════════════════════
-// LA MÉTHODOLOGIE OFFICIELLE C.O.M.E.S. (PROPRIÉTÉ DU CABINET BLF)
-// Clarifier • Organiser • Maîtriser • Énergiser • Stabiliser (Exclusif 9M)
-// ══════════════════════════════════════════════════════════════════════════════
-const COMES_PILLARS = [
-  {
-    letter: "C",
-    num: "01",
-    name: "Clarifier",
-    tag: "COGNITION & ATTENTION",
-    subtitle: "Cartographier les sources de surcharge avant d'agir et désengorger la mémoire de travail.",
-    diagnostic:
-      "Sans diagnostic rigoureux, toute intervention reste superficielle. La surcharge cognitive accumulée par les micro-décisions, l'entropie administrative et les sollicitations numériques désordonnées sature la mémoire de travail et dissout la volonté.",
-    reponse:
-      "Cartographie cognitive complète à 360° : questionnaire propriétaire, identification précise des points de friction mentale, fermeture des boucles décisionnelles ouvertes et clarification chirurgicale des priorités réelles.",
-    livrable: "Cartographie cognitive complète sous 72 h + matrice des priorités souveraines.",
-    deploiement: "Niveaux 1 (30J), 2 (3M) & 3 (9M)",
-    metric: "+62% de bande passante libérée",
-  },
-  {
-    letter: "O",
-    num: "02",
-    name: "Organiser",
-    tag: "ARCHITECTURE SPATIALE & TEMPORELLE",
-    subtitle: "Restructurer les flux, l'environnement (Tahara 360°) et sanctuariser l'agenda autour de la Salât.",
-    diagnostic:
-      "L'encombrement physique de l'habitat et la désorganisation de l'agenda sabotent directement la clarté d'esprit et le recueillement. L'éparpillement spatial et les urgences subies transforment la prière en contrainte stressante plutôt qu'en sanctuaire.",
-    reponse:
-      "L'Architecture de la Tahara 360° : optimisation ergonomique de votre sanctuaire de prière et de votre espace de travail, sanctuarisation de plages de concentration profonde et réalignement invariable du rythme quotidien autour des 5 prières sacrées.",
-    livrable: "Plan d'organisation spatiale et temporelle sur-mesure + calendrier sanctuarisé.",
-    deploiement: "Niveaux 1 (30J), 2 (3M) & 3 (9M)",
-    metric: "5 prières à l'heure sanctuarisées",
-  },
-  {
-    letter: "M",
-    num: "03",
-    name: "Maîtriser",
-    tag: "MÉTACOGNITION & DISCIPLINE DU NAFS",
-    subtitle: "Dompter les automatismes, éradiquer la procrastination (At-Taswîf) et maîtriser l'attention numérique.",
-    diagnostic:
-      "Le multitâche compulsif, la sur-stimulation algorithmique et le report systématique (At-Taswîf) créent une boucle de dépendance dopaminergique. Cette érosion de la volonté installe un sentiment toxique de culpabilité et d'impuissance.",
-    reponse:
-      "Formation pratique aux mécanismes cérébraux et discipline du Nafs : barrières infranchissables contre les distractions, protocoles de filtrage numérique radical et techniques d'exécution immédiate pour transformer l'intention en acte souverain.",
-    livrable: "Guide personnel de maîtrise métacognitive + protocoles d'immunité attentionnelle.",
-    deploiement: "Niveaux 2 (3M) & 3 (9M)",
-    metric: "Rupture définitive avec At-Taswîf",
-  },
-  {
-    letter: "E",
-    num: "04",
-    name: "Énergiser",
-    tag: "SOMATIQUE & SYSTÈME NERVEUX",
-    subtitle: "Réguler le tonus vagal, faire chuter le cortisol et restaurer la vitalité somatique pour habiter le Khuchu'.",
-    diagnostic:
-      "La volonté sans énergie physiologique s'effondre inévitablement. Le manque de récupération, le stress chronique en mode survie et la respiration superficielle transforment l'adoration en une suite de gestes mécaniques vidés de présence du cœur.",
-    reponse:
-      "Restauration somatique et métabolique : décompression posturale, synchronisation respiratoire pour stimuler le nerf vague, optimisation des rythmes du sommeil et rééducation de la vitalité pour habiter une présence vivante devant le Créateur.",
-    livrable: "Programme d'énergisation somatique sur 8 semaines adapté aux contraintes réelles.",
-    deploiement: "Niveaux 2 (3M) & 3 (9M)",
-    metric: "-40% de cortisol dès 7 jours",
-  },
-  {
-    letter: "S",
-    num: "05",
-    name: "Stabiliser",
-    tag: "ISTIQAMA & SOUVERAINETÉ (EXCLUSIF MISSION 9 MOIS)",
-    subtitle: "Ancrer les nouvelles pratiques dans la durée pour forger une constance inébranlable.",
-    diagnostic:
-      "Tout changement temporaire sans ancrage systémique finit par régresser. Sans accompagnement dans le temps long, les vieilles habitudes et la charge mentale reprennent le dessus dès que survient une période d'épreuve ou de grande fatigue.",
-    reponse:
-      "Ce pilier est l'apanage exclusif du Mandat Khalifa sur 9 mois : ancrage définitif de l'Istiqama (constance durable), sanctuarisation pérenne des rituels, tableau de bord de suivi souverain et veille haute fidélité pour que la transformation devienne une seconde nature.",
-    livrable: "Tableau de bord de suivi souverain + revues mensuelles + veille continue.",
-    deploiement: "Exclusif Mission 9 Mois (Accompagnement Élite)",
-    metric: "100% de maintien & Istiqama inébranlable",
-  },
-];
+import ComesScrollytelling from "@/components/ui/ComesScrollytelling";
 
 // ══════════════════════════════════════════════════════════════════════════════
 // LES 8 LOIS DE LA RÉACTIVATION DE VIE & DE GOUVERNANCE (ISSU DU CONTRAT DU CABINET BLF)
@@ -180,88 +103,11 @@ export default function Fondements() {
       </section>
 
       {/* ═══════════════════════════════════════════════════════════════
-          SECTION 2 : LES 5 PILIERS DÉTAILLÉS DU PROTOCOLE C.O.M.E.S.
+          SECTION 2 : LES 5 PILIERS C.O.M.E.S. (SCROLLYTELLING PINNÉ DYNAMIQUE)
+          Au scroll : reste sur la section et fait défiler C -> O -> M -> E -> S
           ═══════════════════════════════════════════════════════════════ */}
-      <section className="py-20 sm:py-28 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-12 border-b border-[var(--border)]">
-        
-        <div className="mb-14 sm:mb-20">
-          <span className="text-[11px] font-mono uppercase tracking-[0.22em] text-[#087B53] dark:text-[#E2BA6E] font-bold">
-            LES 5 PILIERS D&apos;ACTION OPÉRATIONNELLE
-          </span>
-          <h2 className="font-heading font-extrabold text-2xl sm:text-4xl lg:text-5xl text-[var(--text-primary)] tracking-tight mt-2">
-            L&apos;Architecture Complète du Protocole C.O.M.E.S.
-          </h2>
-          <p className="mt-3 text-sm sm:text-base text-[var(--text-secondary)] max-w-3xl leading-relaxed">
-            Chaque pilier s&apos;attaque à un niveau d&apos;entropie précis. La Salât est le sceau divin invariable qui unifie l&apos;ensemble, soutenu par une rigueur scientifique sans compromis.
-          </p>
-        </div>
-
-        {/* Cartes / Lignes des 5 Piliers C.O.M.E.S. */}
-        <div className="divide-y divide-[var(--border)] border-y border-[var(--border)]">
-          {COMES_PILLARS.map((p, idx) => (
-            <motion.article
-              key={p.letter}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-40px" }}
-              transition={{ duration: 0.5, delay: idx * 0.08 }}
-              className="py-12 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start group hover:bg-[var(--surface)]/40 transition-colors px-2 sm:px-6 rounded-2xl"
-            >
-              {/* COLONNE GAUCHE (LETTRE MONUMENTALE & TAG) */}
-              <div className="lg:col-span-3 space-y-2">
-                <div className="flex items-baseline gap-3">
-                  <span className="font-heading text-4xl sm:text-5xl font-black text-[#087B53] dark:text-[#E2BA6E]">
-                    {p.letter}
-                  </span>
-                  <span className="font-mono text-sm text-[var(--text-secondary)]">
-                    // {p.num}
-                  </span>
-                </div>
-                <span className="block text-[11px] font-mono uppercase tracking-[0.16em] text-[var(--text-secondary)] font-semibold">
-                  {p.tag}
-                </span>
-                <span className="inline-block mt-2 px-3 py-1 rounded-full bg-[#087B53]/10 text-[#087B53] dark:text-[#34D399] text-[10px] font-mono font-bold">
-                  {p.metric}
-                </span>
-                <div className="text-[10px] font-mono text-[var(--text-secondary)] pt-1">
-                  Déploiement : <strong className="text-[var(--text-primary)]">{p.deploiement}</strong>
-                </div>
-              </div>
-
-              {/* COLONNE CENTRALE (NOM & SOUS-TITRE) */}
-              <div className="lg:col-span-4 space-y-2">
-                <h3 className="font-heading font-extrabold text-2xl sm:text-3xl text-[var(--text-primary)] group-hover:text-[#087B53] dark:group-hover:text-[#E2BA6E] transition-colors leading-tight">
-                  {p.name}
-                </h3>
-                <p className="text-sm font-sans text-[var(--text-primary)] dark:text-[#E2BA6E] font-medium leading-relaxed">
-                  {p.subtitle}
-                </p>
-              </div>
-
-              {/* COLONNE DROITE (DIAGNOSTIC & RÉPONSE D'INGÉNIERIE) */}
-              <div className="lg:col-span-5 space-y-4 text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed font-sans">
-                <div>
-                  <strong className="text-[var(--text-primary)] block font-semibold mb-1">
-                    Le Diagnostic Réel :
-                  </strong>
-                  <p>{p.diagnostic}</p>
-                </div>
-                <div className="pt-2 border-t border-[var(--border)]">
-                  <strong className="text-[#087B53] dark:text-[#34D399] block font-semibold mb-1">
-                    La Réponse du Protocole :
-                  </strong>
-                  <p>{p.reponse}</p>
-                </div>
-                <div className="pt-2 border-t border-[var(--border)] font-mono text-[11px] text-[var(--text-primary)]">
-                  <span className="text-[#087B53] dark:text-[#E2BA6E] font-bold">Livrable : </span>
-                  {p.livrable}
-                </div>
-              </div>
-
-            </motion.article>
-          ))}
-        </div>
-
+      <section className="border-b border-[var(--border)] overflow-hidden">
+        <ComesScrollytelling />
       </section>
 
       {/* ═══════════════════════════════════════════════════════════════
