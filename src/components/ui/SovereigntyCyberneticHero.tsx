@@ -2,8 +2,7 @@
 
 import Link from "next/link";
 import ArrowIcon from "@/components/ui/ArrowIcon";
-import HeroVerseCard from "@/components/ui/HeroVerseCard";
-import ShowcaseStage from "@/components/ui/ShowcaseStage";
+import FullBleedCinematicHero from "@/components/ui/FullBleedCinematicHero";
 import TransformationSlider from "@/components/ui/TransformationSlider";
 import EditorialBentoGrid from "@/components/ui/EditorialBentoGrid";
 import AgendaDoctolib from "@/components/ui/AgendaDoctolib";
@@ -13,73 +12,9 @@ export default function SovereigntyCyberneticHero() {
     <div className="relative w-full bg-[var(--bg)] text-[var(--text-primary)] transition-colors duration-280">
 
       {/* ═══════════════════════════════════════════════════════════════════
-          SECTION 1 : HERO ÉDITORIAL AVEC LE VERSET SACRÉ D'AL-HADÎD (57:16)
+          SECTION 1 : HERO PLEINE LARGEUR CINÉMATIQUE AVEC LE VERSET SACRÉ (57:16)
           ═══════════════════════════════════════════════════════════════════ */}
-      <section className="relative w-full border-b border-[var(--border)] overflow-hidden py-12 sm:py-16 lg:py-20">
-        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-12 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-            
-            {/* COLONNE GAUCHE (ÉDITORIALE & ACTIONS DIRECTES) */}
-            <div className="lg:col-span-7 flex flex-col items-start text-left">
-              
-              {/* Eyebrow Statutaire Joaillerie Épuré */}
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#087B53]/10 border border-[#087B53]/25 text-[#087B53] dark:text-[#34D399] mb-5 sm:mb-6">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#087B53] dark:bg-[#34D399] animate-pulse" />
-                <span className="font-mono text-[11px] font-bold uppercase tracking-[0.16em]">
-                  Cabinet BLF • Mounir Byar
-                </span>
-              </div>
-
-              {/* Titre Principal H1 */}
-              <h1 
-                style={{ textWrap: "balance" }}
-                className="font-heading font-extrabold text-3xl sm:text-5xl lg:text-[3.5rem] text-[var(--text-primary)] tracking-[-0.03em] leading-[1.08]"
-              >
-                L&apos;Ingénierie de la Souveraineté.
-                <span className="block mt-2 font-serif italic font-normal text-[#087B53] dark:text-[#E2BA6E] text-2xl sm:text-4xl lg:text-[3.15rem] leading-[1.12]">
-                  Le Retour au Khalifa par la Maîtrise de Soi.
-                </span>
-              </h1>
-
-              {/* Pitch épuré et aéré sans surcharge cognitive */}
-              <p className="mt-5 text-base sm:text-lg text-[var(--text-secondary)] font-sans leading-relaxed max-w-lg font-normal">
-                Sortez du chaos mental et de la dispersion. Réalignez l&apos;esprit, le corps et le temps autour du pivot sacré de la Salât.
-              </p>
-
-              {/* Deux Boutons Majeurs Mobile-First */}
-              <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 w-full sm:w-auto">
-                <Link
-                  href="/rendez-vous"
-                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 sm:py-4 rounded-full bg-[#087B53] hover:bg-[#065F41] text-white dark:bg-[#E2BA6E] dark:hover:bg-[#F3D28A] dark:text-[#0A1128] text-xs sm:text-sm font-heading font-bold uppercase tracking-wider transition-all shadow-md active:scale-95 text-center"
-                >
-                  <span className="w-2 h-2 rounded-full bg-white dark:bg-[#0A1128] animate-pulse" />
-                  <span>Prendre Rendez-vous</span>
-                </Link>
-
-                <Link
-                  href="/audit"
-                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 sm:py-4 rounded-full bg-[var(--surface)] hover:bg-[var(--surface-elevated)] text-[var(--text-primary)] border border-[var(--border)] hover:border-[#087B53] text-xs sm:text-sm font-heading font-bold uppercase tracking-wider transition-all shadow-xs active:scale-95 text-center"
-                >
-                  <span>Passer l&apos;Audit Gratuit</span>
-                  <ArrowIcon className="w-3.5 h-3.5" />
-                </Link>
-              </div>
-
-            </div>
-
-            {/* COLONNE DROITE : VERSET SACRÉ SOURATE AL-HADÎD 57:16 */}
-            <div className="lg:col-span-5 flex justify-center">
-              <HeroVerseCard />
-            </div>
-
-          </div>
-        </div>
-      </section>
-
-      {/* ═══════════════════════════════════════════════════════════════════
-          SECTION 2 : PINNED SCROLLYTELLING SHOWCASE
-          ═══════════════════════════════════════════════════════════════════ */}
-      <ShowcaseStage />
+      <FullBleedCinematicHero />
 
       {/* ═══════════════════════════════════════════════════════════════════
           SECTION 3 : LE FIL CONDUCTEUR EN 3 ACTES (DYNAMIQUE & TACTILE)

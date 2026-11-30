@@ -22,8 +22,8 @@ export interface ShowcaseStageItem {
 
 const SHOWCASE_STAGES: ShowcaseStageItem[] = [
   {
-    src: "/images/instagram/photo_khalifa_sunrise.jpg",
-    alt: "Aurore alpine et contemplation des horizons",
+    src: "/images/sanctuaire/muslim_intellectual_mounir.jpg",
+    alt: "Intellectuel et ingénieur musulman en réflexion contemplative",
     tag: "01 // ARCHITECTURE COGNITIVE",
     title: "L'Éveil de la Lucidité",
     sub: "Restauration du cortex préfrontal et rupture avec le chaos mental quotidien.",
