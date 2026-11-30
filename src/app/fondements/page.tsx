@@ -82,9 +82,9 @@ const COMES_PILLARS = [
 ];
 
 // ══════════════════════════════════════════════════════════════════════════════
-// LES 8 PILIERS DE VIE & DE GOUVERNANCE (ISSU DU CONTRAT DU CABINET BLF)
+// LES 8 LOIS DE LA RÉACTIVATION DE VIE & DE GOUVERNANCE (ISSU DU CONTRAT DU CABINET BLF)
 // ══════════════════════════════════════════════════════════════════════════════
-const EIGHT_LIFE_PILLARS = [
+const EIGHT_LIFE_LAWS = [
   {
     num: "I",
     title: "Gouvernance Administrative & Logistique",
@@ -265,7 +265,7 @@ export default function Fondements() {
       </section>
 
       {/* ═══════════════════════════════════════════════════════════════
-          SECTION 3 : LES 8 PILIERS DE VIE & DE GOUVERNANCE
+          SECTION 3 : LES 8 LOIS DE LA RÉACTIVATION DE VIE & DE GOUVERNANCE
           ═══════════════════════════════════════════════════════════════ */}
       <section className="py-20 sm:py-28 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-12 border-b border-[var(--border)]">
         <div className="max-w-3xl mb-12 sm:mb-16">
@@ -273,15 +273,15 @@ export default function Fondements() {
             CADRE D&apos;APPLICATION // CONTRAT DE GOUVERNANCE DU CABINET BLF
           </span>
           <h2 className="font-heading font-extrabold text-3xl sm:text-4xl lg:text-5xl text-[var(--text-primary)] tracking-tight leading-tight mt-2">
-            Les 8 Piliers de la Réactivation de Vie.
+            Les 8 Lois de la Réactivation de Vie.
           </h2>
           <p className="mt-3 text-base text-[var(--text-secondary)] font-sans leading-relaxed">
-            La méthode C.O.M.E.S. n&apos;est pas une théorie abstraite. Elle s&apos;applique concrètement sur les 8 piliers fondamentaux de votre existence quotidienne pour éliminer toute friction entre votre intention et votre action.
+            La méthode C.O.M.E.S. n&apos;est pas une théorie abstraite. Elle s&apos;applique concrètement à travers les 8 lois fondamentales de votre existence quotidienne pour éliminer toute friction entre votre intention et votre action.
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {EIGHT_LIFE_PILLARS.map((pil) => (
+          {EIGHT_LIFE_LAWS.map((pil) => (
             <div
               key={pil.num}
               className="p-6 rounded-2xl bg-[var(--surface)] border border-[var(--border)] hover:border-[#087B53] dark:hover:border-[#E2BA6E] transition-all flex flex-col justify-between"
