@@ -22,16 +22,11 @@ export default function SovereigntyCyberneticHero() {
             {/* COLONNE GAUCHE (ÉDITORIALE & ACTIONS DIRECTES) */}
             <div className="lg:col-span-7 flex flex-col items-start text-left">
               
-              {/* Eyebrow Statutaire Joaillerie */}
-              <div className="flex flex-wrap items-center gap-2 mb-4 sm:mb-6">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#087B53]/10 border border-[#087B53]/25 text-[#087B53] dark:text-[#34D399]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#087B53] dark:bg-[#34D399] animate-pulse" />
-                  <span className="font-mono text-[10.5px] sm:text-[11.5px] font-bold uppercase tracking-[0.16em]">
-                    CABINET BLF // L&apos;INGÉNIERIE DE LA SOUVERAINETÉ
-                  </span>
-                </div>
-                <span className="text-[10.5px] font-mono uppercase tracking-[0.12em] text-[var(--text-secondary)] hidden sm:inline">
-                  PARIS // REIMS • PAR MOUNIR BYAR
+              {/* Eyebrow Statutaire Joaillerie Épuré */}
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#087B53]/10 border border-[#087B53]/25 text-[#087B53] dark:text-[#34D399] mb-5 sm:mb-6">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#087B53] dark:bg-[#34D399] animate-pulse" />
+                <span className="font-mono text-[11px] font-bold uppercase tracking-[0.16em]">
+                  Cabinet BLF • Mounir Byar
                 </span>
               </div>
 
@@ -40,15 +35,15 @@ export default function SovereigntyCyberneticHero() {
                 style={{ textWrap: "balance" }}
                 className="font-heading font-extrabold text-3xl sm:text-5xl lg:text-[3.5rem] text-[var(--text-primary)] tracking-[-0.03em] leading-[1.08]"
               >
-                L&apos;Ingénierie de la SouverainetÃ©.
+                L&apos;Ingénierie de la Souveraineté.
                 <span className="block mt-2 font-serif italic font-normal text-[#087B53] dark:text-[#E2BA6E] text-2xl sm:text-4xl lg:text-[3.15rem] leading-[1.12]">
                   Le Retour au Khalifa par la Maîtrise de Soi.
                 </span>
               </h1>
 
-              {/* Pitch sans surcharge cognitive */}
-              <p className="mt-5 text-sm sm:text-base lg:text-lg text-[var(--text-secondary)] font-sans leading-[1.65] max-w-xl font-normal">
-                Sortez du chaos mental, de l&apos;éparpillement et de la culpabilité. Réveillez la réflexion profonde, apaisez vos sensations et fortifiez une foi inébranlable (Yaqîn). La prière devient le pivot sacré d&apos;alignement neurobiologique et spirituel.
+              {/* Pitch épuré et aéré sans surcharge cognitive */}
+              <p className="mt-5 text-base sm:text-lg text-[var(--text-secondary)] font-sans leading-relaxed max-w-lg font-normal">
+                Sortez du chaos mental et de la dispersion. Réalignez l&apos;esprit, le corps et le temps autour du pivot sacré de la Salât.
               </p>
 
               {/* Deux Boutons Majeurs Mobile-First */}
@@ -68,22 +63,6 @@ export default function SovereigntyCyberneticHero() {
                   <span>Passer l&apos;Audit Gratuit</span>
                   <ArrowIcon className="w-3.5 h-3.5" />
                 </Link>
-              </div>
-
-              {/* Éléments de Réassurance Synthétiques */}
-              <div className="mt-6 flex flex-wrap items-center gap-y-2 gap-x-4 text-[11px] sm:text-xs font-mono text-[var(--text-secondary)]">
-                <div className="flex items-center gap-1.5">
-                  <span className="text-[#087B53] dark:text-[#34D399] font-bold">✓</span>
-                  <span>Séance Téléphone • Présentiel Domicile</span>
-                </div>
-                <div className="flex items-center gap-1.5">
-                  <span className="text-[#087B53] dark:text-[#34D399] font-bold">✓</span>
-                  <span>Alliance Neurosciences &amp; Révélation</span>
-                </div>
-                <div className="flex items-center gap-1.5">
-                  <span className="text-[#087B53] dark:text-[#34D399] font-bold">✓</span>
-                  <span>Zéro Culpabilisation • Protocole Sur-Mesure</span>
-                </div>
               </div>
 
             </div>
