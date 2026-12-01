@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *, .dark, .dark *));
 
 :root[data-theme='dark'] {
   /* Bleu Nuit Impérial & Or Royal (Inspiration Page Paiement) */
@@ -43,20 +44,20 @@
 
   /* Blanc Pur Minéral & Émeraude Souveraine (Mode Jour Épuré & Haute Joaillerie) */
   --bg: #FFFFFF;
-  --surface: #F8F9FA;
+  --surface: #F8FAFC;
   --surface-elevated: #FFFFFF;
   --text-primary: #0A1128;
-  --text-secondary: #4A5568;
-  --border: rgba(10, 17, 40, 0.09);
-  --border-strong: rgba(10, 17, 40, 0.18);
+  --text-secondary: #334155;
+  --border: rgba(10, 17, 40, 0.20);
+  --border-strong: rgba(10, 17, 40, 0.38);
   --accent: #087B53;
   --accent-hover: #065F41;
   --accent-text: #FFFFFF;
-  --gold: #854D0E;
-  --gold-hover: #713F12;
-  --glass-bg: rgba(255, 255, 255, 0.92);
-  --glass-border: rgba(10, 17, 40, 0.08);
-  --shadow-tinted: 0 16px 40px rgba(10, 17, 40, 0.06);
+  --gold: #087B53;
+  --gold-hover: #065F41;
+  --glass-bg: rgba(255, 255, 255, 0.95);
+  --glass-border: rgba(10, 17, 40, 0.16);
+  --shadow-tinted: 0 16px 40px rgba(10, 17, 40, 0.08);
 
   /* Fallback legacy variables */
   --bg-base: #FFFFFF;

@@ -45,9 +45,9 @@ export default function Header() {
         <Link 
           href="/" 
           onClick={() => setMobileMenuOpen(false)}
-          className="flex items-center gap-2.5 sm:gap-3.5 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B88E3E] rounded-full py-1 shrink min-w-0"
+          className="flex items-center gap-2.5 sm:gap-3.5 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#087B53] dark:focus-visible:ring-[#E2BA6E] rounded-full py-1 shrink min-w-0"
         >
-          <div className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-full overflow-hidden border border-[#B88E3E]/50 dark:border-[#D4A853]/60 bg-[var(--surface)] flex items-center justify-center shrink-0 shadow-[0_2px_10px_rgba(184,142,62,0.15)] group-hover:border-[#B88E3E] transition-all duration-300">
+          <div className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-full overflow-hidden border border-[#087B53]/40 dark:border-[#E2BA6E]/60 bg-[var(--surface)] flex items-center justify-center shrink-0 shadow-[0_2px_10px_rgba(8,123,83,0.12)] group-hover:border-[#087B53] dark:group-hover:border-[#E2BA6E] transition-all duration-300">
             <Image 
               src="/logo_blf.png" 
               alt="Logo Briser les Frontières" 
@@ -58,10 +58,10 @@ export default function Header() {
             />
           </div>
           <div className="flex flex-col min-w-0">
-            <span className="font-heading font-extrabold text-[11.5px] sm:text-[13.5px] tracking-[0.10em] sm:tracking-[0.14em] uppercase text-[var(--text-primary)] group-hover:text-[#B88E3E] dark:group-hover:text-[#D4A853] transition-colors leading-none truncate">
+            <span className="font-heading font-extrabold text-[11.5px] sm:text-[13.5px] tracking-[0.10em] sm:tracking-[0.14em] uppercase text-[var(--text-primary)] group-hover:text-[#087B53] dark:group-hover:text-[#E2BA6E] transition-colors leading-none truncate">
               BRISER LES FRONTIÈRES
             </span>
-            <span className="text-[8.5px] sm:text-[10px] font-mono tracking-[0.12em] sm:tracking-[0.18em] uppercase text-[#B88E3E] dark:text-[#D4A853] font-semibold leading-none mt-1 sm:mt-1.5 truncate">
+            <span className="text-[8.5px] sm:text-[10px] font-mono tracking-[0.12em] sm:tracking-[0.18em] uppercase text-[#087B53] dark:text-[#E2BA6E] font-bold leading-none mt-1 sm:mt-1.5 truncate">
               L&apos;Ingénierie de la Souveraineté
             </span>
           </div>

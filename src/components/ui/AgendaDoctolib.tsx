@@ -175,12 +175,12 @@ export default function AgendaDoctolib() {
           ÉTAPE 1 : SÉLECTION DE LA CONSULTATION (STYLE CAL.COM CARD)
           ═══════════════════════════════════════════════════════════════════ */}
       {screen === "select" && (
-        <div className="bg-[var(--surface-elevated)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+        <div className="bg-white dark:bg-[#0D1B2A] border-2 border-slate-300 dark:border-white/15 rounded-2xl p-6 sm:p-8 shadow-lg space-y-6">
           
           {/* Header Profil */}
-          <div className="flex items-center justify-between pb-6 border-b border-[var(--border)]">
+          <div className="flex items-center justify-between pb-6 border-b-2 border-slate-200 dark:border-white/10">
             <div className="flex items-center gap-3.5">
-              <div className="relative w-12 h-12 rounded-full overflow-hidden border border-[#087B53]/30 shrink-0 bg-[#0D1B2A] flex items-center justify-center font-heading font-extrabold text-[#E2BA6E] text-base select-none shadow-xs">
+              <div className="relative w-12 h-12 rounded-full overflow-hidden border-2 border-[#087B53]/40 shrink-0 bg-[#0D1B2A] flex items-center justify-center font-heading font-extrabold text-[#E2BA6E] text-base select-none shadow-xs">
                 {!imgError ? (
                   <Image
                     src="/images/portrait-mounir.jpg"
@@ -195,16 +195,16 @@ export default function AgendaDoctolib() {
                 )}
               </div>
               <div>
-                <h3 className="font-heading font-extrabold text-lg text-[var(--text-primary)]">
+                <h3 className="font-heading font-extrabold text-lg text-slate-900 dark:text-white">
                   Mounir Byar
                 </h3>
-                <p className="text-xs text-[var(--text-secondary)] font-sans">
+                <p className="text-xs text-slate-600 dark:text-slate-300 font-medium font-sans">
                   Cabinet Briser les Frontières • Ingénierie de la Souveraineté
                 </p>
               </div>
             </div>
 
-            <div className="hidden sm:inline-flex text-[11px] font-mono text-[#087B53] dark:text-[#34D399] bg-[#087B53]/10 px-3 py-1 rounded-full font-semibold border border-[#087B53]/20">
+            <div className="hidden sm:inline-flex text-[11px] font-mono text-[#087B53] dark:text-[#34D399] bg-[#087B53]/10 px-3.5 py-1.5 rounded-full font-bold border-2 border-[#087B53]/30">
               ✓ 0% Riba • Garantie de Sérieux
             </div>
           </div>
@@ -219,24 +219,24 @@ export default function AgendaDoctolib() {
                 setFormat("tel");
                 setScreen("calendar");
               }}
-              className="w-full p-5 sm:p-6 rounded-xl border border-[var(--border)] hover:border-[#087B53] dark:hover:border-[#E2BA6E] bg-[var(--surface)] hover:bg-[var(--surface-elevated)] transition-all cursor-pointer text-left group shadow-2xs hover:shadow-sm"
+              className="w-full p-5 sm:p-6 rounded-xl border-2 border-slate-300 dark:border-white/15 hover:border-[#087B53] dark:hover:border-[#E2BA6E] bg-slate-50 dark:bg-white/5 hover:bg-white dark:hover:bg-white/10 transition-all cursor-pointer text-left group shadow-xs hover:shadow-md"
             >
               <div className="flex items-center justify-between gap-3 mb-2">
-                <span className="font-heading font-bold text-base text-[var(--text-primary)] group-hover:text-[#087B53] transition-colors">
+                <span className="font-heading font-bold text-base text-slate-900 dark:text-white group-hover:text-[#087B53] dark:group-hover:text-[#E2BA6E] transition-colors">
                   Première consultation
                 </span>
-                <span className="text-sm font-heading font-bold text-[var(--text-secondary)] group-hover:text-[#087B53] transition-transform group-hover:translate-x-1">
+                <span className="text-base font-heading font-bold text-slate-500 group-hover:text-[#087B53] dark:group-hover:text-[#E2BA6E] transition-transform group-hover:translate-x-1">
                   →
                 </span>
               </div>
               
-              <p className="text-xs text-[var(--text-secondary)] font-sans leading-relaxed mb-4">
+              <p className="text-xs text-slate-700 dark:text-slate-300 font-sans leading-relaxed mb-4 font-medium">
                 Suite à de nombreux rendez-vous de première consultation non honorés, le paiement est maintenant demandé lors de la réservation afin de garantir votre niveau d&apos;engagement et de sérieux. Diagnostic d&apos;urgence et feuille de route.
               </p>
 
-              <div className="flex items-center gap-4 text-xs font-mono text-[var(--text-secondary)]">
+              <div className="flex items-center gap-4 text-xs font-mono text-slate-700 dark:text-slate-300 font-semibold">
                 <span className="flex items-center gap-1.5">⏱ 45m</span>
-                <span className="flex items-center gap-1.5 font-bold text-[#087B53] dark:text-[#E2BA6E]">💳 48,95 €</span>
+                <span className="flex items-center gap-1.5 font-extrabold text-[#087B53] dark:text-[#E2BA6E] text-sm">💳 48,95 €</span>
                 <span className="flex items-center gap-1.5 hidden sm:inline-flex">📹 Téléphone / Meet</span>
               </div>
             </button>
@@ -248,38 +248,38 @@ export default function AgendaDoctolib() {
                 setFormat("presentiel");
                 setScreen("calendar");
               }}
-              className="w-full p-5 sm:p-6 rounded-xl border border-[var(--border)] hover:border-[#087B53] dark:hover:border-[#E2BA6E] bg-[var(--surface)] hover:bg-[var(--surface-elevated)] transition-all cursor-pointer text-left group shadow-2xs hover:shadow-sm"
+              className="w-full p-5 sm:p-6 rounded-xl border-2 border-slate-300 dark:border-white/15 hover:border-[#087B53] dark:hover:border-[#E2BA6E] bg-slate-50 dark:bg-white/5 hover:bg-white dark:hover:bg-white/10 transition-all cursor-pointer text-left group shadow-xs hover:shadow-md"
             >
               <div className="flex items-center justify-between gap-3 mb-2">
                 <div className="flex items-center gap-2">
-                  <span className="font-heading font-bold text-base text-[var(--text-primary)] group-hover:text-[#087B53] transition-colors">
+                  <span className="font-heading font-bold text-base text-slate-900 dark:text-white group-hover:text-[#087B53] dark:group-hover:text-[#E2BA6E] transition-colors">
                     Consultation &amp; Audit In Situ à Domicile
                   </span>
                   <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#087B53] dark:text-[#34D399] bg-[#087B53]/10 px-2 py-0.5 rounded-full">
                     Présentiel
                   </span>
                 </div>
-                <span className="text-sm font-heading font-bold text-[var(--text-secondary)] group-hover:text-[#087B53] transition-transform group-hover:translate-x-1">
+                <span className="text-base font-heading font-bold text-slate-500 group-hover:text-[#087B53] dark:group-hover:text-[#E2BA6E] transition-transform group-hover:translate-x-1">
                   →
                 </span>
               </div>
               
-              <p className="text-xs text-[var(--text-secondary)] font-sans leading-relaxed mb-4">
+              <p className="text-xs text-slate-700 dark:text-slate-300 font-sans leading-relaxed mb-4 font-medium">
                 Mounir Byar se déplace personnellement à votre domicile (1h15). Sanctuarisation Tahara 360° du lieu de prière, audit d&apos;habitat et diagnostic complet des 8 piliers.
               </p>
 
-              <div className="flex items-center gap-4 text-xs font-mono text-[var(--text-secondary)]">
+              <div className="flex items-center gap-4 text-xs font-mono text-slate-700 dark:text-slate-300 font-semibold">
                 <span className="flex items-center gap-1.5">⏱ 1h 15m</span>
-                <span className="flex items-center gap-1.5 font-bold text-[#087B53] dark:text-[#E2BA6E]">💳 96,45 €</span>
-                <span className="flex items-center gap-1.5 hidden sm:inline-flex">🏠 À votre domicile</span>
+                <span className="flex items-center gap-1.5 font-extrabold text-[#087B53] dark:text-[#E2BA6E] text-sm">💳 96,45 €</span>
+                <span className="flex items-center gap-1.5 hidden sm:inline-flex">🏡 À votre domicile</span>
               </div>
             </button>
 
           </div>
 
           {/* Watermark Cal.com */}
-          <div className="pt-3 border-t border-[var(--border)] text-center">
-            <span className="font-heading font-extrabold text-xs text-[var(--text-secondary)] opacity-50 tracking-wider">
+          <div className="pt-3 border-t-2 border-slate-200 dark:border-white/10 text-center">
+            <span className="font-heading font-extrabold text-xs text-slate-400 dark:text-slate-500 tracking-wider">
               Cal.com
             </span>
           </div>
@@ -291,24 +291,24 @@ export default function AgendaDoctolib() {
           ÉTAPE 2 : CALENDRIER & CRÉNEAUX 3 COLONNES SANS SCROLL
           ═══════════════════════════════════════════════════════════════════ */}
       {screen === "calendar" && (
-        <div className="bg-[var(--surface-elevated)] border border-[var(--border)] rounded-2xl shadow-sm overflow-hidden">
+        <div className="bg-white dark:bg-[#0D1B2A] border-2 border-slate-300 dark:border-white/15 rounded-2xl shadow-lg overflow-hidden">
           
-          <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-[var(--border)]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-slate-200 dark:divide-white/10">
             
             {/* COLONNE GAUCHE (DÉTAILS + BOUTON RETOUR) */}
-            <div className="lg:col-span-4 p-6 sm:p-7 flex flex-col justify-between space-y-6 bg-[var(--surface)]/20">
+            <div className="lg:col-span-4 p-6 sm:p-7 flex flex-col justify-between space-y-6 bg-slate-50/70 dark:bg-white/[0.02]">
               <div>
                 <button
                   type="button"
                   onClick={() => setScreen("select")}
-                  className="inline-flex items-center gap-1.5 text-xs font-heading font-bold text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors mb-4 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 text-xs font-heading font-bold text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors mb-4 cursor-pointer"
                 >
                   <span>←</span>
                   <span>Changer de formule</span>
                 </button>
 
                 <div className="flex items-center gap-3 mb-3">
-                  <div className="relative w-10 h-10 rounded-full overflow-hidden border border-[#087B53]/30 shrink-0 bg-[#0D1B2A] flex items-center justify-center font-heading font-bold text-[#E2BA6E] text-sm select-none">
+                  <div className="relative w-10 h-10 rounded-full overflow-hidden border-2 border-[#087B53]/40 shrink-0 bg-[#0D1B2A] flex items-center justify-center font-heading font-bold text-[#E2BA6E] text-sm select-none">
                     {!imgError ? (
                       <Image
                         src="/images/portrait-mounir.jpg"
@@ -322,24 +322,24 @@ export default function AgendaDoctolib() {
                     )}
                   </div>
                   <div>
-                    <span className="text-[11px] text-[var(--text-secondary)] block font-sans">
+                    <span className="text-[11px] text-slate-600 dark:text-slate-400 block font-sans font-medium">
                       Mounir Byar
                     </span>
-                    <h4 className="font-heading font-extrabold text-base text-[var(--text-primary)] leading-tight">
+                    <h4 className="font-heading font-extrabold text-base text-slate-900 dark:text-white leading-tight">
                       {eventTitle}
                     </h4>
                   </div>
                 </div>
 
                 {/* Infos d'engagement condensées */}
-                <p className="text-[11px] text-[var(--text-secondary)] leading-relaxed font-sans mb-4">
+                <p className="text-[11px] text-slate-600 dark:text-slate-400 leading-relaxed font-sans mb-4 font-medium">
                   Garantie de sérieux : paiement demandé à la réservation. Annulation avec remboursement intégral jusqu&apos;à 24h avant l&apos;entretien.
                 </p>
 
-                <div className="space-y-2.5 text-xs font-sans text-[var(--text-secondary)] pt-3 border-t border-[var(--border)]">
+                <div className="space-y-2.5 text-xs font-sans text-slate-700 dark:text-slate-300 pt-3 border-t-2 border-slate-200 dark:border-white/10 font-medium">
                   <div className="flex items-center gap-2.5">
                     <span>⏱</span>
-                    <span className="font-medium text-[var(--text-primary)]">{durationLabel}</span>
+                    <span className="font-bold text-slate-900 dark:text-white">{durationLabel}</span>
                   </div>
                   <div className="flex items-center gap-2.5">
                     <span>📹</span>
@@ -347,7 +347,7 @@ export default function AgendaDoctolib() {
                   </div>
                   <div className="flex items-center gap-2.5">
                     <span>💳</span>
-                    <span className="font-mono font-bold text-[#087B53] dark:text-[#E2BA6E]">{priceFormatted}</span>
+                    <span className="font-mono font-extrabold text-[#087B53] dark:text-[#E2BA6E] text-sm">{priceFormatted}</span>
                   </div>
                   <div className="flex items-center gap-2.5">
                     <span>🌐</span>
@@ -357,11 +357,11 @@ export default function AgendaDoctolib() {
               </div>
 
               {/* Rareté discrète */}
-              <div className="pt-3 border-t border-[var(--border)] text-[10.5px] font-mono text-[var(--text-secondary)]">
-                <span className="text-[#087B53] dark:text-[#34D399] font-bold">
+              <div className="pt-3 border-t-2 border-slate-200 dark:border-white/10 text-[10.5px] font-mono text-slate-600 dark:text-slate-400 font-semibold">
+                <span className="text-[#087B53] dark:text-[#34D399] font-extrabold">
                   ● {currentMonth.fillRate >= 70 ? "Forte affluence (~73% complet)" : "Créneaux ouverts"}
                 </span>
-                <span className="block mt-0.5 opacity-75 capitalize">
+                <span className="block mt-0.5 opacity-80 capitalize">
                   {currentMonth.label}
                 </span>
               </div>
@@ -370,7 +370,7 @@ export default function AgendaDoctolib() {
             {/* COLONNE CENTRALE (GRILLE DU MOIS) */}
             <div className="lg:col-span-5 p-6 sm:p-7 space-y-4">
               <div className="flex items-center justify-between">
-                <h4 className="font-heading font-extrabold text-base text-[var(--text-primary)] capitalize">
+                <h4 className="font-heading font-extrabold text-base text-slate-900 dark:text-white capitalize">
                   {currentMonth.label}
                 </h4>
 
@@ -384,7 +384,7 @@ export default function AgendaDoctolib() {
                       }
                     }}
                     disabled={monthIndex === 0}
-                    className="w-8 h-8 rounded-lg border border-[var(--border)] flex items-center justify-center text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--text-primary)] disabled:opacity-30 cursor-pointer"
+                    className="w-8 h-8 rounded-lg border-2 border-slate-300 dark:border-white/20 bg-white dark:bg-zinc-800 flex items-center justify-center text-xs font-bold text-slate-800 dark:text-white hover:bg-slate-100 dark:hover:bg-zinc-700 disabled:opacity-30 cursor-pointer shadow-xs"
                     aria-label="Mois précédent"
                   >
                     ‹
@@ -398,7 +398,7 @@ export default function AgendaDoctolib() {
                       }
                     }}
                     disabled={monthIndex >= MONTHS_DATA.length - 1}
-                    className="w-8 h-8 rounded-lg border border-[var(--border)] flex items-center justify-center text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--text-primary)] disabled:opacity-30 cursor-pointer"
+                    className="w-8 h-8 rounded-lg border-2 border-slate-300 dark:border-white/20 bg-white dark:bg-zinc-800 flex items-center justify-center text-xs font-bold text-slate-800 dark:text-white hover:bg-slate-100 dark:hover:bg-zinc-700 disabled:opacity-30 cursor-pointer shadow-xs"
                     aria-label="Mois suivant"
                   >
                     ›
@@ -411,7 +411,7 @@ export default function AgendaDoctolib() {
                 {dayNamesShort.map((dName) => (
                   <span
                     key={dName}
-                    className="text-[10px] font-mono font-bold text-[var(--text-secondary)] uppercase tracking-wider py-1"
+                    className="text-[10px] font-mono font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider py-1"
                   >
                     {dName}
                   </span>
@@ -433,7 +433,7 @@ export default function AgendaDoctolib() {
                     return (
                       <div
                         key={dayNum}
-                        className="h-9 flex items-center justify-center text-xs font-sans text-[var(--text-secondary)]/30 select-none"
+                        className="h-9 flex items-center justify-center text-xs font-sans text-slate-300 dark:text-zinc-600 font-medium select-none"
                       >
                         {dayNum}
                       </div>
@@ -445,10 +445,10 @@ export default function AgendaDoctolib() {
                       key={dayNum}
                       type="button"
                       onClick={() => setSelectedDay(dayNum)}
-                      className={`h-9 w-full rounded-xl text-xs font-sans font-semibold transition-all flex items-center justify-center cursor-pointer ${
+                      className={`h-9 w-full rounded-xl text-xs font-sans font-bold transition-all flex items-center justify-center cursor-pointer ${
                         isSelected
-                          ? "bg-[#C25E5E] text-white font-bold shadow-sm"
-                          : "bg-stone-100 hover:bg-stone-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-stone-900 dark:text-zinc-100"
+                          ? "bg-[#087B53] text-white font-extrabold shadow-md ring-2 ring-[#087B53]/40"
+                          : "bg-slate-100 hover:bg-emerald-50 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-slate-900 dark:text-zinc-100 font-bold border-2 border-slate-200 dark:border-zinc-700"
                       }`}
                     >
                       {dayNum}
@@ -457,25 +457,25 @@ export default function AgendaDoctolib() {
                 })}
               </div>
 
-              <div className="pt-2 border-t border-[var(--border)] flex items-center justify-between text-[10px] font-mono text-[var(--text-secondary)]">
+              <div className="pt-2 border-t-2 border-slate-200 dark:border-white/10 flex items-center justify-between text-[10.5px] font-mono text-slate-700 dark:text-slate-300 font-semibold">
                 <span>● Ouverts</span>
-                <span className="text-[#C25E5E] font-bold">● Sélectionné</span>
+                <span className="text-[#087B53] dark:text-[#34D399] font-extrabold">● Sélectionné</span>
               </div>
             </div>
 
             {/* COLONNE DROITE (CRÉNEAUX HORAIRES) */}
-            <div className="lg:col-span-3 p-6 sm:p-7 space-y-3.5 bg-[var(--surface)]/20">
-              <div className="flex items-center justify-between pb-2 border-b border-[var(--border)]">
-                <span className="font-heading font-extrabold text-xs sm:text-sm text-[var(--text-primary)] capitalize">
+            <div className="lg:col-span-3 p-6 sm:p-7 space-y-3.5 bg-slate-50/40 dark:bg-white/[0.02]">
+              <div className="flex items-center justify-between pb-2 border-b-2 border-slate-200 dark:border-white/10">
+                <span className="font-heading font-extrabold text-xs sm:text-sm text-slate-900 dark:text-white capitalize">
                   {shortDayLabel}
                 </span>
 
-                <div className="inline-flex rounded-lg border border-[var(--border)] p-0.5 text-[9px] font-mono">
+                <div className="inline-flex rounded-lg border-2 border-slate-300 dark:border-white/20 p-0.5 text-[9px] font-mono">
                   <button
                     type="button"
                     onClick={() => setTimeFormat("12h")}
                     className={`px-1.5 py-0.5 rounded cursor-pointer ${
-                      timeFormat === "12h" ? "bg-[var(--surface-elevated)] font-bold text-[var(--text-primary)]" : "text-[var(--text-secondary)]"
+                      timeFormat === "12h" ? "bg-[#087B53] text-white font-bold" : "text-slate-700 dark:text-slate-300 font-semibold"
                     }`}
                   >
                     12h
@@ -484,7 +484,7 @@ export default function AgendaDoctolib() {
                     type="button"
                     onClick={() => setTimeFormat("24h")}
                     className={`px-1.5 py-0.5 rounded cursor-pointer ${
-                      timeFormat === "24h" ? "bg-[var(--surface-elevated)] font-bold text-[var(--text-primary)]" : "text-[var(--text-secondary)]"
+                      timeFormat === "24h" ? "bg-[#087B53] text-white font-bold" : "text-slate-700 dark:text-slate-300 font-semibold"
                     }`}
                   >
                     24h
@@ -493,13 +493,13 @@ export default function AgendaDoctolib() {
               </div>
 
               {isFriday && (
-                <div className="p-2 rounded-lg bg-amber-500/10 border border-amber-500/20 text-[10px] font-mono text-amber-800 dark:text-amber-300">
+                <div className="p-2.5 rounded-xl bg-amber-500/15 border-2 border-amber-500/30 text-[10.5px] font-mono text-amber-900 dark:text-amber-200 font-bold">
                   Vendredi : créneaux matin (Jumu&apos;ah après-midi).
                 </div>
               )}
 
               {/* Boutons de créneaux */}
-              <div className="space-y-1.5 max-h-[290px] overflow-y-auto pr-1">
+              <div className="space-y-2 max-h-[290px] overflow-y-auto pr-1">
                 {availableSlotsForDay.map((slot) => {
                   const isSlotActive = selectedSlot === slot;
                   return (
@@ -510,10 +510,10 @@ export default function AgendaDoctolib() {
                         setSelectedSlot(slot);
                         setScreen("form");
                       }}
-                      className={`w-full py-2.5 px-3 rounded-xl border text-center text-xs font-mono font-bold transition-all cursor-pointer ${
+                      className={`w-full py-2.5 px-3 rounded-xl border-2 text-center text-xs font-mono font-bold transition-all cursor-pointer ${
                         isSlotActive
-                          ? "border-[#087B53] dark:border-[#34D399] bg-[#087B53]/10 text-[#087B53] dark:text-[#34D399] shadow-xs"
-                          : "border-[var(--border)] bg-[var(--surface-elevated)] hover:border-[var(--text-primary)] text-[var(--text-primary)]"
+                          ? "border-[#087B53] bg-[#087B53] text-white shadow-sm"
+                          : "border-2 border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 hover:border-[#087B53] hover:bg-emerald-50/50 dark:hover:bg-zinc-700 text-slate-900 dark:text-white font-bold shadow-2xs"
                       }`}
                     >
                       {slot}
@@ -522,15 +522,15 @@ export default function AgendaDoctolib() {
                 })}
               </div>
 
-              <p className="text-[10px] text-center text-[var(--text-secondary)] font-mono pt-1">
+              <p className="text-[10.5px] text-center text-slate-600 dark:text-slate-400 font-mono font-medium pt-1">
                 Cliquez sur un horaire pour continuer →
               </p>
             </div>
 
           </div>
 
-          <div className="py-2.5 text-center border-t border-[var(--border)] bg-[var(--surface)]/40">
-            <span className="font-heading font-extrabold text-[11px] text-[var(--text-secondary)] opacity-50 tracking-wider">
+          <div className="py-2.5 text-center border-t-2 border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/[0.02]">
+            <span className="font-heading font-extrabold text-[11px] text-slate-400 dark:text-slate-500 tracking-wider">
               Cal.com
             </span>
           </div>
@@ -542,23 +542,23 @@ export default function AgendaDoctolib() {
           ÉTAPE 3 : FORMULAIRE DE COORDONNÉES 2 COLONNES SANS SCROLL
           ═══════════════════════════════════════════════════════════════════ */}
       {screen === "form" && (
-        <div className="bg-[var(--surface-elevated)] border border-[var(--border)] rounded-2xl shadow-sm overflow-hidden p-6 sm:p-8">
+        <div className="bg-white dark:bg-[#0D1B2A] border-2 border-slate-300 dark:border-white/15 rounded-2xl shadow-lg overflow-hidden p-6 sm:p-8">
           
-          <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-[var(--border)] gap-6 lg:gap-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-slate-200 dark:divide-white/10 gap-6 lg:gap-8">
             
             {/* RÉCAPITULATIF GAUCHE */}
             <div className="lg:col-span-5 space-y-5 pb-6 lg:pb-0">
               <button
                 type="button"
                 onClick={() => setScreen("calendar")}
-                className="inline-flex items-center gap-1.5 text-xs font-heading font-bold text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 text-xs font-heading font-bold text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer"
               >
                 <span>←</span>
                 <span>Changer la date ou l&apos;heure</span>
               </button>
 
               <div className="flex items-center gap-3">
-                <div className="relative w-11 h-11 rounded-full overflow-hidden border border-[#087B53]/30 shrink-0 bg-[#0D1B2A] flex items-center justify-center font-heading font-bold text-[#E2BA6E] text-sm select-none">
+                <div className="relative w-11 h-11 rounded-full overflow-hidden border-2 border-[#087B53]/40 shrink-0 bg-[#0D1B2A] flex items-center justify-center font-heading font-bold text-[#E2BA6E] text-sm select-none shadow-xs">
                   {!imgError ? (
                     <Image
                       src="/images/portrait-mounir.jpg"
@@ -572,45 +572,45 @@ export default function AgendaDoctolib() {
                   )}
                 </div>
                 <div>
-                  <span className="text-[11px] text-[var(--text-secondary)] block font-sans">
+                  <span className="text-[11px] text-slate-600 dark:text-slate-400 block font-sans font-medium">
                     Mounir Byar
                   </span>
-                  <h4 className="font-heading font-extrabold text-base text-[var(--text-primary)] leading-tight">
+                  <h4 className="font-heading font-extrabold text-base text-slate-900 dark:text-white leading-tight">
                     {eventTitle}
                   </h4>
                 </div>
               </div>
 
               {/* Récap visuel du rendez-vous */}
-              <div className="p-4 rounded-xl bg-[var(--surface)] border border-[var(--border)] space-y-2 text-xs font-sans">
-                <div className="flex items-center gap-2 font-bold text-[#C25E5E] capitalize">
+              <div className="p-5 rounded-2xl bg-slate-50 dark:bg-[#142238] border-2 border-slate-200 dark:border-white/10 space-y-2.5 text-xs font-sans shadow-xs">
+                <div className="flex items-center gap-2 font-extrabold text-[#087B53] dark:text-[#E2BA6E] capitalize text-sm">
                   <span>📅</span>
                   <span>{selectedDayFormatted}</span>
                 </div>
-                <div className="flex items-center gap-2 font-mono text-[var(--text-primary)]">
+                <div className="flex items-center gap-2 font-mono font-bold text-slate-900 dark:text-white">
                   <span>⏰</span>
                   <span>{selectedSlot} ({durationLabel})</span>
                 </div>
-                <div className="flex items-center gap-2 text-[var(--text-secondary)]">
+                <div className="flex items-center gap-2 text-slate-700 dark:text-slate-300 font-semibold">
                   <span>📹</span>
                   <span>{eventLocation}</span>
                 </div>
-                <div className="flex items-center gap-2 font-bold text-[#087B53] dark:text-[#E2BA6E] pt-1 border-t border-[var(--border)]">
+                <div className="flex items-center gap-2 font-extrabold text-[#087B53] dark:text-[#34D399] pt-2 border-t-2 border-slate-200 dark:border-white/10 text-sm">
                   <span>💳</span>
                   <span>{priceFormatted} (Paiement sécurisé)</span>
                 </div>
               </div>
 
-              <p className="text-[11px] text-[var(--text-secondary)] leading-relaxed">
+              <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed font-medium">
                 Vous recevrez 2 e-mails : un reçu bancaire immédiat, puis votre convocation personnalisée. Remboursement garanti en cas d&apos;annulation 24h avant.
               </p>
             </div>
 
             {/* FORMULAIRE DROITE */}
             <div className="lg:col-span-7 pt-6 lg:pt-0 pl-0 lg:pl-4">
-              <form onSubmit={handleProceedToPayment} className="space-y-3.5">
+              <form onSubmit={handleProceedToPayment} className="space-y-4">
                 <div>
-                  <label className="block text-xs font-sans font-semibold text-[var(--text-primary)] mb-1">
+                  <label className="block text-xs font-heading font-bold text-slate-900 dark:text-slate-100 mb-1.5">
                     Votre nom complet *
                   </label>
                   <input
@@ -619,12 +619,12 @@ export default function AgendaDoctolib() {
                     value={nom}
                     onChange={(e) => setNom(e.target.value)}
                     placeholder="Ex: Tariq Mansouri"
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-[var(--border)] bg-[var(--bg)] text-xs text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[#087B53]"
+                    className="w-full px-4 py-2.5 rounded-xl border-2 border-slate-300 dark:border-white/20 bg-white dark:bg-[#0A1128] text-xs font-semibold text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#087B53] focus:ring-2 focus:ring-[#087B53]/20 shadow-xs transition-colors"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-sans font-semibold text-[var(--text-primary)] mb-1">
+                  <label className="block text-xs font-heading font-bold text-slate-900 dark:text-slate-100 mb-1.5">
                     Adresse e-mail *
                   </label>
                   <input
@@ -633,19 +633,19 @@ export default function AgendaDoctolib() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="Ex: tariq@exemple.com"
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-[var(--border)] bg-[var(--bg)] text-xs text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[#087B53]"
+                    className="w-full px-4 py-2.5 rounded-xl border-2 border-slate-300 dark:border-white/20 bg-white dark:bg-[#0A1128] text-xs font-semibold text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#087B53] focus:ring-2 focus:ring-[#087B53]/20 shadow-xs transition-colors"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-sans font-semibold text-[var(--text-primary)] mb-1">
+                  <label className="block text-xs font-heading font-bold text-slate-900 dark:text-slate-100 mb-1.5">
                     Numéro de téléphone *
                   </label>
                   <div className="flex gap-2">
                     <select
                       value={indicatif}
                       onChange={(e) => setIndicatif(e.target.value)}
-                      className="px-2.5 py-2.5 rounded-lg border border-[var(--border)] bg-[var(--bg)] text-xs text-[var(--text-primary)] font-mono"
+                      className="px-3 py-2.5 rounded-xl border-2 border-slate-300 dark:border-white/20 bg-white dark:bg-[#0A1128] text-xs font-mono font-bold text-slate-900 dark:text-white focus:outline-none focus:border-[#087B53] shadow-xs"
                     >
                       <option value="+33">🇫🇷 +33</option>
                       <option value="+32">🇧🇪 +32</option>
@@ -661,14 +661,14 @@ export default function AgendaDoctolib() {
                       value={telephone}
                       onChange={(e) => setTelephone(e.target.value)}
                       placeholder="06 12 34 56 78"
-                      className="flex-1 px-3.5 py-2.5 rounded-lg border border-[var(--border)] bg-[var(--bg)] text-xs text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[#087B53]"
+                      className="flex-1 px-4 py-2.5 rounded-xl border-2 border-slate-300 dark:border-white/20 bg-white dark:bg-[#0A1128] text-xs font-mono font-bold text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#087B53] shadow-xs"
                     />
                   </div>
                 </div>
 
                 {format === "presentiel" && (
                   <div>
-                    <label className="block text-xs font-sans font-semibold text-[var(--text-primary)] mb-1">
+                    <label className="block text-xs font-heading font-bold text-slate-900 dark:text-slate-100 mb-1.5">
                       Adresse complète (pour le déplacement à domicile) *
                     </label>
                     <input
@@ -677,19 +677,19 @@ export default function AgendaDoctolib() {
                       value={adresse}
                       onChange={(e) => setAdresse(e.target.value)}
                       placeholder="N° rue, bâtiment, code postal, ville, interphone"
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-[var(--border)] bg-[var(--bg)] text-xs text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[#087B53]"
+                      className="w-full px-4 py-2.5 rounded-xl border-2 border-slate-300 dark:border-white/20 bg-white dark:bg-[#0A1128] text-xs font-semibold text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#087B53] focus:ring-2 focus:ring-[#087B53]/20 shadow-xs transition-colors"
                     />
                   </div>
                 )}
 
                 <div>
-                  <label className="block text-xs font-sans font-semibold text-[var(--text-primary)] mb-1">
+                  <label className="block text-xs font-heading font-bold text-slate-900 dark:text-slate-100 mb-1.5">
                     Motif de consultation *
                   </label>
                   <select
                     value={motif}
                     onChange={(e) => setMotif(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-[var(--border)] bg-[var(--bg)] text-xs text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[#087B53]"
+                    className="w-full px-4 py-2.5 rounded-xl border-2 border-slate-300 dark:border-white/20 bg-white dark:bg-[#0A1128] text-xs font-semibold text-slate-900 dark:text-white focus:outline-none focus:border-[#087B53] shadow-xs"
                   >
                     <option value="Charge mentale, anxiété & perte de Khuchu">Charge mentale, anxiété &amp; perte de Khuchu</option>
                     <option value="Surmenage, fatigue décisionnelle & burn-out">Surmenage, fatigue décisionnelle &amp; burn-out</option>
@@ -701,7 +701,7 @@ export default function AgendaDoctolib() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-sans font-semibold text-[var(--text-primary)] mb-1">
+                  <label className="block text-xs font-heading font-bold text-slate-900 dark:text-slate-100 mb-1.5">
                     Notes complémentaires (facultatif)
                   </label>
                   <input
@@ -709,15 +709,15 @@ export default function AgendaDoctolib() {
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
                     placeholder="Éléments utiles pour préparer notre rendez-vous"
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-[var(--border)] bg-[var(--bg)] text-xs text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[#087B53]"
+                    className="w-full px-4 py-2.5 rounded-xl border-2 border-slate-300 dark:border-white/20 bg-white dark:bg-[#0A1128] text-xs font-semibold text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#087B53] shadow-xs"
                   />
                 </div>
 
-                <div className="flex items-center justify-end gap-3 pt-3 border-t border-[var(--border)]">
+                <div className="flex items-center justify-end gap-3 pt-4 border-t-2 border-slate-200 dark:border-white/10">
                   <button
                     type="button"
                     onClick={() => setScreen("calendar")}
-                    className="px-4 py-2.5 rounded-lg border border-[var(--border)] text-xs font-sans font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
+                    className="px-5 py-3 rounded-xl border-2 border-slate-300 dark:border-white/20 text-xs font-heading font-bold text-slate-700 dark:text-slate-300 hover:text-slate-900 hover:border-slate-400 dark:hover:text-white cursor-pointer transition-colors shadow-xs"
                   >
                     Retour
                   </button>
@@ -725,7 +725,7 @@ export default function AgendaDoctolib() {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="px-6 py-2.5 rounded-lg bg-[#C25E5E] hover:bg-[#a84d4d] text-white text-xs font-sans font-bold transition-all shadow-md cursor-pointer disabled:opacity-50"
+                    className="px-7 py-3 rounded-xl bg-[#087B53] hover:bg-[#065F41] text-white text-xs font-heading font-bold uppercase tracking-wider transition-all shadow-md hover:shadow-lg cursor-pointer disabled:opacity-50"
                   >
                     {isSubmitting ? "Initialisation..." : `Payer pour réserver (${priceFormatted})`}
                   </button>
@@ -735,8 +735,8 @@ export default function AgendaDoctolib() {
 
           </div>
 
-          <div className="mt-6 pt-3 text-center border-t border-[var(--border)]">
-            <span className="font-heading font-extrabold text-xs text-[var(--text-secondary)] opacity-50 tracking-wider">
+          <div className="mt-6 pt-3 text-center border-t-2 border-slate-200 dark:border-white/10">
+            <span className="font-heading font-extrabold text-xs text-slate-400 dark:text-slate-500 tracking-wider">
               Cal.com
             </span>
           </div>

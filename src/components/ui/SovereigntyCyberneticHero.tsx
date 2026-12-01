@@ -58,42 +58,42 @@ export default function SovereigntyCyberneticHero() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           
           {/* CARTE 1 : ENTRETIEN TÉLÉPHONIQUE & VISIO (48,95 €) */}
-          <div className="p-7 rounded-2xl bg-[var(--surface)] border border-[var(--border)] shadow-xs flex flex-col justify-between hover:border-[#087B53] transition-all">
+          <div className="p-7 rounded-2xl bg-white dark:bg-[#0D1B2A] border-2 border-slate-300 dark:border-white/10 shadow-md flex flex-col justify-between hover:border-[#087B53] transition-all">
             <div>
               <div className="flex items-center justify-between mb-3">
                 <span className="text-[11px] font-mono uppercase tracking-wider text-[#087B53] dark:text-[#34D399] font-bold">
                   Diagnostic Préalable
                 </span>
-                <span className="text-[10px] font-mono bg-[#087B53]/10 text-[#087B53] dark:text-[#34D399] px-2 py-0.5 rounded-full font-bold">
+                <span className="text-[10px] font-mono bg-[#087B53]/10 text-[#087B53] dark:text-[#34D399] px-2.5 py-0.5 rounded-full font-bold">
                   45 Min
                 </span>
               </div>
-              <h3 className="font-heading font-extrabold text-xl text-[var(--text-primary)] mb-2">
+              <h3 className="font-heading font-extrabold text-xl text-slate-900 dark:text-white mb-2">
                 Entretien Téléphonique &amp; Visio
               </h3>
-              <p className="text-xs text-[var(--text-secondary)] leading-relaxed mb-6 font-sans">
+              <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-6 font-sans font-medium">
                 Analyse chirurgicale de votre charge mentale, de vos déclencheurs de procrastination et remise d&apos;une feuille de route d&apos;urgence.
               </p>
               <div className="mb-6">
                 <div className="text-3xl font-heading font-extrabold text-[#087B53] dark:text-[#E2BA6E]">
                   48,95 €
                 </div>
-                <span className="text-[11px] text-[var(--text-secondary)] font-mono">
+                <span className="text-[11px] text-slate-500 dark:text-slate-400 font-mono font-medium">
                   Règlement à la réservation • Déductible d&apos;un protocole
                 </span>
               </div>
             </div>
             <Link
               href="/rendez-vous"
-              className="w-full py-3 rounded-full border border-[#087B53]/40 hover:border-[#087B53] bg-[var(--bg)] text-center text-xs font-heading font-bold uppercase tracking-wider text-[var(--text-primary)] hover:text-[#087B53] transition-all"
+              className="w-full py-3 rounded-full border-2 border-[#087B53] hover:bg-[#087B53] text-[#087B53] hover:text-white text-center text-xs font-heading font-bold uppercase tracking-wider transition-all shadow-xs"
             >
               Réserver par Téléphone
             </Link>
           </div>
 
           {/* CARTE 2 : CONSULTATION PRÉSENTIELLE À DOMICILE (96,45 €) */}
-          <div className="p-7 rounded-2xl bg-[var(--surface)] border-2 border-[#087B53] dark:border-[#34D399] shadow-md flex flex-col justify-between relative">
-            <div className="absolute -top-3 right-6 bg-[#087B53] dark:bg-[#34D399] text-white dark:text-[#0A1128] text-[10px] font-heading font-bold uppercase tracking-wider px-3.5 py-1 rounded-full shadow-sm">
+          <div className="p-7 rounded-2xl bg-white dark:bg-[#0D1B2A] border-2 border-[#087B53] shadow-xl flex flex-col justify-between relative">
+            <div className="absolute -top-3 right-6 bg-[#087B53] text-white text-[10px] font-heading font-bold uppercase tracking-wider px-3.5 py-1 rounded-full shadow-sm">
               Déplacement à Domicile
             </div>
             <div>
@@ -101,62 +101,62 @@ export default function SovereigntyCyberneticHero() {
                 <span className="text-[11px] font-mono uppercase tracking-wider text-[#087B53] dark:text-[#34D399] font-bold">
                   Audit Somatique &amp; Spatial
                 </span>
-                <span className="text-[10px] font-mono bg-[#087B53]/10 text-[#087B53] dark:text-[#34D399] px-2 py-0.5 rounded-full font-bold">
+                <span className="text-[10px] font-mono bg-[#087B53]/10 text-[#087B53] dark:text-[#34D399] px-2.5 py-0.5 rounded-full font-bold">
                   1h15
                 </span>
               </div>
-              <h3 className="font-heading font-extrabold text-xl text-[var(--text-primary)] mb-2">
+              <h3 className="font-heading font-extrabold text-xl text-slate-900 dark:text-white mb-2">
                 Consultation à Domicile
               </h3>
-              <p className="text-xs text-[var(--text-secondary)] leading-relaxed mb-6 font-sans">
+              <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-6 font-sans font-medium">
                 Mounir Byar se déplace personnellement chez vous. Audit physique de l&apos;habitat, sanctuarisation de l&apos;espace de prière (Tahara 360°) et diagnostic des 8 piliers.
               </p>
               <div className="mb-6">
                 <div className="text-3xl font-heading font-extrabold text-[#087B53] dark:text-[#E2BA6E]">
                   96,45 €
                 </div>
-                <span className="text-[11px] text-[var(--text-secondary)] font-mono">
+                <span className="text-[11px] text-slate-500 dark:text-slate-400 font-mono font-medium">
                   Mounir Byar se déplace chez vous
                 </span>
               </div>
             </div>
             <Link
               href="/rendez-vous"
-              className="w-full py-3 rounded-full bg-[#087B53] hover:bg-[#065F41] text-white text-center text-xs font-heading font-bold uppercase tracking-wider transition-all shadow-sm"
+              className="w-full py-3 rounded-full bg-[#087B53] hover:bg-[#065F41] text-white text-center text-xs font-heading font-bold uppercase tracking-wider transition-all shadow-md"
             >
               Réserver la Visite à Domicile
             </Link>
           </div>
 
           {/* CARTE 3 : PROTOCOLE IMMERSION 30 JOURS (612,70 €) */}
-          <div className="p-7 rounded-2xl bg-[var(--surface)] border border-[var(--border)] shadow-xs flex flex-col justify-between hover:border-[#087B53] transition-all">
+          <div className="p-7 rounded-2xl bg-white dark:bg-[#0D1B2A] border-2 border-slate-300 dark:border-white/10 shadow-md flex flex-col justify-between hover:border-[#087B53] transition-all">
             <div>
               <div className="flex items-center justify-between mb-3">
                 <span className="text-[11px] font-mono uppercase tracking-wider text-[#087B53] dark:text-[#34D399] font-bold">
                   Accompagnement Intensif
                 </span>
-                <span className="text-[10px] font-mono bg-[#087B53]/10 text-[#087B53] dark:text-[#34D399] px-2 py-0.5 rounded-full font-bold">
+                <span className="text-[10px] font-mono bg-[#087B53]/10 text-[#087B53] dark:text-[#34D399] px-2.5 py-0.5 rounded-full font-bold">
                   30 Jours
                 </span>
               </div>
-              <h3 className="font-heading font-extrabold text-xl text-[var(--text-primary)] mb-2">
+              <h3 className="font-heading font-extrabold text-xl text-slate-900 dark:text-white mb-2">
                 Protocole Immersion 30J
               </h3>
-              <p className="text-xs text-[var(--text-secondary)] leading-relaxed mb-6 font-sans">
+              <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-6 font-sans font-medium">
                 4 séances individuelles, messagerie privée 5j/7 et mise en place des ancrages environnementaux pour ne plus jamais manquer une prière.
               </p>
               <div className="mb-6">
-                <div className="text-3xl font-heading font-extrabold text-[var(--text-primary)]">
+                <div className="text-3xl font-heading font-extrabold text-slate-900 dark:text-[#E2BA6E]">
                   612,70 €
                 </div>
-                <span className="text-[11px] text-[var(--text-secondary)] font-mono">
+                <span className="text-[11px] text-slate-500 dark:text-slate-400 font-mono font-medium">
                   ou 3x 204,23 € sans frais
                 </span>
               </div>
             </div>
             <Link
               href="/offres"
-              className="w-full py-3 rounded-full bg-[var(--text-primary)] hover:bg-[#087B53] text-[var(--bg)] hover:text-white text-center text-xs font-heading font-bold uppercase tracking-wider transition-all shadow-md"
+              className="w-full py-3 rounded-full bg-slate-900 hover:bg-[#087B53] text-white text-center text-xs font-heading font-bold uppercase tracking-wider transition-all shadow-md"
             >
               Rejoindre le Protocole 30J
             </Link>
@@ -165,15 +165,15 @@ export default function SovereigntyCyberneticHero() {
         </div>
 
         {/* AGENDA DIRECT EMBARQUÉ SANS REDIRECTION BRUSQUE */}
-        <div className="mt-12 pt-10 border-t border-[var(--border)]">
+        <div className="mt-14 pt-12 border-t-2 border-slate-200 dark:border-white/10">
           <div className="text-center max-w-xl mx-auto mb-8">
-            <span className="text-[11px] font-mono uppercase tracking-widest text-[#087B53] dark:text-[#E2BA6E] font-bold">
+            <span className="text-xs font-mono uppercase tracking-[0.2em] text-[#087B53] dark:text-[#E2BA6E] font-extrabold">
               RÉSERVATION IMMÉDIATE EN LIGNE
             </span>
-            <h3 className="font-heading font-extrabold text-xl sm:text-2xl text-[var(--text-primary)] mt-1">
+            <h3 className="font-heading font-extrabold text-2xl sm:text-3xl text-slate-900 dark:text-white mt-1.5">
               Choisissez votre créneau avec Mounir Byar
             </h3>
-            <p className="text-xs text-[var(--text-secondary)] mt-1">
+            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1.5 font-medium">
               Du lundi au samedi (9h - 18h, vendredi matin 9h - 12h).
             </p>
           </div>
