@@ -3,7 +3,6 @@ import localFont from "next/font/local";
 import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
-import { TimeThemeProvider } from "@/components/ui/TimeThemeProvider";
 import CookieBanner from "@/components/layout/CookieBanner";
 
 const dmSans = localFont({
@@ -42,34 +41,36 @@ const dmMono = localFont({
 
 export const metadata: Metadata = {
   title: {
-    default: "Briser les Frontières — L'Ingénierie de la Souveraineté | Mounir BYAR",
+    default: "Briser les Frontières — L'Ingénierie de la Souveraineté Cognitive | Mounir BYAR",
     template: "%s | Briser les Frontières",
   },
   description:
-    "Cabinet BLF par Mounir Byar. Ingénierie comportementale et neurobiologie du Sujûd pour dompter le cortisol, vaincre la procrastination et instaurer la Salât comme arme de souveraineté.",
+    "Ingénierie de la Souveraineté Cognitive par Mounir BYAR (Consultant TIH · RQTH à vie). Méthode C.O.M.E.S. B2B/B2G, prévention RPS, déduction OETH jusqu'à 30 % (Art. D5212-22) et Protocole Life-Reset SAP (-50 % URSSAF).",
   keywords: [
-    "prière islam",
-    "salat",
-    "sujud",
-    "vaincre la procrastination",
-    "at-taswif",
-    "protocole COMES",
+    "ingénierie de la souveraineté cognitive",
+    "méthode COMES",
+    "déduction OETH",
+    "consultant TIH",
+    "RQTH",
+    "article D5212-22",
+    "prévention RPS",
+    "charge cognitive",
+    "neuro-ergonomie",
+    "burn-out",
+    "QVCT",
+    "France Travail B2G",
+    "protocole Life-Reset",
+    "services à la personne Reims",
     "Mounir BYAR",
-    "neurobiologie salat",
-    "ingénierie comportementale",
-    "secrets de la salat",
-    "livre islam",
-    "khalifa",
-    "agenda rdv doctolib",
   ],
   authors: [{ name: "Mounir BYAR" }],
   openGraph: {
     type: "website",
     locale: "fr_FR",
     siteName: "Briser les Frontières",
-    title: "Briser les Frontières — L'Ingénierie de la Souveraineté",
+    title: "Briser les Frontières — L'Ingénierie de la Souveraineté Cognitive",
     description:
-      "Reprenez le contrôle de votre vie. La Salât comme arme de souveraineté — Traités exégétiques, protocoles neurocognitifs et prise de rendez-vous en ligne.",
+      "La méthode C.O.M.E.S. réduit la surcharge cognitive, prévient l'épuisement professionnel et transforme votre obligation OETH en levier financier (jusqu'à 30 % déductibles).",
   },
   icons: {
     icon: [
@@ -97,7 +98,7 @@ export default function RootLayout({
       data-theme="light"
       className={`${dmSans.variable} ${dmMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[var(--bg)] text-[var(--text-primary)] relative font-sans selection:bg-[#B88E3E]/20 transition-colors duration-280">
+      <body className="min-h-full flex flex-col bg-[var(--bg)] text-[var(--text-primary)] relative font-sans selection:bg-[#087B53]/20 transition-colors duration-280">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -105,30 +106,33 @@ export default function RootLayout({
               "@context": "https://schema.org",
               "@type": "ProfessionalService",
               "name": "Briser les Frontières",
-              "image": "https://www.briserlesfrontieres.fr/Couverture-Secrets.png",
+              "image": "https://www.briserlesfrontieres.fr/logo_blf.png",
               "@id": "https://www.briserlesfrontieres.fr/#organization",
               "url": "https://www.briserlesfrontieres.fr",
+              "telephone": "+33615177702",
+              "email": "contact@briserlesfrontieres.fr",
+              "taxID": "513852020",
               "address": {
                 "@type": "PostalAddress",
-                "addressLocality": "Grand Reims & Paris",
+                "streetAddress": "1 Rue Charles Marq",
+                "addressLocality": "Reims",
                 "postalCode": "51100",
-                "addressCountry": "FR"
+                "addressCountry": "FR",
               },
               "founder": {
                 "@type": "Person",
                 "name": "Mounir BYAR",
-                "jobTitle": "Fondateur & Stratège Comportemental"
+                "jobTitle": "Consultant TIH en Ingénierie de la Souveraineté Cognitive",
               },
-              "description": "Cabinet BLF — L'Ingénierie de la Souveraineté. Recherche exégétique et neurobiologie pour dompter le cortisol et instaurer une discipline inaltérable."
-            })
+              "description":
+                "Cabinet d'Ingénierie de la Souveraineté Cognitive (B2B, B2G, SAP). Méthode C.O.M.E.S., prévention des RPS, déduction OETH 30 % (Art. D5212-22) et Protocole Life-Reset.",
+            }),
           }}
         />
-        <TimeThemeProvider>
-          <Header />
-          <main className="flex-1">{children}</main>
-          <Footer />
-          <CookieBanner />
-        </TimeThemeProvider>
+        <Header />
+        <main className="flex-1">{children}</main>
+        <Footer />
+        <CookieBanner />
       </body>
     </html>
   );

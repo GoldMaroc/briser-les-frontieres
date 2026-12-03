@@ -217,14 +217,14 @@ export async function GET(request: Request) {
     }
 
     const pi = await stripe.paymentIntents.retrieve(paymentIntentId);
-    const offerId = pi.metadata?.offerId || pi.metadata?.bookId || "secrets";
-    const product = PRODUCTS_CATALOG[offerId] || PRODUCTS_CATALOG.secrets;
+    const offerId = pi.metadata?.offerId || "b2b-niveau-1";
+    const product = PRODUCTS_CATALOG[offerId] || PRODUCTS_CATALOG["b2b-niveau-1"];
     const customerEmail = pi.metadata?.customerEmail || pi.receipt_email || "";
     const customerName = pi.metadata?.customerName || "";
     const customerPrenom = pi.metadata?.customerPrenom || "";
     const customerNom = pi.metadata?.customerNom || customerName;
     const customerPhone = pi.metadata?.customerPhone || "";
-    const profil = pi.metadata?.profil || "Homme";
+    const profil = pi.metadata?.profil || "Organisation";
     const installments = Number(pi.metadata?.installments || "1");
 
     if (pi.status === "succeeded") {
@@ -238,9 +238,9 @@ export async function GET(request: Request) {
       await recordPurchase(pi.id, customerEmail || "unknown", offerId, pi.amount, "paid");
 
       if (isFirstConfirmation) {
-        // 2. Si c'est un accompagnement, créer ou mettre à jour le dossier dans coaching_clients
+        // 2. Créer ou mettre à jour le dossier client
         let tokenAcces = "";
-        if (product.category === "coaching" && customerEmail) {
+        if (customerEmail) {
           try {
             tokenAcces = crypto.randomBytes(16).toString("hex");
             const statutLabel = installments > 1 ? `Payé (1/${installments})` : "Payé";
@@ -342,25 +342,18 @@ export async function GET(request: Request) {
                       <span style="font-size: 24px; font-weight: bold; letter-spacing: 4px; color: #d4a853;">BRISER LES FRONTIÈRES</span>
                       <h2 style="margin: 10px 0 0 0; font-size: 18px; font-weight: 300; color: #f0ede8;">Confirmation de votre Acquisition</h2>
                     </div>
-                    <p style="font-size: 14px; line-height: 1.6;">Salam ${customerPrenom || customerName || ""},</p>
+                    <p style="font-size: 14px; line-height: 1.6;">Bonjour ${customerPrenom || customerName || ""},</p>
                     <p style="font-size: 14px; line-height: 1.6; color: #a0aec0;">
                       Votre règlement pour <strong>${product.title}</strong> a été validé avec succès.
                     </p>
-                    <div style="background-color: #0d1b2a; border-left: 3px solid #d4a853; padding: 16px; margin: 20px 0; font-size: 13px;">
+                    <div style="background-color: #0d1b2a; border-left: 3px solid #087B53; padding: 16px; margin: 20px 0; font-size: 13px;">
                       <p style="margin: 0 0 6px 0;"><strong>Prestation :</strong> ${product.title}</p>
                       <p style="margin: 0 0 6px 0;"><strong>Détail :</strong> ${scheduleText}</p>
                       <p style="margin: 0; color: #a0aec0;"><strong>Référence :</strong> ${pi.id}</p>
                     </div>
-                    ${
-                      product.category === "book"
-                        ? `<p style="font-size: 14px; line-height: 1.6;">Vous pouvez télécharger votre ouvrage à tout moment depuis votre page de confirmation sécurisée :</p>
-                           <div style="text-align: center; margin: 25px 0;">
-                             <a href="https://www.briserlesfrontieres.fr/paiement/confirmation?payment_intent=${pi.id}" style="display: inline-block; padding: 12px 24px; background-color: #d4a853; color: #0a1128; font-weight: bold; text-decoration: none; border-radius: 2px; font-size: 12px; letter-spacing: 2px; text-transform: uppercase;">Accéder à mon téléchargement ➔</a>
-                           </div>`
-                        : `<p style="font-size: 14px; line-height: 1.6; color: #a0aec0;">L'Ingénieur Mounir BYAR et son cabinet ont reçu votre dossier et prendront contact avec vous sous 24h pour activer votre protocole et planifier votre première séance.</p>`
-                    }
+                    <p style="font-size: 14px; line-height: 1.6; color: #a0aec0;">Mounir BYAR (Briser les Frontières) a bien reçu votre dossier et prendra contact avec vous sous 24 h ouvrées pour planifier le démarrage de votre mission.</p>
                     <div style="border-top: 1px solid rgba(160, 174, 192, 0.1); padding-top: 20px; text-align: center; font-size: 11px; color: #a0aec0; margin-top: 30px;">
-                      <p style="margin: 0;">Cabinet d'Ingénierie de la Souveraineté — Mounir BYAR</p>
+                      <p style="margin: 0;">Briser les Frontières — L'Ingénierie de la Souveraineté Cognitive (SIREN 513 852 020)</p>
                     </div>
                   </div>
                 `,

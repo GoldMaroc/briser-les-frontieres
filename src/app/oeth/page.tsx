@@ -1,0 +1,202 @@
+import { Metadata } from "next";
+import Link from "next/link";
+import OethSimulator from "@/components/ui/OethSimulator";
+import ArrowIcon from "@/components/ui/ArrowIcon";
+
+export const metadata: Metadata = {
+  title: "Déduction OETH 30 % & Simulateur en Ligne (Art. D5212-22)",
+  description:
+    "Simulez votre déduction OETH en confiant une mission à Mounir BYAR, consultant TIH (RQTH à vie). Jusqu'à 30 % du montant HT déductibles de votre contribution AGEFIPH / URSSAF.",
+};
+
+const OETH_FAQ = [
+  {
+    q: "Qu'est-ce qui change avec la fin de l'écrêtement OETH ?",
+    r: "Entre 2020 et 2024, le dispositif transitoire d'écrêtement amortissait la hausse des contributions OETH suite à la réforme de la loi de 2018. Sa fin définitive au 1er janvier 2025 expose désormais les entreprises de 20 salariés et plus au montant intégral de leur contribution (jusqu'à 7 128 € par unité bénéficiaire manquante) lors de la DSN annuelle.",
+  },
+  {
+    q: "Comment fonctionne la déduction de 30 % avec un consultant TIH ?",
+    r: "L'Article D5212-22 du Code du travail autorise tout employeur assujetti à déduire directement de sa contribution OETH 30 % du coût hors taxes de la main-d'œuvre facturée par un Travailleur Indépendant Handicapé (TIH). Les prestations intellectuelles d'ingénierie cognitive étant composées presque intégralement de main-d'œuvre qualifiée, l'assiette déductible est maximisée.",
+  },
+  {
+    q: "Quels sont les plafonds légaux de déduction (50 % ou 75 %) ?",
+    r: "Selon l'Article D5212-22, la déduction issue des contrats TIH / EA / ESAT est plafonnée à 50 % du montant total de votre contribution OETH si votre taux d'emploi direct de travailleurs handicapés est inférieur à 3 %, et portée à 75 % dès que ce taux atteint ou dépasse 3 %.",
+  },
+  {
+    q: "Comment déclarer la mission dans notre DSN annuelle ?",
+    r: "Briser les Frontières vous fournit automatiquement une facture ventilée isolant le coût HT de la main-d'œuvre TIH, le justificatif RQTH à vie de Mounir BYAR et l'attestation de déductibilité OETH formatée pour vos logiciels de paie (DOETH / DSN).",
+  },
+  {
+    q: "Les interventions au domicile du salarié en télétravail sont-elles sécurisées URSSAF ?",
+    r: "Oui. Nos missions sont contractuellement encadrées au titre des obligations légales de l'employeur en matière d'ergonomie et de conformité du poste de télétravail (Article L1222-9 du Code du travail), ou financées via le dispositif du CESU préfinancé, excluant tout risque de requalification en avantage en nature.",
+  },
+];
+
+export default function OethPage() {
+  return (
+    <div className="min-h-screen bg-[var(--bg)] text-[var(--text-primary)] pb-24">
+      
+      {/* HERO URGENCE OETH */}
+      <section className="bg-[#0A1128] text-white pt-16 pb-16 sm:pt-20 sm:pb-20 border-b border-white/10">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12 space-y-6">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-500/20 border border-orange-400/40 text-orange-300 text-[11px] font-mono font-bold uppercase tracking-wider">
+            Obligation Légale Annuelle · Art. D5212-22 du Code du Travail
+          </div>
+          <h1 className="font-heading font-extrabold text-3xl sm:text-5xl tracking-tight max-w-4xl leading-[1.08]">
+            Transformez votre contribution OETH en{" "}
+            <span className="text-[#34D399]">investissement cognitif rentable.</span>
+          </h1>
+          <p className="text-sm sm:text-base text-slate-300 max-w-3xl leading-relaxed">
+            Avec la fin de l&apos;écrêtement OETH, votre contribution URSSAF / AGEFIPH atteint jusqu&apos;à{" "}
+            <strong className="text-white">7 128 € par unité manquante</strong>. En confiant une mission C.O.M.E.S. à Mounir BYAR (Consultant TIH · RQTH à vie), vous déduisez{" "}
+            <strong className="text-[#E2BA6E]">30 % du montant HT</strong> directement de votre pénalité.
+          </p>
+          <div className="flex flex-wrap gap-3 pt-2">
+            <a
+              href="#simulateur"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#087B53] hover:bg-[#065F41] text-white text-xs font-heading font-bold uppercase tracking-wider shadow-md"
+            >
+              <span>Lancer le simulateur OETH</span>
+              <ArrowIcon className="w-3.5 h-3.5" />
+            </a>
+            <Link
+              href="/rendez-vous"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-white/25 hover:bg-white/10 text-white text-xs font-heading font-bold uppercase tracking-wider"
+            >
+              <span>Demander un chiffrage DAF / DRH</span>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* MÉCANISME EN 3 ÉTAPES */}
+      <section className="py-16 border-b border-[var(--border)] bg-slate-50/70 dark:bg-[#0D1B2A]/40">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12">
+          <div className="text-center max-w-2xl mx-auto mb-12">
+            <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#087B53] dark:text-[#E2BA6E] font-bold">
+              INGÉNIERIE RÉGLEMENTAIRE
+            </span>
+            <h2 className="font-heading font-extrabold text-2xl sm:text-3xl text-slate-900 dark:text-white mt-1.5">
+              Le mécanisme de déduction en 3 étapes
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="p-7 rounded-2xl bg-white dark:bg-[#0D1B2A] border-2 border-slate-200 dark:border-white/10 space-y-3">
+              <span className="text-3xl font-heading font-black text-[#087B53] dark:text-[#E2BA6E]">01</span>
+              <h3 className="font-heading font-extrabold text-lg text-slate-900 dark:text-white">
+                Votre assiette OETH (≥ 20 ETP)
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Toute entreprise de 20 salariés ou plus doit employer 6 % de travailleurs handicapés, ou verser une contribution calculée sur un coefficient de 400, 500 ou 600 × SMIC horaire par unité manquante.
+              </p>
+            </div>
+
+            <div className="p-7 rounded-2xl bg-white dark:bg-[#0D1B2A] border-2 border-slate-200 dark:border-white/10 space-y-3">
+              <span className="text-3xl font-heading font-black text-[#087B53] dark:text-[#E2BA6E]">02</span>
+              <h3 className="font-heading font-extrabold text-lg text-slate-900 dark:text-white">
+                Sous-traitance TIH (Art. D5212-22)
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                En déployant une mission d&apos;ergonomie cognitive C.O.M.E.S. avec Mounir BYAR (Consultant TIH · RQTH à vie), vous déduisez <strong>30 % du prix HT</strong> de la main-d&apos;œuvre.
+              </p>
+            </div>
+
+            <div className="p-7 rounded-2xl bg-white dark:bg-[#0D1B2A] border-2 border-slate-200 dark:border-white/10 space-y-3">
+              <span className="text-3xl font-heading font-black text-[#087B53] dark:text-[#E2BA6E]">03</span>
+              <h3 className="font-heading font-extrabold text-lg text-slate-900 dark:text-white">
+                Imputation DSN jusqu&apos;à 50 % ou 75 %
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Votre déduction s&apos;impute jusqu&apos;à 50 % de votre contribution OETH (taux direct &lt; 3 %) ou <strong>75 %</strong> (taux direct ≥ 3 %). Attestation réglementaire livrée prête pour la DSN.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SIMULATEUR INTERACTIF */}
+      <section id="simulateur" className="py-16 sm:py-20 border-b border-[var(--border)]">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12">
+          <OethSimulator />
+        </div>
+      </section>
+
+      {/* BARÈME OFFICIEL */}
+      <section className="py-16 border-b border-[var(--border)] bg-slate-50/70 dark:bg-[#0D1B2A]/40">
+        <div className="max-w-[1000px] mx-auto px-4 sm:px-6 lg:px-12 space-y-8">
+          <div className="text-center">
+            <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#087B53] dark:text-[#E2BA6E] font-bold">
+              BARÈME RÉGLEMENTAIRE
+            </span>
+            <h2 className="font-heading font-extrabold text-2xl sm:text-3xl text-slate-900 dark:text-white mt-1.5">
+              Coût annuel d&apos;un travailleur handicapé manquant
+            </h2>
+          </div>
+
+          <div className="overflow-x-auto rounded-2xl border-2 border-slate-300 dark:border-white/15 bg-white dark:bg-[#0D1B2A] shadow-sm">
+            <table className="w-full text-left text-xs sm:text-sm">
+              <thead className="bg-slate-100 dark:bg-white/5 border-b border-slate-200 dark:border-white/10 font-mono text-[11px] uppercase text-slate-700 dark:text-slate-300">
+                <tr>
+                  <th className="px-6 py-4">Effectif de l&apos;entreprise</th>
+                  <th className="px-6 py-4">Coefficient légal</th>
+                  <th className="px-6 py-4">Coût / unité manquante (SMIC 11,88 €)</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-200 dark:divide-white/10">
+                <tr>
+                  <td className="px-6 py-4 font-semibold">20 à 199 salariés</td>
+                  <td className="px-6 py-4 font-mono font-bold">× 400 SMIC horaire</td>
+                  <td className="px-6 py-4 font-mono font-extrabold text-[#C2410C] dark:text-orange-400">4 752 € / an</td>
+                </tr>
+                <tr>
+                  <td className="px-6 py-4 font-semibold">200 à 749 salariés</td>
+                  <td className="px-6 py-4 font-mono font-bold">× 500 SMIC horaire</td>
+                  <td className="px-6 py-4 font-mono font-extrabold text-[#C2410C] dark:text-orange-400">5 940 € / an</td>
+                </tr>
+                <tr>
+                  <td className="px-6 py-4 font-semibold">750 salariés et plus</td>
+                  <td className="px-6 py-4 font-mono font-bold">× 600 SMIC horaire</td>
+                  <td className="px-6 py-4 font-mono font-extrabold text-[#C2410C] dark:text-orange-400">7 128 € / an</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ OETH */}
+      <section className="py-16">
+        <div className="max-w-[960px] mx-auto px-4 sm:px-6 lg:px-12 space-y-6">
+          <div className="text-center mb-8">
+            <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#087B53] dark:text-[#E2BA6E] font-bold">
+              QUESTIONS FRÉQUENTES DAF &amp; DRH
+            </span>
+            <h2 className="font-heading font-extrabold text-2xl sm:text-3xl text-slate-900 dark:text-white mt-1.5">
+              Tout comprendre sur la déduction OETH
+            </h2>
+          </div>
+
+          <div className="space-y-3">
+            {OETH_FAQ.map((item) => (
+              <details
+                key={item.q}
+                className="group rounded-2xl bg-white dark:bg-[#0D1B2A] border-2 border-slate-200 dark:border-white/10 overflow-hidden"
+              >
+                <summary className="px-6 py-4 font-heading font-bold text-sm sm:text-base text-slate-900 dark:text-white cursor-pointer flex items-center justify-between gap-4 select-none">
+                  <span>{item.q}</span>
+                  <span className="text-[#087B53] dark:text-[#E2BA6E] font-mono group-open:rotate-180 transition-transform">
+                    ▼
+                  </span>
+                </summary>
+                <div className="px-6 pb-5 pt-1 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed border-t border-slate-100 dark:border-white/5">
+                  {item.r}
+                </div>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

@@ -1,6 +1,6 @@
 export interface ProductCatalogItem {
   id: string;
-  category: "coaching" | "book";
+  category: "b2b" | "b2g" | "sap";
   title: string;
   subtitle: string;
   badge: string;
@@ -14,148 +14,97 @@ export interface ProductCatalogItem {
 }
 
 export const PRODUCTS_CATALOG: Record<string, ProductCatalogItem> = {
-  "rdv-tel": {
-    id: "rdv-tel",
-    category: "coaching",
-    title: "Entretien Téléphonique & Visio",
-    subtitle: "Diagnostic de Souveraineté (45 min)",
-    badge: "Téléphone / Visio",
+  "b2b-niveau-1": {
+    id: "b2b-niveau-1",
+    category: "b2b",
+    title: "Niveau 1 — Audit & Quick Wins (B2B)",
+    subtitle: "Piliers C (Clarifier) & O (Organiser) · Déductible OETH 30 %",
+    badge: "Point d'Entrée B2B",
     description:
-      "45 minutes d'entretien confidentiel avec Mounir Byar. Analyse de votre charge allostatique, de vos blocages de prière et plan d'urgence immédiat.",
-    totalCents: 4895,
-    priceDisplay: "48,95 €",
+      "Intervention coup de poing sur 1 mois pour réduire immédiatement la charge cognitive extrinsèque, clore les boucles ouvertes (Zeigarnik) et restructurer l'espace de travail/télétravail (Art. L1222-9).",
+    totalCents: 250000,
+    priceDisplay: "1 500 € – 3 500 € HT",
     allowedInstallments: [1],
-    durationLabel: "45 Minutes",
+    durationLabel: "1 Mois (2 à 4 jours)",
     features: [
-      "Entretien privé individuel de 45 minutes avec Mounir Byar",
-      "Analyse de vos déclencheurs de procrastination (At-Taswîf)",
-      "Vérification de la charge mentale et des boucles ouvertes",
-      "Remise d'une feuille de route stratégique immédiate",
-      "Déductible si vous rejoignez un protocole sous 7 jours",
+      "Audit complet d'ergonomie cognitive du poste et des flux",
+      "Cartographie de charge cognitive livrée sous 72 h",
+      "Élimination de l'entropie matérielle et administrative",
+      "Attestation fiscale OETH incluse (30 % HT déductibles)",
+      "Éligible au financement télétravail Art. L1222-9 / CESU",
     ],
   },
-  "rdv-presentiel": {
-    id: "rdv-presentiel",
-    category: "coaching",
-    title: "Consultation Présentielle à Domicile",
-    subtitle: "Mounir Byar se déplace à votre domicile (1h15)",
-    badge: "À Domicile",
+  "b2b-niveau-2": {
+    id: "b2b-niveau-2",
+    category: "b2b",
+    title: "Niveau 2 — Exosquelette Logistique (B2B)",
+    subtitle: "Piliers C, O, M & E · Middle-Management & Talents Clés",
+    badge: "Protection RPS",
     description:
-      "Mounir Byar se déplace personnellement à votre domicile. Audit physique de l'habitat, sanctuarisation de l'espace de prière (Tahara 360°) et restructuration des 8 piliers.",
-    totalCents: 9645,
-    priceDisplay: "96,45 €",
-    allowedInstallments: [1],
-    durationLabel: "1h15 à Domicile",
-    features: [
-      "Déplacement physique de Mounir Byar à votre domicile",
-      "Audit d'ergonomie et d'architecture domestique (Tahara 360°)",
-      "Sanctuarisation de votre coin de prière sans distraction",
-      "Diagnostic complet des 8 Piliers du Life-Reset",
-      "Protocole personnalisé remis en main propre",
-    ],
-  },
-  "30j": {
-    id: "30j",
-    category: "coaching",
-    title: "Protocole C.O.M.E.S. 30 Jours",
-    subtitle: "Urgence & Rupture de la Procrastination",
-    badge: "Le Plus Choisi",
-    description:
-      "Un mois d'intervention ciblée pour briser définitivement l'inertie, réguler le cortisol et sanctuariser les 5 prières quotidiennes.",
-    totalCents: 61270,
-    priceDisplay: "612,70 €",
+      "Accompagnement de 3 mois déployant les routines documentaires automatisées, l'hygiène numérique et la restauration attentionnelle (Kaplan ART) pour protéger vos managers du burn-out.",
+    totalCents: 700000,
+    priceDisplay: "5 000 € – 9 000 € HT",
     allowedInstallments: [1, 3],
-    durationLabel: "30 Jours d'Immersion",
+    durationLabel: "3 Mois",
     features: [
-      "4 séances individuelles intensives avec Mounir Byar",
-      "Messagerie privée 5j/7 pour un déblocage en temps réel",
-      "Déploiement des 4 Piliers d'amorce C.O.M.E. (le 5e Pilier S étant réservé au suivi 9 mois)",
-      "Suivi hebdomadaire de la régularité et de la baisse du cortisol",
-      "Garantie inaltérable de résultat et de transformation",
+      "Intégralité du Niveau 1 (Clarifier & Organiser)",
+      "Déploiement des piliers Maîtriser (métacognition) & Énergiser (ART)",
+      "Protocoles anti-hyperconnexion et blocs de travail profond",
+      "Rapport d'impact RH & ROI cognitif à 90 jours",
+      "Déduction fiscale OETH jusqu'à 30 % du montant HT (Art. D5212-22)",
     ],
   },
-  "9m": {
-    id: "9m",
-    category: "coaching",
-    title: "Mandat Khalifa 9 Mois",
-    subtitle: "Transformation Holistique & Compagnonnage d'Excellence",
-    badge: "Sélection sur Dossier",
+  "b2b-niveau-3": {
+    id: "b2b-niveau-3",
+    category: "b2b",
+    title: "Niveau 3 — Programme Premium (B2B)",
+    subtitle: "Méthode C.O.M.E.S. Intégrale + Pilier S (Stabiliser) & QAI",
+    badge: "C-Level & Post-Burn-out",
     description:
-      "Accompagnement d'élite de 9 mois aux côtés de Mounir Byar pour une métamorphose intégrale de vos sphères spirituelle, familiale et professionnelle.",
-    totalCents: 349000,
-    priceDisplay: "Sur Mesure",
-    allowedInstallments: [1, 9],
-    durationLabel: "9 Mois",
+      "144 heures d'ingénierie cognitive sur 9 mois dédiées aux dirigeants (C-Level) ou au retour sécurisé après arrêt longue durée. Inclut la métrologie continue de la Qualité de l'Air Intérieur (QAI).",
+    totalCents: 2800000,
+    priceDisplay: "21 600 € – 36 000 € HT",
+    allowedInstallments: [1, 3, 9],
+    durationLabel: "9 Mois (144 heures)",
     features: [
-      "Déploiement exclusif du 5e Pilier S (Stabilité sur le Temps & Istiqama durable)",
-      "Supervision continue et ligne directe privée avec Mounir Byar",
-      "Refonte de vos 8 Piliers de vie (mental, couple, finances, culte)",
-      "Tous les traités, ouvrages et outils d'ingénierie inclus",
-      "Visites et ajustements réguliers sur le terrain",
-      "Cadre d'excellence et de discrétion absolue",
+      "Déploiement intégral des 5 piliers C.O.M.E.S. + Stabilisation long terme",
+      "Métrologie environnementale : audits QAI (CO2, COV, hygrométrie)",
+      "Transfert complet d'autonomie et tableaux de bord mensuels",
+      "Revues trimestrielles de direction & rapport SROI annuel",
+      "Attestation OETH 30 % (jusqu'à 10 800 € déduits de la contribution)",
     ],
   },
-  secrets: {
-    id: "secrets",
-    category: "book",
-    title: "Les Secrets du Retour vers Allah",
-    subtitle: "Reprendre sa Prière et sa Souveraineté",
-    badge: "Ouvrage Numérique & Papier",
+  "sap-life-reset": {
+    id: "sap-life-reset",
+    category: "sap",
+    title: "Protocole Life-Reset — Particuliers (SAP)",
+    subtitle: "Audit 8 Piliers & Avance Immédiate URSSAF (-50 %)",
+    badge: "Crédit d'Impôt -50 %",
     description:
-      "Le manuel fondateur décryptant la neurobiologie du Sujûd, l'extinction du cortisol et les protocoles d'interposition pour dompter le Nafs.",
-    totalCents: 990,
-    priceDisplay: "9,90 €",
+      "Restructuration complète de votre environnement domestique, administratif et cognitif sur les 8 piliers Life-Reset. Audit stratégique d'immersion 60 min offert sans engagement.",
+    totalCents: 6000,
+    priceDisplay: "30 € / h net (60 € brut)",
     allowedInstallments: [1],
+    durationLabel: "Sur-mesure · 06h30 – 01h00",
     features: [
-      "Accès et téléchargement immédiat après validation (PDF + ePub)",
-      "Diagrammes d'anatomie et de stimulation du nerf vague",
-      "Lecture fluide sur tous vos appareils (smartphone, liseuse, PC)",
-    ],
-  },
-  invocations: {
-    id: "invocations",
-    category: "book",
-    title: "Recueil des Invocations Ciblées",
-    subtitle: "Formules Prophétiques & Mécanismes Physiologiques",
-    badge: "Format de Poche & Digital",
-    description:
-      "Les invocations exactes de détresse avec phonétique rigoureuse et explications des effets sur l'apaisement du système nerveux.",
-    totalCents: 590,
-    priceDisplay: "5,90 €",
-    allowedInstallments: [1],
-    features: [
-      "Téléchargement immédiat haute définition",
-      "Textes arabes voyellés, phonétique et traduction française",
-      "Guide pratique d'utilisation aux heures charnières de la journée",
-    ],
-  },
-  rahman: {
-    id: "rahman",
-    category: "book",
-    title: "Ar-Rahman — La Mer sans Rivage",
-    subtitle: "Exégèse du Premier Nom & Souveraineté du Cœur",
-    badge: "Édition de Prestige",
-    description:
-      "Une exploration profonde de la Miséricorde divine infinie pour dissoudre l'anxiété existentielle et ancrer une paix inébranlable.",
-    totalCents: 1265,
-    priceDisplay: "12,65 €",
-    allowedInstallments: [1],
-    features: [
-      "Accès immédiat (PDF Haute Définition + ePub)",
-      "84 pages d'exégèse poignante et de contemplation cosmique",
-      "Comprend les commentaires des plus grands maîtres de l'Islam",
+      "Audit Stratégique d'Immersion de 60 minutes offert",
+      "Intervention systémique sur les 8 Piliers Life-Reset",
+      "Avance Immédiate URSSAF : vous ne réglez que 50 % immédiatement",
+      "Organisme de Services à la Personne déclaré NOVA (SIREN 513 852 020)",
+      "Confidentialité absolue, Mandat de confiance et cadre RGPD",
     ],
   },
 };
 
 export function getInstallmentCents(totalCents: number, installments: number): number {
-  if (installments <= 1) return totalCents;
-  return Math.round(totalCents / installments);
+  const safeInstallments = Math.max(1, installments);
+  return Math.round(totalCents / safeInstallments);
 }
 
 export function formatEuros(cents: number): string {
-  return (cents / 100).toLocaleString("fr-FR", {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  }) + " €";
+  return new Intl.NumberFormat("fr-FR", {
+    style: "currency",
+    currency: "EUR",
+  }).format(cents / 100);
 }
+

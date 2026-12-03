@@ -2,29 +2,17 @@
 
 import { useState, useMemo, useRef } from "react";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
 
-// Configuration des mois disponibles (Novembre 2026 à Février 2027)
 const MONTHS_DATA = [
-  {
-    key: "nov-2026",
-    label: "novembre 2026",
-    year: 2026,
-    monthIdx: 10,
-    daysInMonth: 30,
-    firstDayOffset: 6, // 1er nov 2026 = Dimanche
-    fillRate: 73,
-    availableDays: [4, 10, 16, 24, 27],
-  },
   {
     key: "dec-2026",
     label: "décembre 2026",
     year: 2026,
     monthIdx: 11,
     daysInMonth: 31,
-    firstDayOffset: 1, // 1er déc 2026 = Mardi
-    fillRate: 73,
-    availableDays: [1, 3, 4, 8, 9, 10, 11, 15, 17],
+    firstDayOffset: 1,
+    fillRate: 70,
+    availableDays: [4, 7, 8, 9, 10, 11, 14, 15, 16, 17, 18, 21, 22, 23, 28, 29, 30],
   },
   {
     key: "jan-2027",
@@ -32,9 +20,9 @@ const MONTHS_DATA = [
     year: 2027,
     monthIdx: 0,
     daysInMonth: 31,
-    firstDayOffset: 4, // 1er janv 2027 = Vendredi
-    fillRate: 25,
-    availableDays: [4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 15, 16, 18, 19, 20, 21, 22, 23, 25, 26, 27, 28, 29, 30],
+    firstDayOffset: 4,
+    fillRate: 30,
+    availableDays: [4, 5, 6, 7, 8, 11, 12, 13, 14, 15, 18, 19, 20, 21, 22, 25, 26, 27, 28, 29],
   },
   {
     key: "feb-2027",
@@ -42,59 +30,77 @@ const MONTHS_DATA = [
     year: 2027,
     monthIdx: 1,
     daysInMonth: 28,
-    firstDayOffset: 0, // 1er fév 2027 = Lundi
-    fillRate: 20,
-    availableDays: [1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 13, 15, 16, 17, 18, 19, 20, 22, 23, 24, 25, 26, 27],
+    firstDayOffset: 0,
+    fillRate: 25,
+    availableDays: [1, 2, 3, 4, 5, 8, 9, 10, 11, 12, 15, 16, 17, 18, 19, 22, 23, 24, 25, 26],
   },
 ];
 
-const SLOTS_MORNING = ["09:30", "11:00", "12:00"];
-const SLOTS_AFTERNOON = ["13:15", "14:30", "16:00", "17:30"];
+const SLOTS = ["09:00", "10:30", "12:00", "14:00", "15:30", "17:00"];
+
+type FormatType = "b2b" | "b2g" | "sap";
+
+const FORMAT_DETAILS: Record<
+  FormatType,
+  {
+    title: string;
+    badge: string;
+    duration: string;
+    priceLabel: string;
+    location: string;
+    description: string;
+  }
+> = {
+  b2b: {
+    title: "Échange Stratégique B2B & Simulation OETH",
+    badge: "Entreprises · DRH / DAF",
+    duration: "30 min",
+    priceLabel: "Offert (sans engagement)",
+    location: "Visioconférence / Téléphone",
+    description:
+      "Cadrage de votre besoin QVCT / prévention RPS, présentation de la méthode C.O.M.E.S. et chiffrage exact de votre déduction OETH de 30 % (Art. D5212-22).",
+  },
+  b2g: {
+    title: "Partenariat Institutionnel & Marchés Publics (B2G)",
+    badge: "France Travail / Collectivités",
+    duration: "30 min",
+    priceLabel: "Offert (sans engagement)",
+    location: "Visioconférence / Téléphone",
+    description:
+      "Étude de déploiement en cohortes Niveau 1 (Clarifier & Organiser) pour lever les freins cognitifs et périphériques à l'emploi de vos bénéficiaires.",
+  },
+  sap: {
+    title: "Audit Stratégique d'Immersion — Life-Reset (Particuliers)",
+    badge: "Particuliers · SAP -50 % URSSAF",
+    duration: "60 min",
+    priceLabel: "Offert (Clause de désengagement libre)",
+    location: "Domicile (Grand Reims) ou Visioconférence",
+    description:
+      "Cartographie de vos 8 Piliers Life-Reset, feuille de route personnalisée et configuration de l'Avance Immédiate URSSAF (-50 % en temps réel).",
+  },
+};
 
 export default function AgendaDoctolib() {
-  const router = useRouter();
   const containerRef = useRef<HTMLDivElement>(null);
 
-  // Étapes sans scroll : "select" -> "calendar" -> "form"
-  const [screen, setScreen] = useState<"select" | "calendar" | "form">("select");
-
-  // Format choisi
-  const [format, setFormat] = useState<"tel" | "presentiel">("tel");
-
-  // Mois actif dans Cal.com (défaut Janvier 2027 pour calendrier bien ouvert)
-  const [monthIndex, setMonthIndex] = useState(2); // 2 = Janvier 2027
+  const [screen, setScreen] = useState<"select" | "calendar" | "form" | "confirmed">("select");
+  const [format, setFormat] = useState<FormatType>("b2b");
+  const [monthIndex, setMonthIndex] = useState(0);
   const currentMonth = MONTHS_DATA[monthIndex] || MONTHS_DATA[0];
 
-  // Jour sélectionné dans le mois
-  const [selectedDay, setSelectedDay] = useState<number>(11);
+  const [selectedDay, setSelectedDay] = useState<number>(currentMonth.availableDays[0] || 4);
+  const [selectedSlot, setSelectedSlot] = useState<string>("10:30");
 
-  // Créneau sélectionné
-  const [selectedSlot, setSelectedSlot] = useState<string>("11:00");
-
-  // Format horaire 24h / 12h
-  const [timeFormat, setTimeFormat] = useState<"24h" | "12h">("24h");
-
-  // Formulaire de réservation
   const [nom, setNom] = useState("");
+  const [organisation, setOrganisation] = useState("");
   const [email, setEmail] = useState("");
-  const [indicatif, setIndicatif] = useState("+33");
   const [telephone, setTelephone] = useState("");
-  const [adresse, setAdresse] = useState("");
-  const [motif, setMotif] = useState("Charge mentale, anxiété & perte de Khuchu");
   const [notes, setNotes] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errorMsg, setErrorMsg] = useState("");
   const [imgError, setImgError] = useState(false);
 
-  // Prix & durée
-  const priceFormatted = format === "tel" ? "48,95 €" : "96,45 €";
-  const durationLabel = format === "tel" ? "45 min" : "1h 15min";
-  const eventTitle =
-    format === "tel"
-      ? "Première consultation : Diagnostic & Déblocage"
-      : "Audit In Situ & Sanctuarisation à Domicile";
-  const eventLocation =
-    format === "tel" ? "Téléphone / Google Meet" : "Déplacement In Situ à votre domicile";
-
+  const details = FORMAT_DETAILS[format];
   const dayNamesShort = ["LUN.", "MAR.", "MER.", "JEU.", "VEN.", "SAM.", "DIM."];
 
   const selectedDayDateObj = useMemo(() => {
@@ -102,92 +108,75 @@ export default function AgendaDoctolib() {
   }, [currentMonth, selectedDay]);
 
   const selectedDayFormatted = useMemo(() => {
-    const days = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"];
-    const months = [
-      "janvier", "février", "mars", "avril", "mai", "juin",
-      "juillet", "août", "septembre", "octobre", "novembre", "décembre"
-    ];
-    const dName = days[selectedDayDateObj.getDay()];
-    const mName = months[selectedDayDateObj.getMonth()];
-    return `${dName} ${selectedDay} ${mName} ${selectedDayDateObj.getFullYear()}`;
-  }, [selectedDayDateObj, selectedDay]);
+    return selectedDayDateObj.toLocaleDateString("fr-FR", {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+    });
+  }, [selectedDayDateObj]);
 
   const shortDayLabel = useMemo(() => {
-    const daysShort = ["dim.", "lun.", "mar.", "mer.", "jeu.", "ven.", "sam."];
-    const dName = daysShort[selectedDayDateObj.getDay()];
-    const monthsShort = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
-    const mName = monthsShort[selectedDayDateObj.getMonth()];
-    return `${dName} ${selectedDay} ${mName}`;
-  }, [selectedDayDateObj, selectedDay]);
+    return selectedDayDateObj.toLocaleDateString("fr-FR", {
+      weekday: "short",
+      day: "numeric",
+    });
+  }, [selectedDayDateObj]);
 
-  const isFriday = selectedDayDateObj.getDay() === 5;
-  const availableSlotsForDay = isFriday ? SLOTS_MORNING : [...SLOTS_MORNING, ...SLOTS_AFTERNOON];
-
-  // Soumission vers paiement Stripe
-  const handleProceedToPayment = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!nom || !email || !telephone) return;
-
     setIsSubmitting(true);
-    const fullPhone = `${indicatif} ${telephone}`.trim();
+    setErrorMsg("");
 
     try {
-      await fetch("/api/rendez-vous", {
+      const res = await fetch("/api/rendez-vous", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          typeRdv: format === "tel" ? "telephone" : "presentiel",
-          format,
-          dateRdv: selectedDayFormatted,
-          timeSlot: selectedSlot,
-          creneau: selectedSlot,
           nom,
           email,
-          telephone: fullPhone,
-          adresse: format === "presentiel" ? adresse : undefined,
-          motif: motif + (notes ? ` | Notes : ${notes}` : ""),
-          statut: "abandon_avant_paiement",
-          motifAbandon: "Tunnel Cal.com complété - En attente de règlement bancaire sur Stripe",
+          telephone,
+          adresse: organisation || "Non précisé",
+          format: format === "sap" ? "presentiel" : "tel",
+          date: selectedDayFormatted,
+          creneau: selectedSlot,
+          motif: `${details.title}${organisation ? ` — ${organisation}` : ""}`,
+          notes,
         }),
       });
+
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        throw new Error(data.error || "Impossible d'enregistrer votre rendez-vous.");
+      }
+
+      setScreen("confirmed");
     } catch (err) {
-      console.warn("Log tentative RDV :", err);
+      setErrorMsg(
+        err instanceof Error
+          ? err.message
+          : "Une erreur est survenue. Vous pouvez nous joindre au 06 15 17 77 02."
+      );
+    } finally {
+      setIsSubmitting(false);
     }
-
-    const productId = format === "tel" ? "rdv-tel" : "rdv-presentiel";
-    const params = new URLSearchParams({
-      product: productId,
-      date: selectedDayFormatted,
-      creneau: selectedSlot,
-      nom,
-      email,
-      telephone: fullPhone,
-      ...(format === "presentiel" ? { adresse } : {}),
-    });
-
-    router.push(`/paiement?${params.toString()}`);
   };
 
   return (
     <div ref={containerRef} className="w-full max-w-4xl mx-auto transition-all duration-300">
-
-      {/* ═══════════════════════════════════════════════════════════════════
-          ÉTAPE 1 : SÉLECTION DE LA CONSULTATION (STYLE CAL.COM CARD)
-          ═══════════════════════════════════════════════════════════════════ */}
+      
+      {/* ÉTAPE 1 : CHOIX DU TYPE DE RENDEZ-VOUS */}
       {screen === "select" && (
         <div className="bg-white dark:bg-[#0D1B2A] border-2 border-slate-300 dark:border-white/15 rounded-2xl p-6 sm:p-8 shadow-lg space-y-6">
-          
-          {/* Header Profil */}
           <div className="flex items-center justify-between pb-6 border-b-2 border-slate-200 dark:border-white/10">
             <div className="flex items-center gap-3.5">
-              <div className="relative w-12 h-12 rounded-full overflow-hidden border-2 border-[#087B53]/40 shrink-0 bg-[#0D1B2A] flex items-center justify-center font-heading font-extrabold text-[#E2BA6E] text-base select-none shadow-xs">
+              <div className="relative w-12 h-12 rounded-full overflow-hidden border-2 border-[#087B53]/40 shrink-0 bg-[#0D1B2A] flex items-center justify-center font-heading font-extrabold text-[#E2BA6E] text-base select-none">
                 {!imgError ? (
                   <Image
-                    src="/images/portrait-mounir.jpg"
-                    alt="Mounir Byar"
+                    src="/images/mounir-byar-fondateur.jpg"
+                    alt="Mounir BYAR"
                     fill
                     className="object-cover object-top"
-                    priority
                     onError={() => setImgError(true)}
                   />
                 ) : (
@@ -196,106 +185,70 @@ export default function AgendaDoctolib() {
               </div>
               <div>
                 <h3 className="font-heading font-extrabold text-lg text-slate-900 dark:text-white">
-                  Mounir Byar
+                  Mounir BYAR
                 </h3>
                 <p className="text-xs text-slate-600 dark:text-slate-300 font-medium font-sans">
-                  Cabinet Briser les Frontières • Ingénierie de la Souveraineté
+                  Briser les Frontières · Consultant TIH (RQTH à vie) · Ingénierie Cognitive
                 </p>
               </div>
             </div>
 
-            <div className="hidden sm:inline-flex text-[11px] font-mono text-[#087B53] dark:text-[#34D399] bg-[#087B53]/10 px-3.5 py-1.5 rounded-full font-bold border-2 border-[#087B53]/30">
-              ✓ 0% Riba • Garantie de Sérieux
+            <div className="hidden sm:inline-flex text-[11px] font-mono text-[#087B53] dark:text-[#34D399] bg-[#087B53]/10 px-3.5 py-1.5 rounded-full font-bold border border-[#087B53]/30">
+              ✓ Premier échange offert
             </div>
           </div>
 
-          {/* Liste des 2 Prestations */}
-          <div className="space-y-4">
-            
-            {/* Carte 1 : Première consultation */}
-            <button
-              type="button"
-              onClick={() => {
-                setFormat("tel");
-                setScreen("calendar");
-              }}
-              className="w-full p-5 sm:p-6 rounded-xl border-2 border-slate-300 dark:border-white/15 hover:border-[#087B53] dark:hover:border-[#E2BA6E] bg-slate-50 dark:bg-white/5 hover:bg-white dark:hover:bg-white/10 transition-all cursor-pointer text-left group shadow-xs hover:shadow-md"
-            >
-              <div className="flex items-center justify-between gap-3 mb-2">
-                <span className="font-heading font-bold text-base text-slate-900 dark:text-white group-hover:text-[#087B53] dark:group-hover:text-[#E2BA6E] transition-colors">
-                  Première consultation
-                </span>
-                <span className="text-base font-heading font-bold text-slate-500 group-hover:text-[#087B53] dark:group-hover:text-[#E2BA6E] transition-transform group-hover:translate-x-1">
-                  →
-                </span>
-              </div>
-              
-              <p className="text-xs text-slate-700 dark:text-slate-300 font-sans leading-relaxed mb-4 font-medium">
-                Suite à de nombreux rendez-vous de première consultation non honorés, le paiement est maintenant demandé lors de la réservation afin de garantir votre niveau d&apos;engagement et de sérieux. Diagnostic d&apos;urgence et feuille de route.
-              </p>
+          <div className="space-y-3.5">
+            {(["b2b", "b2g", "sap"] as FormatType[]).map((key) => {
+              const item = FORMAT_DETAILS[key];
+              return (
+                <button
+                  key={key}
+                  type="button"
+                  onClick={() => {
+                    setFormat(key);
+                    setScreen("calendar");
+                  }}
+                  className="w-full p-5 sm:p-6 rounded-xl border-2 border-slate-300 dark:border-white/15 hover:border-[#087B53] dark:hover:border-[#E2BA6E] bg-slate-50 dark:bg-white/5 hover:bg-white dark:hover:bg-white/10 transition-all cursor-pointer text-left group shadow-xs hover:shadow-md"
+                >
+                  <div className="flex items-center justify-between gap-3 mb-1.5">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="font-heading font-bold text-base text-slate-900 dark:text-white group-hover:text-[#087B53] dark:group-hover:text-[#E2BA6E] transition-colors">
+                        {item.title}
+                      </span>
+                      <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#087B53] dark:text-[#34D399] bg-[#087B53]/10 px-2.5 py-0.5 rounded-full">
+                        {item.badge}
+                      </span>
+                    </div>
+                    <span className="text-base font-heading font-bold text-slate-500 group-hover:text-[#087B53] dark:group-hover:text-[#E2BA6E] transition-transform group-hover:translate-x-1">
+                      →
+                    </span>
+                  </div>
 
-              <div className="flex items-center gap-4 text-xs font-mono text-slate-700 dark:text-slate-300 font-semibold">
-                <span className="flex items-center gap-1.5">⏱ 45m</span>
-                <span className="flex items-center gap-1.5 font-extrabold text-[#087B53] dark:text-[#E2BA6E] text-sm">💳 48,95 €</span>
-                <span className="flex items-center gap-1.5 hidden sm:inline-flex">📹 Téléphone / Meet</span>
-              </div>
-            </button>
+                  <p className="text-xs text-slate-700 dark:text-slate-300 font-sans leading-relaxed mb-3 font-medium">
+                    {item.description}
+                  </p>
 
-            {/* Carte 2 : Consultation à domicile */}
-            <button
-              type="button"
-              onClick={() => {
-                setFormat("presentiel");
-                setScreen("calendar");
-              }}
-              className="w-full p-5 sm:p-6 rounded-xl border-2 border-slate-300 dark:border-white/15 hover:border-[#087B53] dark:hover:border-[#E2BA6E] bg-slate-50 dark:bg-white/5 hover:bg-white dark:hover:bg-white/10 transition-all cursor-pointer text-left group shadow-xs hover:shadow-md"
-            >
-              <div className="flex items-center justify-between gap-3 mb-2">
-                <div className="flex items-center gap-2">
-                  <span className="font-heading font-bold text-base text-slate-900 dark:text-white group-hover:text-[#087B53] dark:group-hover:text-[#E2BA6E] transition-colors">
-                    Consultation &amp; Audit In Situ à Domicile
-                  </span>
-                  <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#087B53] dark:text-[#34D399] bg-[#087B53]/10 px-2 py-0.5 rounded-full">
-                    Présentiel
-                  </span>
-                </div>
-                <span className="text-base font-heading font-bold text-slate-500 group-hover:text-[#087B53] dark:group-hover:text-[#E2BA6E] transition-transform group-hover:translate-x-1">
-                  →
-                </span>
-              </div>
-              
-              <p className="text-xs text-slate-700 dark:text-slate-300 font-sans leading-relaxed mb-4 font-medium">
-                Mounir Byar se déplace personnellement à votre domicile (1h15). Sanctuarisation Tahara 360° du lieu de prière, audit d&apos;habitat et diagnostic complet des 8 piliers.
-              </p>
-
-              <div className="flex items-center gap-4 text-xs font-mono text-slate-700 dark:text-slate-300 font-semibold">
-                <span className="flex items-center gap-1.5">⏱ 1h 15m</span>
-                <span className="flex items-center gap-1.5 font-extrabold text-[#087B53] dark:text-[#E2BA6E] text-sm">💳 96,45 €</span>
-                <span className="flex items-center gap-1.5 hidden sm:inline-flex">🏡 À votre domicile</span>
-              </div>
-            </button>
-
+                  <div className="flex flex-wrap items-center gap-4 text-xs font-mono text-slate-700 dark:text-slate-300 font-semibold">
+                    <span>⏱ {item.duration}</span>
+                    <span className="font-extrabold text-[#087B53] dark:text-[#34D399]">
+                      ✓ {item.priceLabel}
+                    </span>
+                    <span className="hidden sm:inline">📍 {item.location}</span>
+                  </div>
+                </button>
+              );
+            })}
           </div>
-
-          {/* Watermark Cal.com */}
-          <div className="pt-3 border-t-2 border-slate-200 dark:border-white/10 text-center">
-            <span className="font-heading font-extrabold text-xs text-slate-400 dark:text-slate-500 tracking-wider">
-              Cal.com
-            </span>
-          </div>
-
         </div>
       )}
 
-      {/* ═══════════════════════════════════════════════════════════════════
-          ÉTAPE 2 : CALENDRIER & CRÉNEAUX 3 COLONNES SANS SCROLL
-          ═══════════════════════════════════════════════════════════════════ */}
+      {/* ÉTAPE 2 : CALENDRIER & CRÉNEAUX 3 COLONNES */}
       {screen === "calendar" && (
         <div className="bg-white dark:bg-[#0D1B2A] border-2 border-slate-300 dark:border-white/15 rounded-2xl shadow-lg overflow-hidden">
-          
           <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-slate-200 dark:divide-white/10">
             
-            {/* COLONNE GAUCHE (DÉTAILS + BOUTON RETOUR) */}
+            {/* COLONNE GAUCHE */}
             <div className="lg:col-span-4 p-6 sm:p-7 flex flex-col justify-between space-y-6 bg-slate-50/70 dark:bg-white/[0.02]">
               <div>
                 <button
@@ -304,76 +257,37 @@ export default function AgendaDoctolib() {
                   className="inline-flex items-center gap-1.5 text-xs font-heading font-bold text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors mb-4 cursor-pointer"
                 >
                   <span>←</span>
-                  <span>Changer de formule</span>
+                  <span>Changer le motif</span>
                 </button>
 
-                <div className="flex items-center gap-3 mb-3">
-                  <div className="relative w-10 h-10 rounded-full overflow-hidden border-2 border-[#087B53]/40 shrink-0 bg-[#0D1B2A] flex items-center justify-center font-heading font-bold text-[#E2BA6E] text-sm select-none">
-                    {!imgError ? (
-                      <Image
-                        src="/images/portrait-mounir.jpg"
-                        alt="Mounir Byar"
-                        fill
-                        className="object-cover object-top"
-                        onError={() => setImgError(true)}
-                      />
-                    ) : (
-                      <span>MB</span>
-                    )}
-                  </div>
-                  <div>
-                    <span className="text-[11px] text-slate-600 dark:text-slate-400 block font-sans font-medium">
-                      Mounir Byar
-                    </span>
-                    <h4 className="font-heading font-extrabold text-base text-slate-900 dark:text-white leading-tight">
-                      {eventTitle}
-                    </h4>
-                  </div>
-                </div>
-
-                {/* Infos d'engagement condensées */}
-                <p className="text-[11px] text-slate-600 dark:text-slate-400 leading-relaxed font-sans mb-4 font-medium">
-                  Garantie de sérieux : paiement demandé à la réservation. Annulation avec remboursement intégral jusqu&apos;à 24h avant l&apos;entretien.
-                </p>
+                <span className="text-[10.5px] font-mono uppercase font-bold text-[#087B53] dark:text-[#34D399]">
+                  {details.badge}
+                </span>
+                <h4 className="font-heading font-extrabold text-base text-slate-900 dark:text-white leading-snug mt-1 mb-3">
+                  {details.title}
+                </h4>
 
                 <div className="space-y-2.5 text-xs font-sans text-slate-700 dark:text-slate-300 pt-3 border-t-2 border-slate-200 dark:border-white/10 font-medium">
-                  <div className="flex items-center gap-2.5">
-                    <span>⏱</span>
-                    <span className="font-bold text-slate-900 dark:text-white">{durationLabel}</span>
+                  <div>⏱ <strong className="text-slate-900 dark:text-white">{details.duration}</strong></div>
+                  <div>📍 {details.location}</div>
+                  <div className="font-mono font-extrabold text-[#087B53] dark:text-[#34D399]">
+                    ✓ {details.priceLabel}
                   </div>
-                  <div className="flex items-center gap-2.5">
-                    <span>📹</span>
-                    <span>{eventLocation}</span>
-                  </div>
-                  <div className="flex items-center gap-2.5">
-                    <span>💳</span>
-                    <span className="font-mono font-extrabold text-[#087B53] dark:text-[#E2BA6E] text-sm">{priceFormatted}</span>
-                  </div>
-                  <div className="flex items-center gap-2.5">
-                    <span>🌐</span>
-                    <span>Europe/Paris</span>
-                  </div>
+                  <div>🌐 Europe/Paris</div>
                 </div>
               </div>
 
-              {/* Rareté discrète */}
-              <div className="pt-3 border-t-2 border-slate-200 dark:border-white/10 text-[10.5px] font-mono text-slate-600 dark:text-slate-400 font-semibold">
-                <span className="text-[#087B53] dark:text-[#34D399] font-extrabold">
-                  ● {currentMonth.fillRate >= 70 ? "Forte affluence (~73% complet)" : "Créneaux ouverts"}
-                </span>
-                <span className="block mt-0.5 opacity-80 capitalize">
-                  {currentMonth.label}
-                </span>
+              <div className="pt-3 border-t-2 border-slate-200 dark:border-white/10 text-[11px] font-mono text-slate-600 dark:text-slate-400">
+                Réponse et confirmation garanties sous 24 h ouvrées.
               </div>
             </div>
 
-            {/* COLONNE CENTRALE (GRILLE DU MOIS) */}
+            {/* COLONNE CENTRALE */}
             <div className="lg:col-span-5 p-6 sm:p-7 space-y-4">
               <div className="flex items-center justify-between">
                 <h4 className="font-heading font-extrabold text-base text-slate-900 dark:text-white capitalize">
                   {currentMonth.label}
                 </h4>
-
                 <div className="flex items-center gap-1.5">
                   <button
                     type="button"
@@ -384,7 +298,7 @@ export default function AgendaDoctolib() {
                       }
                     }}
                     disabled={monthIndex === 0}
-                    className="w-8 h-8 rounded-lg border-2 border-slate-300 dark:border-white/20 bg-white dark:bg-zinc-800 flex items-center justify-center text-xs font-bold text-slate-800 dark:text-white hover:bg-slate-100 dark:hover:bg-zinc-700 disabled:opacity-30 cursor-pointer shadow-xs"
+                    className="w-8 h-8 rounded-lg border-2 border-slate-300 dark:border-white/20 bg-white dark:bg-zinc-800 flex items-center justify-center text-xs font-bold text-slate-800 dark:text-white disabled:opacity-30 cursor-pointer"
                     aria-label="Mois précédent"
                   >
                     ‹
@@ -398,7 +312,7 @@ export default function AgendaDoctolib() {
                       }
                     }}
                     disabled={monthIndex >= MONTHS_DATA.length - 1}
-                    className="w-8 h-8 rounded-lg border-2 border-slate-300 dark:border-white/20 bg-white dark:bg-zinc-800 flex items-center justify-center text-xs font-bold text-slate-800 dark:text-white hover:bg-slate-100 dark:hover:bg-zinc-700 disabled:opacity-30 cursor-pointer shadow-xs"
+                    className="w-8 h-8 rounded-lg border-2 border-slate-300 dark:border-white/20 bg-white dark:bg-zinc-800 flex items-center justify-center text-xs font-bold text-slate-800 dark:text-white disabled:opacity-30 cursor-pointer"
                     aria-label="Mois suivant"
                   >
                     ›
@@ -406,49 +320,38 @@ export default function AgendaDoctolib() {
                 </div>
               </div>
 
-              {/* Noms des jours */}
               <div className="grid grid-cols-7 gap-1 text-center">
-                {dayNamesShort.map((dName) => (
-                  <span
-                    key={dName}
-                    className="text-[10px] font-mono font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider py-1"
-                  >
-                    {dName}
+                {dayNamesShort.map((d) => (
+                  <span key={d} className="text-[10px] font-mono font-bold text-slate-700 dark:text-slate-300 py-1">
+                    {d}
                   </span>
                 ))}
               </div>
 
-              {/* Jours du mois */}
               <div className="grid grid-cols-7 gap-1.5">
                 {Array.from({ length: currentMonth.firstDayOffset }).map((_, i) => (
                   <div key={`empty-${i}`} className="h-9" />
                 ))}
-
                 {Array.from({ length: currentMonth.daysInMonth }).map((_, i) => {
                   const dayNum = i + 1;
                   const isAvailable = currentMonth.availableDays.includes(dayNum);
                   const isSelected = selectedDay === dayNum;
-
                   if (!isAvailable) {
                     return (
-                      <div
-                        key={dayNum}
-                        className="h-9 flex items-center justify-center text-xs font-sans text-slate-300 dark:text-zinc-600 font-medium select-none"
-                      >
+                      <div key={dayNum} className="h-9 flex items-center justify-center text-xs text-slate-300 dark:text-zinc-600 select-none">
                         {dayNum}
                       </div>
                     );
                   }
-
                   return (
                     <button
                       key={dayNum}
                       type="button"
                       onClick={() => setSelectedDay(dayNum)}
-                      className={`h-9 w-full rounded-xl text-xs font-sans font-bold transition-all flex items-center justify-center cursor-pointer ${
+                      className={`h-9 w-full rounded-xl text-xs font-bold transition-all cursor-pointer ${
                         isSelected
-                          ? "bg-[#087B53] text-white font-extrabold shadow-md ring-2 ring-[#087B53]/40"
-                          : "bg-slate-100 hover:bg-emerald-50 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-slate-900 dark:text-zinc-100 font-bold border-2 border-slate-200 dark:border-zinc-700"
+                          ? "bg-[#087B53] text-white shadow-md ring-2 ring-[#087B53]/40"
+                          : "bg-slate-100 hover:bg-emerald-50 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-slate-900 dark:text-zinc-100 border-2 border-slate-200 dark:border-zinc-700"
                       }`}
                     >
                       {dayNum}
@@ -456,294 +359,201 @@ export default function AgendaDoctolib() {
                   );
                 })}
               </div>
-
-              <div className="pt-2 border-t-2 border-slate-200 dark:border-white/10 flex items-center justify-between text-[10.5px] font-mono text-slate-700 dark:text-slate-300 font-semibold">
-                <span>● Ouverts</span>
-                <span className="text-[#087B53] dark:text-[#34D399] font-extrabold">● Sélectionné</span>
-              </div>
             </div>
 
-            {/* COLONNE DROITE (CRÉNEAUX HORAIRES) */}
-            <div className="lg:col-span-3 p-6 sm:p-7 space-y-3.5 bg-slate-50/40 dark:bg-white/[0.02]">
-              <div className="flex items-center justify-between pb-2 border-b-2 border-slate-200 dark:border-white/10">
-                <span className="font-heading font-extrabold text-xs sm:text-sm text-slate-900 dark:text-white capitalize">
+            {/* COLONNE DROITE (CRÉNEAUX) */}
+            <div className="lg:col-span-3 p-6 sm:p-7 space-y-3 bg-slate-50/40 dark:bg-white/[0.02]">
+              <div className="pb-2 border-b-2 border-slate-200 dark:border-white/10">
+                <span className="font-heading font-extrabold text-sm text-slate-900 dark:text-white capitalize">
                   {shortDayLabel}
                 </span>
-
-                <div className="inline-flex rounded-lg border-2 border-slate-300 dark:border-white/20 p-0.5 text-[9px] font-mono">
+              </div>
+              <div className="space-y-2">
+                {SLOTS.map((slot) => (
                   <button
+                    key={slot}
                     type="button"
-                    onClick={() => setTimeFormat("12h")}
-                    className={`px-1.5 py-0.5 rounded cursor-pointer ${
-                      timeFormat === "12h" ? "bg-[#087B53] text-white font-bold" : "text-slate-700 dark:text-slate-300 font-semibold"
+                    onClick={() => {
+                      setSelectedSlot(slot);
+                      setScreen("form");
+                    }}
+                    className={`w-full py-2.5 px-3 rounded-xl border-2 text-center text-xs font-mono font-bold transition-all cursor-pointer ${
+                      selectedSlot === slot
+                        ? "border-[#087B53] bg-[#087B53] text-white"
+                        : "border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 hover:border-[#087B53] text-slate-900 dark:text-white"
                     }`}
                   >
-                    12h
+                    {slot}
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => setTimeFormat("24h")}
-                    className={`px-1.5 py-0.5 rounded cursor-pointer ${
-                      timeFormat === "24h" ? "bg-[#087B53] text-white font-bold" : "text-slate-700 dark:text-slate-300 font-semibold"
-                    }`}
-                  >
-                    24h
-                  </button>
-                </div>
+                ))}
               </div>
-
-              {isFriday && (
-                <div className="p-2.5 rounded-xl bg-amber-500/15 border-2 border-amber-500/30 text-[10.5px] font-mono text-amber-900 dark:text-amber-200 font-bold">
-                  Vendredi : créneaux matin (Jumu&apos;ah après-midi).
-                </div>
-              )}
-
-              {/* Boutons de créneaux */}
-              <div className="space-y-2 max-h-[290px] overflow-y-auto pr-1">
-                {availableSlotsForDay.map((slot) => {
-                  const isSlotActive = selectedSlot === slot;
-                  return (
-                    <button
-                      key={slot}
-                      type="button"
-                      onClick={() => {
-                        setSelectedSlot(slot);
-                        setScreen("form");
-                      }}
-                      className={`w-full py-2.5 px-3 rounded-xl border-2 text-center text-xs font-mono font-bold transition-all cursor-pointer ${
-                        isSlotActive
-                          ? "border-[#087B53] bg-[#087B53] text-white shadow-sm"
-                          : "border-2 border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 hover:border-[#087B53] hover:bg-emerald-50/50 dark:hover:bg-zinc-700 text-slate-900 dark:text-white font-bold shadow-2xs"
-                      }`}
-                    >
-                      {slot}
-                    </button>
-                  );
-                })}
-              </div>
-
-              <p className="text-[10.5px] text-center text-slate-600 dark:text-slate-400 font-mono font-medium pt-1">
-                Cliquez sur un horaire pour continuer →
-              </p>
             </div>
-
           </div>
-
-          <div className="py-2.5 text-center border-t-2 border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/[0.02]">
-            <span className="font-heading font-extrabold text-[11px] text-slate-400 dark:text-slate-500 tracking-wider">
-              Cal.com
-            </span>
-          </div>
-
         </div>
       )}
 
-      {/* ═══════════════════════════════════════════════════════════════════
-          ÉTAPE 3 : FORMULAIRE DE COORDONNÉES 2 COLONNES SANS SCROLL
-          ═══════════════════════════════════════════════════════════════════ */}
+      {/* ÉTAPE 3 : COORDONNÉES */}
       {screen === "form" && (
-        <div className="bg-white dark:bg-[#0D1B2A] border-2 border-slate-300 dark:border-white/15 rounded-2xl shadow-lg overflow-hidden p-6 sm:p-8">
-          
+        <div className="bg-white dark:bg-[#0D1B2A] border-2 border-slate-300 dark:border-white/15 rounded-2xl shadow-lg p-6 sm:p-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-slate-200 dark:divide-white/10 gap-6 lg:gap-8">
             
-            {/* RÉCAPITULATIF GAUCHE */}
             <div className="lg:col-span-5 space-y-5 pb-6 lg:pb-0">
               <button
                 type="button"
                 onClick={() => setScreen("calendar")}
-                className="inline-flex items-center gap-1.5 text-xs font-heading font-bold text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 text-xs font-heading font-bold text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white cursor-pointer"
               >
                 <span>←</span>
-                <span>Changer la date ou l&apos;heure</span>
+                <span>Modifier la date ou l&apos;heure</span>
               </button>
 
-              <div className="flex items-center gap-3">
-                <div className="relative w-11 h-11 rounded-full overflow-hidden border-2 border-[#087B53]/40 shrink-0 bg-[#0D1B2A] flex items-center justify-center font-heading font-bold text-[#E2BA6E] text-sm select-none shadow-xs">
-                  {!imgError ? (
-                    <Image
-                      src="/images/portrait-mounir.jpg"
-                      alt="Mounir Byar"
-                      fill
-                      className="object-cover object-top"
-                      onError={() => setImgError(true)}
-                    />
-                  ) : (
-                    <span>MB</span>
-                  )}
-                </div>
-                <div>
-                  <span className="text-[11px] text-slate-600 dark:text-slate-400 block font-sans font-medium">
-                    Mounir Byar
-                  </span>
-                  <h4 className="font-heading font-extrabold text-base text-slate-900 dark:text-white leading-tight">
-                    {eventTitle}
-                  </h4>
-                </div>
+              <div>
+                <span className="text-[11px] font-mono uppercase font-bold text-[#087B53] dark:text-[#34D399]">
+                  {details.badge}
+                </span>
+                <h4 className="font-heading font-extrabold text-lg text-slate-900 dark:text-white mt-1">
+                  {details.title}
+                </h4>
               </div>
 
-              {/* Récap visuel du rendez-vous */}
-              <div className="p-5 rounded-2xl bg-slate-50 dark:bg-[#142238] border-2 border-slate-200 dark:border-white/10 space-y-2.5 text-xs font-sans shadow-xs">
-                <div className="flex items-center gap-2 font-extrabold text-[#087B53] dark:text-[#E2BA6E] capitalize text-sm">
-                  <span>📅</span>
-                  <span>{selectedDayFormatted}</span>
+              <div className="p-5 rounded-2xl bg-slate-50 dark:bg-[#142238] border-2 border-slate-200 dark:border-white/10 space-y-2 text-xs">
+                <div className="font-extrabold text-[#087B53] dark:text-[#E2BA6E] capitalize text-sm">
+                  📅 {selectedDayFormatted}
                 </div>
-                <div className="flex items-center gap-2 font-mono font-bold text-slate-900 dark:text-white">
-                  <span>⏰</span>
-                  <span>{selectedSlot} ({durationLabel})</span>
+                <div className="font-mono font-bold text-slate-900 dark:text-white">
+                  ⏰ {selectedSlot} ({details.duration})
                 </div>
-                <div className="flex items-center gap-2 text-slate-700 dark:text-slate-300 font-semibold">
-                  <span>📹</span>
-                  <span>{eventLocation}</span>
+                <div className="text-slate-700 dark:text-slate-300 font-semibold">
+                  📍 {details.location}
                 </div>
-                <div className="flex items-center gap-2 font-extrabold text-[#087B53] dark:text-[#34D399] pt-2 border-t-2 border-slate-200 dark:border-white/10 text-sm">
-                  <span>💳</span>
-                  <span>{priceFormatted} (Paiement sécurisé)</span>
+                <div className="font-extrabold text-[#087B53] dark:text-[#34D399] pt-2 border-t border-slate-200 dark:border-white/10">
+                  ✓ {details.priceLabel}
                 </div>
               </div>
-
-              <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed font-medium">
-                Vous recevrez 2 e-mails : un reçu bancaire immédiat, puis votre convocation personnalisée. Remboursement garanti en cas d&apos;annulation 24h avant.
-              </p>
             </div>
 
-            {/* FORMULAIRE DROITE */}
-            <div className="lg:col-span-7 pt-6 lg:pt-0 pl-0 lg:pl-4">
-              <form onSubmit={handleProceedToPayment} className="space-y-4">
+            <div className="lg:col-span-7 pt-6 lg:pt-0 lg:pl-4">
+              <form onSubmit={handleSubmit} className="space-y-4">
                 <div>
                   <label className="block text-xs font-heading font-bold text-slate-900 dark:text-slate-100 mb-1.5">
-                    Votre nom complet *
+                    Nom complet *
                   </label>
                   <input
                     required
                     type="text"
                     value={nom}
                     onChange={(e) => setNom(e.target.value)}
-                    placeholder="Ex: Tariq Mansouri"
-                    className="w-full px-4 py-2.5 rounded-xl border-2 border-slate-300 dark:border-white/20 bg-white dark:bg-[#0A1128] text-xs font-semibold text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#087B53] focus:ring-2 focus:ring-[#087B53]/20 shadow-xs transition-colors"
+                    placeholder="Ex : Claire Moreau"
+                    className="w-full px-4 py-2.5 rounded-xl border-2 border-slate-300 dark:border-white/20 bg-white dark:bg-[#0A1128] text-xs font-semibold text-slate-900 dark:text-white focus:outline-none focus:border-[#087B53]"
                   />
                 </div>
 
-                <div>
-                  <label className="block text-xs font-heading font-bold text-slate-900 dark:text-slate-100 mb-1.5">
-                    Adresse e-mail *
-                  </label>
-                  <input
-                    required
-                    type="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="Ex: tariq@exemple.com"
-                    className="w-full px-4 py-2.5 rounded-xl border-2 border-slate-300 dark:border-white/20 bg-white dark:bg-[#0A1128] text-xs font-semibold text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#087B53] focus:ring-2 focus:ring-[#087B53]/20 shadow-xs transition-colors"
-                  />
-                </div>
+                {format !== "sap" && (
+                  <div>
+                    <label className="block text-xs font-heading font-bold text-slate-900 dark:text-slate-100 mb-1.5">
+                      Entreprise / Institution &amp; Fonction *
+                    </label>
+                    <input
+                      required
+                      type="text"
+                      value={organisation}
+                      onChange={(e) => setOrganisation(e.target.value)}
+                      placeholder="Ex : Groupe Nexia — DRH / DAF / France Travail"
+                      className="w-full px-4 py-2.5 rounded-xl border-2 border-slate-300 dark:border-white/20 bg-white dark:bg-[#0A1128] text-xs font-semibold text-slate-900 dark:text-white focus:outline-none focus:border-[#087B53]"
+                    />
+                  </div>
+                )}
 
-                <div>
-                  <label className="block text-xs font-heading font-bold text-slate-900 dark:text-slate-100 mb-1.5">
-                    Numéro de téléphone *
-                  </label>
-                  <div className="flex gap-2">
-                    <select
-                      value={indicatif}
-                      onChange={(e) => setIndicatif(e.target.value)}
-                      className="px-3 py-2.5 rounded-xl border-2 border-slate-300 dark:border-white/20 bg-white dark:bg-[#0A1128] text-xs font-mono font-bold text-slate-900 dark:text-white focus:outline-none focus:border-[#087B53] shadow-xs"
-                    >
-                      <option value="+33">🇫🇷 +33</option>
-                      <option value="+32">🇧🇪 +32</option>
-                      <option value="+41">🇨🇭 +41</option>
-                      <option value="+212">🇲🇦 +212</option>
-                      <option value="+213">🇩🇿 +213</option>
-                      <option value="+216">🇹🇳 +216</option>
-                      <option value="+1">🇨🇦 +1</option>
-                    </select>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs font-heading font-bold text-slate-900 dark:text-slate-100 mb-1.5">
+                      Email *
+                    </label>
+                    <input
+                      required
+                      type="email"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="nom@organisation.fr"
+                      className="w-full px-4 py-2.5 rounded-xl border-2 border-slate-300 dark:border-white/20 bg-white dark:bg-[#0A1128] text-xs font-semibold text-slate-900 dark:text-white focus:outline-none focus:border-[#087B53]"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-heading font-bold text-slate-900 dark:text-slate-100 mb-1.5">
+                      Téléphone *
+                    </label>
                     <input
                       required
                       type="tel"
                       value={telephone}
                       onChange={(e) => setTelephone(e.target.value)}
                       placeholder="06 12 34 56 78"
-                      className="flex-1 px-4 py-2.5 rounded-xl border-2 border-slate-300 dark:border-white/20 bg-white dark:bg-[#0A1128] text-xs font-mono font-bold text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#087B53] shadow-xs"
+                      className="w-full px-4 py-2.5 rounded-xl border-2 border-slate-300 dark:border-white/20 bg-white dark:bg-[#0A1128] text-xs font-mono font-bold text-slate-900 dark:text-white focus:outline-none focus:border-[#087B53]"
                     />
                   </div>
                 </div>
 
-                {format === "presentiel" && (
-                  <div>
-                    <label className="block text-xs font-heading font-bold text-slate-900 dark:text-slate-100 mb-1.5">
-                      Adresse complète (pour le déplacement à domicile) *
-                    </label>
-                    <input
-                      required
-                      type="text"
-                      value={adresse}
-                      onChange={(e) => setAdresse(e.target.value)}
-                      placeholder="N° rue, bâtiment, code postal, ville, interphone"
-                      className="w-full px-4 py-2.5 rounded-xl border-2 border-slate-300 dark:border-white/20 bg-white dark:bg-[#0A1128] text-xs font-semibold text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#087B53] focus:ring-2 focus:ring-[#087B53]/20 shadow-xs transition-colors"
-                    />
-                  </div>
-                )}
-
                 <div>
                   <label className="block text-xs font-heading font-bold text-slate-900 dark:text-slate-100 mb-1.5">
-                    Motif de consultation *
+                    Précisions sur votre contexte (facultatif)
                   </label>
-                  <select
-                    value={motif}
-                    onChange={(e) => setMotif(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-xl border-2 border-slate-300 dark:border-white/20 bg-white dark:bg-[#0A1128] text-xs font-semibold text-slate-900 dark:text-white focus:outline-none focus:border-[#087B53] shadow-xs"
-                  >
-                    <option value="Charge mentale, anxiété & perte de Khuchu">Charge mentale, anxiété &amp; perte de Khuchu</option>
-                    <option value="Surmenage, fatigue décisionnelle & burn-out">Surmenage, fatigue décisionnelle &amp; burn-out</option>
-                    <option value="Procrastination chronique (At-Taswîf) & écrans">Procrastination chronique (At-Taswîf) &amp; écrans</option>
-                    <option value="Perte d'alignement avec les valeurs spirituelles">Perte d&apos;alignement avec les valeurs spirituelles</option>
-                    <option value="Soutien face à une épreuve (Deuil, maladie, transition)">Soutien face à une épreuve (Deuil, maladie, transition)</option>
-                    <option value="Autre motif personnel">Autre motif personnel</option>
-                  </select>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-heading font-bold text-slate-900 dark:text-slate-100 mb-1.5">
-                    Notes complémentaires (facultatif)
-                  </label>
-                  <input
-                    type="text"
+                  <textarea
+                    rows={3}
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
-                    placeholder="Éléments utiles pour préparer notre rendez-vous"
-                    className="w-full px-4 py-2.5 rounded-xl border-2 border-slate-300 dark:border-white/20 bg-white dark:bg-[#0A1128] text-xs font-semibold text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#087B53] shadow-xs"
+                    placeholder="Effectif ETP, enjeux QVCT/OETH, nombre de bénéficiaires ou besoin Life-Reset..."
+                    className="w-full px-4 py-2.5 rounded-xl border-2 border-slate-300 dark:border-white/20 bg-white dark:bg-[#0A1128] text-xs font-semibold text-slate-900 dark:text-white focus:outline-none focus:border-[#087B53]"
                   />
                 </div>
+
+                {errorMsg && (
+                  <p className="text-xs font-bold text-red-600 dark:text-red-400">{errorMsg}</p>
+                )}
 
                 <div className="flex items-center justify-end gap-3 pt-4 border-t-2 border-slate-200 dark:border-white/10">
                   <button
                     type="button"
                     onClick={() => setScreen("calendar")}
-                    className="px-5 py-3 rounded-xl border-2 border-slate-300 dark:border-white/20 text-xs font-heading font-bold text-slate-700 dark:text-slate-300 hover:text-slate-900 hover:border-slate-400 dark:hover:text-white cursor-pointer transition-colors shadow-xs"
+                    className="px-5 py-2.5 rounded-xl border-2 border-slate-300 dark:border-white/20 text-xs font-heading font-bold text-slate-700 dark:text-slate-300 cursor-pointer"
                   >
                     Retour
                   </button>
-
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="px-7 py-3 rounded-xl bg-[#087B53] hover:bg-[#065F41] text-white text-xs font-heading font-bold uppercase tracking-wider transition-all shadow-md hover:shadow-lg cursor-pointer disabled:opacity-50"
+                    className="px-7 py-3 rounded-xl bg-[#087B53] hover:bg-[#065F41] text-white text-xs font-heading font-bold uppercase tracking-wider shadow-md cursor-pointer disabled:opacity-50"
                   >
-                    {isSubmitting ? "Initialisation..." : `Payer pour réserver (${priceFormatted})`}
+                    {isSubmitting ? "Confirmation..." : "Confirmer ce créneau"}
                   </button>
                 </div>
               </form>
             </div>
-
           </div>
-
-          <div className="mt-6 pt-3 text-center border-t-2 border-slate-200 dark:border-white/10">
-            <span className="font-heading font-extrabold text-xs text-slate-400 dark:text-slate-500 tracking-wider">
-              Cal.com
-            </span>
-          </div>
-
         </div>
       )}
 
+      {/* ÉTAPE 4 : CONFIRMATION */}
+      {screen === "confirmed" && (
+        <div className="bg-white dark:bg-[#0D1B2A] border-2 border-[#087B53] rounded-2xl p-8 text-center space-y-4 shadow-lg">
+          <div className="w-14 h-14 rounded-full bg-[#087B53]/15 text-[#087B53] dark:text-[#34D399] flex items-center justify-center mx-auto text-2xl font-bold">
+            ✓
+          </div>
+          <h3 className="font-heading font-extrabold text-2xl text-slate-900 dark:text-white">
+            Votre rendez-vous est enregistré
+          </h3>
+          <p className="text-sm text-slate-600 dark:text-slate-300 max-w-lg mx-auto">
+            <strong>{details.title}</strong> — <span className="capitalize">{selectedDayFormatted}</span> à{" "}
+            <strong>{selectedSlot}</strong>. Mounir BYAR vous confirme le lien de connexion par e-mail sous 24 h ouvrées.
+          </p>
+          <button
+            type="button"
+            onClick={() => setScreen("select")}
+            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full border-2 border-slate-300 dark:border-white/20 text-xs font-heading font-bold text-slate-800 dark:text-white cursor-pointer"
+          >
+            Prendre un autre rendez-vous
+          </button>
+        </div>
+      )}
     </div>
   );
 }

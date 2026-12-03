@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, useEffect } from "react";
+import { useRef, useState } from "react";
 import { motion, AnimatePresence, useScroll, useMotionValueEvent } from "framer-motion";
 
 export interface ComesPillar {
@@ -21,71 +21,71 @@ export const COMES_DATA: ComesPillar[] = [
     letter: "C",
     num: "01",
     name: "Clarifier",
-    tag: "COGNITION & ATTENTION",
-    subtitle: "Cartographier les sources de surcharge avant d'agir et désengorger la mémoire de travail.",
+    tag: "DIAGNOSTIC & CHARGE EXTRINSÈQUE",
+    subtitle: "Cartographier précisément les sources de surcharge cognitive avant d'agir.",
     diagnostic:
-      "Sans diagnostic rigoureux, toute intervention reste superficielle. La surcharge cognitive accumulée par les micro-décisions, l'entropie administrative et les sollicitations numériques désordonnées sature la mémoire de travail et dissout la volonté.",
+      "Sans diagnostic rigoureux, toute action QVCT reste cosmétique. L'entropie visuelle, la complexité des tâches, les dossiers en suspens (Effet Zeigarnik) et la charge informationnelle saturent la mémoire de travail (Théorie de Sweller).",
     reponse:
-      "Cartographie cognitive complète à 360° : questionnaire propriétaire, identification précise des points de friction mentale, fermeture des boucles décisionnelles ouvertes et clarification chirurgicale des priorités réelles.",
-    livrable: "Cartographie cognitive complète sous 72 h + matrice des priorités souveraines.",
-    deploiement: "Niveaux 1 (30J), 2 (3M) & 3 (9M)",
-    metric: "+62% de bande passante libérée",
+      "Questionnaire propriétaire validé et analyse complète des facteurs de friction : interruptions, charge numérique, ergonomie du poste (bureau et télétravail) et indicateurs RH. Clôture immédiate des boucles ouvertes.",
+    livrable: "Cartographie cognitive complète par service ou par poste, livrée sous 72 h.",
+    deploiement: "Niveaux 1 (1 mois), 2 (3 mois) & 3 (9 mois) · B2G",
+    metric: "Diagnostic complet sous 72 h",
   },
   {
     letter: "O",
     num: "02",
     name: "Organiser",
-    tag: "ARCHITECTURE SPATIALE & TEMPORELLE",
-    subtitle: "Restructurer les flux, l'environnement (Tahara 360°) et sanctuariser l'agenda autour de la Salât.",
+    tag: "ERGONOMIE SPATIALE & FLUX DE TRAVAIL",
+    subtitle: "Restructurer l'environnement matériel et les flux pour protéger l'attention.",
     diagnostic:
-      "L'encombrement physique de l'habitat et la désorganisation de l'agenda sabotent directement la clarté d'esprit et le recueillement. L'éparpillement spatial et les urgences subies transforment la prière en contrainte stressante plutôt qu'en sanctuaire.",
+      "Un espace de télétravail encombré et des processus documentaires défaillants imposent des centaines de micro-décisions inutiles par jour. Le cerveau s'épuise en régulation de bas niveau au détriment de la valeur ajoutée (charge germane).",
     reponse:
-      "L'Architecture de la Tahara 360° : optimisation ergonomique de votre sanctuaire de prière et de votre espace de travail, sanctuarisation de plages de concentration profonde et réalignement invariable du rythme quotidien autour des 5 prières sacrées.",
-    livrable: "Plan d'organisation spatiale et temporelle sur-mesure + calendrier sanctuarisé.",
-    deploiement: "Niveaux 1 (30J), 2 (3M) & 3 (9M)",
-    metric: "5 prières à l'heure sanctuarisées",
+      "Intervention directe sur la matérialité de l'espace de travail (Art. L1222-9 du Code du travail) et co-construction de flux fluides : protocoles de réunions, communication asynchrone, simplification des outils et blocs de travail profond.",
+    livrable: "Plan d'organisation cognitif, poste rationalisé et calendrier de mise en œuvre.",
+    deploiement: "Niveaux 1 (1 mois), 2 (3 mois) & 3 (9 mois) · B2G",
+    metric: "−68 % de charge cognitive ressentie",
   },
   {
     letter: "M",
     num: "03",
     name: "Maîtriser",
-    tag: "MÉTACOGNITION & DISCIPLINE DU NAFS",
-    subtitle: "Dompter les automatismes, éradiquer la procrastination (At-Taswîf) et maîtriser l'attention numérique.",
+    tag: "MÉTACOGNITION & AUTORÉGULATION",
+    subtitle: "Développer l'immunité attentionnelle et les compétences métacognitives.",
     diagnostic:
-      "Le multitâche compulsif, la sur-stimulation algorithmique et le report systématique (At-Taswîf) créent une boucle de dépendance dopaminergique. Cette érosion de la volonté installe un sentiment toxique de culpabilité et d'impuissance.",
+      "Sous pression permanente, le cerveau bascule en tunnel cognitif : le taux d'erreur grimpe de 28 % et le multitâche compulsif fragmente l'attention. Les injonctions managériales ne suffisent pas sans formation aux mécanismes cérébraux.",
     reponse:
-      "Formation pratique aux mécanismes cérébraux et discipline du Nafs : barrières infranchissables contre les distractions, protocoles de filtrage numérique radical et techniques d'exécution immédiate pour transformer l'intention en acte souverain.",
-    livrable: "Guide personnel de maîtrise métacognitive + protocoles d'immunité attentionnelle.",
-    deploiement: "Niveaux 2 (3M) & 3 (9M)",
-    metric: "Rupture définitive avec At-Taswîf",
+      "Formation opérationnelle issue des sciences cognitives (Baddeley, Kahneman, Gross) : reconnaissance des signaux d'alerte de fatigue décisionnelle, matrices de priorisation charge/impact, gestion des interruptions et hygiène numérique.",
+    livrable: "Modules de formation opérationnels + guide personnel de maîtrise cognitive.",
+    deploiement: "Niveaux 2 (3 mois) & 3 (9 mois)",
+    metric: "Exosquelette logistique & mental",
   },
   {
     letter: "E",
     num: "04",
     name: "Énergiser",
-    tag: "SOMATIQUE & SYSTÈME NERVEUX",
-    subtitle: "Réguler le tonus vagal, faire chuter le cortisol et restaurer la vitalité somatique pour habiter le Khuchu'.",
+    tag: "RESTAURATION DE L'ATTENTION (KAPLAN ART)",
+    subtitle: "Régénérer le capital cérébral et prévenir l'épuisement professionnel (RPS).",
     diagnostic:
-      "La volonté sans énergie physiologique s'effondre inévitablement. Le manque de récupération, le stress chronique en mode survie et la respiration superficielle transforment l'adoration en une suite de gestes mécaniques vidés de présence du cœur.",
+      "L'attention dirigée est un réservoir biologique fini. L'hyperconnexion, la privation de récupération et l'absence de sas entre vie professionnelle et vie privée entraînent une charge allostatique toxique menant au burn-out (45 000 € / sinistre).",
     reponse:
-      "Restauration somatique et métabolique : décompression posturale, synchronisation respiratoire pour stimuler le nerf vague, optimisation des rythmes du sommeil et rééducation de la vitalité pour habiter une présence vivante devant le Créateur.",
-    livrable: "Programme d'énergisation somatique sur 8 semaines adapté aux contraintes réelles.",
-    deploiement: "Niveaux 2 (3M) & 3 (9M)",
-    metric: "-40% de cortisol dès 7 jours",
+      "Application de la Théorie de la Restauration de l'Attention (Rachel & Stephen Kaplan) : sanctuarisation de zones à « fascination douce », optimisation des cycles de micro/macro-pauses, rituels d'ouverture/clôture et droit effectif à la déconnexion.",
+    livrable: "Programme d'énergisation cognitive sur 8 semaines adapté aux contraintes métier.",
+    deploiement: "Niveaux 2 (3 mois) & 3 (9 mois)",
+    metric: "−23 % d'absentéisme moyen",
   },
   {
     letter: "S",
     num: "05",
     name: "Stabiliser",
-    tag: "ISTIQAMA & SOUVERAINETÉ (EXCLUSIF MISSION 9 MOIS)",
-    subtitle: "Ancrer les nouvelles pratiques dans la durée pour forger une constance inébranlable.",
+    tag: "ANCRAGE LONG TERME & MÉTROLOGIE QAI",
+    subtitle: "Pérenniser la performance cognitive et piloter l'impact dans la durée.",
     diagnostic:
-      "Tout changement temporaire sans ancrage systémique finit par régresser. Sans accompagnement dans le temps long, les vieilles habitudes et la charge mentale reprennent le dessus dès que survient une période d'épreuve ou de grande fatigue.",
+      "Sans gouvernance durable ni mesure objective, les organisations retombent dans leurs anciens réflexes sous 6 mois, annulant l'investissement initial en prévention des RPS.",
     reponse:
-      "Ce pilier est l'apanage exclusif du Mandat Khalifa sur 9 mois : ancrage définitif de l'Istiqama (constance durable), sanctuarisation pérenne des rituels, tableau de bord de suivi souverain et veille haute fidélité pour que la transformation devienne une seconde nature.",
-    livrable: "Tableau de bord de suivi souverain + revues mensuelles + veille continue.",
-    deploiement: "Exclusif Mission 9 Mois (Accompagnement Élite)",
-    metric: "100% de maintien & Istiqama inébranlable",
+      "Transfert complet d'autonomie sur 9 mois (144 h) : tableaux de bord cognitifs mensuels, revues trimestrielles de direction, formation de référents internes et audits métrologiques continus de la Qualité de l'Air Intérieur (QAI : CO2, COV, hygrométrie).",
+    livrable: "Plateforme de suivi + audits QAI + rapport annuel d'impact et SROI certifié.",
+    deploiement: "Exclusif Niveau 3 — Programme Premium (9 mois / 144 h)",
+    metric: "Souveraineté & autonomie pérenne",
   },
 ];
 
@@ -93,31 +93,23 @@ export default function ComesScrollytelling() {
   const containerRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
 
-  // Hook Framer Motion useScroll pour verrouiller la progression
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start start", "end end"],
   });
 
-  // Découpage en 5 tranches équitables pour C, O, M, E, S
   useMotionValueEvent(scrollYProgress, "change", (latest) => {
-    const totalPillars = COMES_DATA.length;
-    // Index de 0 à 4
-    const newIndex = Math.min(
-      Math.floor(latest * totalPillars),
-      totalPillars - 1
-    );
-    if (newIndex >= 0 && newIndex !== activeIndex) {
-      setActiveIndex(newIndex);
+    const idx = Math.min(COMES_DATA.length - 1, Math.floor(latest * COMES_DATA.length));
+    if (idx !== activeIndex) {
+      setActiveIndex(idx);
     }
   });
 
-  // Permet aussi de sauter directement à une lettre en cliquant dessus
   const handlePillarClick = (idx: number) => {
     setActiveIndex(idx);
     if (!containerRef.current) return;
     const rect = containerRef.current.getBoundingClientRect();
-    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
     const containerTop = rect.top + scrollTop;
     const totalHeight = containerRef.current.offsetHeight - window.innerHeight;
     const targetScroll = containerTop + (idx / COMES_DATA.length) * totalHeight + 10;
@@ -127,26 +119,20 @@ export default function ComesScrollytelling() {
   const pillar = COMES_DATA[activeIndex] || COMES_DATA[0];
 
   return (
-    <div
-      ref={containerRef}
-      className="relative w-full h-[320vh] sm:h-[350vh]"
-    >
-      {/* ═══════════════════════════════════════════════════════════════
-          CONTENEUR STICKY : RESTE EN PLACE PENDANT LE SCROLL
-          ═══════════════════════════════════════════════════════════════ */}
+    <div ref={containerRef} className="relative w-full h-[320vh] sm:h-[350vh]">
       <div className="sticky top-20 sm:top-24 w-full min-h-[calc(100vh-5rem)] flex flex-col justify-center py-6 sm:py-8 overflow-hidden z-20">
         <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-12 w-full">
           
-          {/* EN-TÊTE ÉDITORIAL FIXE */}
+          {/* EN-TÊTE FIXE */}
           <div className="mb-6 sm:mb-8 text-left">
             <span className="text-[11px] font-mono uppercase tracking-[0.22em] text-[#087B53] dark:text-[#E2BA6E] font-bold">
-              LES 5 PILIERS D&apos;ACTION OPÉRATIONNELLE
+              PROPRIÉTÉ INTELLECTUELLE INPI · 5 PILIERS OPÉRATIONNELS
             </span>
             <h2 className="font-heading font-extrabold text-2xl sm:text-4xl lg:text-5xl text-[var(--text-primary)] tracking-tight mt-1.5">
-              L&apos;Architecture Complète du Protocole C.O.M.E.S.
+              L&apos;Architecture Complète de la Méthode C.O.M.E.S.
             </h2>
             <p className="mt-2 text-xs sm:text-sm text-[var(--text-secondary)] max-w-3xl leading-relaxed">
-              Chaque pilier s&apos;attaque à un niveau d&apos;entropie précis. La Salât est le sceau divin invariable qui unifie l&apos;ensemble, soutenu par une rigueur scientifique sans compromis.
+              Une approche systémique issue de la neuro-ergonomie et des sciences cognitives (Sweller, Baddeley, Kaplan, Zeigarnik) avec des livrables mesurables avant et après intervention.
             </p>
           </div>
 
@@ -159,19 +145,19 @@ export default function ComesScrollytelling() {
                   key={p.letter}
                   type="button"
                   onClick={() => handlePillarClick(idx)}
-                  className={`group relative flex items-center gap-2 px-3.5 sm:px-5 py-2 rounded-xl border transition-all cursor-pointer font-heading font-extrabold text-sm sm:text-base ${
+                  className={`group relative flex items-center gap-2 px-3.5 sm:px-5 py-2 rounded-xl border-2 transition-all cursor-pointer font-heading font-extrabold text-sm sm:text-base ${
                     isActive
                       ? "bg-[#087B53] text-white border-[#087B53] dark:bg-[#E2BA6E] dark:text-[#0A1128] dark:border-[#E2BA6E] shadow-md scale-105"
-                      : "bg-[var(--surface)] text-[var(--text-secondary)] border-[var(--border)] hover:border-[#087B53]/50 hover:text-[var(--text-primary)]"
+                      : "bg-white dark:bg-[#0D1B2A] text-slate-700 dark:text-slate-300 border-slate-300 dark:border-white/15 hover:border-[#087B53] hover:text-slate-900 dark:hover:text-white"
                   }`}
                 >
                   <span className="text-base sm:text-lg">{p.letter}</span>
-                  <span className="hidden md:inline font-sans font-medium text-xs tracking-normal">
+                  <span className="hidden md:inline font-sans font-semibold text-xs tracking-normal">
                     {p.name}
                   </span>
                   {p.letter === "S" && (
-                    <span className="text-[9px] font-mono uppercase px-1.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 dark:text-amber-900 font-bold ml-1">
-                      9M
+                    <span className="text-[9px] font-mono uppercase px-1.5 py-0.5 rounded-full bg-amber-500/20 text-amber-800 dark:text-amber-300 font-bold ml-1">
+                      Niv. 3
                     </span>
                   )}
                 </button>
@@ -179,16 +165,13 @@ export default function ComesScrollytelling() {
             })}
 
             <div className="ml-auto hidden lg:flex items-center gap-2 text-[11px] font-mono text-[var(--text-secondary)]">
-              <span>Scrollez pour faire défiler</span>
+              <span>Scrollez pour explorer chaque pilier</span>
               <span className="animate-bounce">↓</span>
             </div>
           </div>
 
-          {/* ═══════════════════════════════════════════════════════════════
-              CARTE DYNAMIQUE UNIQUE DU PILIER ACTIF (STYLE SCREENSHOT)
-              ═══════════════════════════════════════════════════════════════ */}
-          <div className="relative w-full rounded-2xl sm:rounded-3xl bg-[var(--surface)] border border-[var(--border)] shadow-xl overflow-hidden min-h-[340px] sm:min-h-[360px] flex flex-col justify-center">
-            
+          {/* CARTE DYNAMIQUE UNIQUE DU PILIER ACTIF */}
+          <div className="relative w-full rounded-2xl sm:rounded-3xl bg-white dark:bg-[#0D1B2A] border-2 border-slate-300 dark:border-white/15 shadow-xl overflow-hidden min-h-[340px] sm:min-h-[360px] flex flex-col justify-center">
             <AnimatePresence mode="wait">
               <motion.div
                 key={pillar.letter}
@@ -198,7 +181,7 @@ export default function ComesScrollytelling() {
                 transition={{ duration: 0.35, ease: "easeOut" }}
                 className="p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start"
               >
-                {/* COLONNE GAUCHE (LETTRE MONUMENTALE & TAG) */}
+                {/* COLONNE GAUCHE */}
                 <div className="lg:col-span-3 space-y-2.5">
                   <div className="flex items-baseline gap-3">
                     <span className="font-heading text-5xl sm:text-6xl font-black text-[#087B53] dark:text-[#E2BA6E]">
@@ -208,71 +191,60 @@ export default function ComesScrollytelling() {
                       // {pillar.num}
                     </span>
                   </div>
-
-                  <span className="block text-[11px] font-mono uppercase tracking-[0.16em] text-[var(--text-secondary)] font-bold">
+                  <p className="text-[11px] font-mono uppercase tracking-[0.16em] text-[var(--text-secondary)] font-bold">
                     {pillar.tag}
-                  </span>
-
-                  <div className="inline-block px-3 py-1 rounded-full bg-[#087B53]/10 text-[#087B53] dark:text-[#34D399] text-[10.5px] font-mono font-bold border border-[#087B53]/20">
-                    {pillar.metric}
+                  </p>
+                  <div className="pt-1">
+                    <span className="inline-flex text-[11px] font-mono bg-[#087B53]/10 text-[#087B53] dark:text-[#34D399] px-3 py-1 rounded-full font-bold border border-[#087B53]/25">
+                      {pillar.metric}
+                    </span>
                   </div>
-
-                  <div className="text-[11px] font-mono text-[var(--text-secondary)] pt-1.5">
-                    Déploiement :{" "}
-                    <strong className="text-[var(--text-primary)]">
-                      {pillar.deploiement}
-                    </strong>
-                  </div>
+                  <p className="text-[11px] font-mono text-[var(--text-secondary)] pt-1">
+                    Déploiement : <strong className="text-[var(--text-primary)]">{pillar.deploiement}</strong>
+                  </p>
                 </div>
 
-                {/* COLONNE CENTRALE (NOM & SOUS-TITRE) */}
-                <div className="lg:col-span-4 space-y-2.5">
-                  <h3 className="font-heading font-extrabold text-2xl sm:text-3xl text-[var(--text-primary)] leading-tight">
+                {/* COLONNE CENTRALE */}
+                <div className="lg:col-span-4 space-y-2">
+                  <h3 className="font-heading font-extrabold text-2xl sm:text-3xl text-[var(--text-primary)]">
                     {pillar.name}
                   </h3>
-                  <p className="text-sm font-sans text-[var(--text-primary)] dark:text-[#E2BA6E] font-medium leading-relaxed">
+                  <p className="text-sm font-semibold text-[#087B53] dark:text-[#E2BA6E] leading-relaxed">
                     {pillar.subtitle}
                   </p>
                 </div>
 
-                {/* COLONNE DROITE (DIAGNOSTIC, RÉPONSE & LIVRABLE) */}
-                <div className="lg:col-span-5 space-y-3.5 text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed font-sans">
+                {/* COLONNE DROITE */}
+                <div className="lg:col-span-5 space-y-4 text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed font-sans">
                   <div>
-                    <strong className="text-[var(--text-primary)] block font-semibold mb-1">
-                      Le Diagnostic Réel :
+                    <strong className="text-[var(--text-primary)] block mb-1 font-heading">
+                      Le Diagnostic Scientifique :
                     </strong>
-                    <p className="leading-relaxed">{pillar.diagnostic}</p>
+                    <p>{pillar.diagnostic}</p>
                   </div>
-
-                  <div className="pt-2 border-t border-[var(--border)]">
-                    <strong className="text-[#087B53] dark:text-[#34D399] block font-semibold mb-1">
-                      La Réponse du Protocole :
+                  <div className="pt-3 border-t border-[var(--border)]">
+                    <strong className="text-[#087B53] dark:text-[#34D399] block mb-1 font-heading">
+                      L&apos;Intervention Opérationnelle :
                     </strong>
-                    <p className="leading-relaxed">{pillar.reponse}</p>
+                    <p>{pillar.reponse}</p>
                   </div>
-
-                  <div className="pt-2 border-t border-[var(--border)] font-mono text-[11px] text-[var(--text-primary)]">
-                    <span className="text-[#087B53] dark:text-[#E2BA6E] font-bold">
-                      Livrable :{" "}
-                    </span>
-                    {pillar.livrable}
+                  <div className="pt-3 border-t border-[var(--border)] text-xs font-mono text-[var(--text-primary)]">
+                    <strong className="text-[#087B53] dark:text-[#E2BA6E]">Livrable :</strong> {pillar.livrable}
                   </div>
                 </div>
-
               </motion.div>
             </AnimatePresence>
 
-            {/* JAUGE DE PROGRESSION DISCRÈTE EN BAS DE CARTE */}
-            <div className="w-full bg-[var(--border)]/40 h-1 relative overflow-hidden">
+            {/* JAUGE DE PROGRESSION BASSE */}
+            <div className="w-full h-1.5 bg-slate-200 dark:bg-white/10">
               <motion.div
-                className="h-full bg-gradient-to-r from-[#087B53] to-[#E2BA6E]"
+                className="h-full bg-[#087B53] dark:bg-[#E2BA6E]"
+                initial={false}
                 animate={{ width: `${((activeIndex + 1) / COMES_DATA.length) * 100}%` }}
-                transition={{ duration: 0.3 }}
+                transition={{ duration: 0.35 }}
               />
             </div>
-
           </div>
-
         </div>
       </div>
     </div>

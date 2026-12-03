@@ -1,48 +1,26 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { motion } from "framer-motion";
-import SectionHeading from "@/components/ui/SectionHeading";
-import Button from "@/components/ui/Button";
-import ProtectedEmail from "@/components/ui/ProtectedEmail";
+import { useState } from "react";
+import Link from "next/link";
 
-export default function Contact() {
+export default function ContactPage() {
   const [nom, setNom] = useState("");
   const [prenom, setPrenom] = useState("");
   const [email, setEmail] = useState("");
   const [telephone, setTelephone] = useState("");
-  const [adresse, setAdresse] = useState("");
-  const [codePostal, setCodePostal] = useState("");
+  const [organisation, setOrganisation] = useState("");
   const [ville, setVille] = useState("");
-  
-  const [typeRelation, setTypeRelation] = useState("accompagnement_9_mois");
-  const [formuleAccompagnement, setFormuleAccompagnement] = useState("individuel");
-  const [livreSelection, setLivreSelection] = useState("secrets");
+  const [sujet, setSujet] = useState("b2b_oeth");
   const [message, setMessage] = useState("");
-  
+
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState("");
 
-  useEffect(() => {
-    if (typeof window !== "undefined") {
-      const params = new URLSearchParams(window.location.search);
-      const sujetParam = params.get("sujet");
-      const livreParam = params.get("livre");
-
-      if (sujetParam === "livre") {
-        setTypeRelation("livre");
-        if (livreParam) {
-          setLivreSelection(livreParam);
-        }
-      }
-    }
-  }, []);
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email || !nom || !prenom || !telephone || !adresse || !codePostal || !ville || !message) {
-      setError("Veuillez remplir l'ensemble des coordonnées obligatoires.");
+    if (!nom || !prenom || !email || !telephone || !message) {
+      setError("Veuillez renseigner tous les champs obligatoires.");
       return;
     }
 
@@ -53,306 +31,220 @@ export default function Contact() {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ 
-          nom, 
+        body: JSON.stringify({
+          nom,
           prenom,
-          email, 
+          email,
           telephone,
-          adresse,
-          codePostal,
-          ville,
-          typeRelation, 
-          formuleAccompagnement: (typeRelation === "accompagnement_9_mois" || typeRelation === "retour_spirituel") ? formuleAccompagnement : "aucune",
-          livreSelection: typeRelation === "livre" ? livreSelection : "aucun",
-          message
+          adresse: organisation || "Non précisé",
+          codePostal: "00000",
+          ville: ville || "France",
+          typeRelation: sujet,
+          formuleAccompagnement: sujet,
+          livreSelection: "aucun",
+          message,
         }),
       });
 
-      if (response.ok) {
-        setSubmitted(true);
-        setNom("");
-        setPrenom("");
-        setEmail("");
-        setTelephone("");
-        setAdresse("");
-        setCodePostal("");
-        setVille("");
-        setMessage("");
-      } else {
-        const data = await response.json();
-        setError(data.message || "Une erreur est survenue lors de l'envoi.");
+      if (!response.ok) {
+        throw new Error("Erreur lors de l'envoi.");
       }
+
+      setSubmitted(true);
     } catch {
-      setError("Impossible de joindre le cabinet d'ingénierie.");
+      setError("Impossible d'envoyer votre message. Écrivez-nous directement à contact@briserlesfrontieres.fr ou appelez le 06 15 17 77 02.");
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="relative pt-32 sm:pt-40 pb-28 sm:pb-32 bg-[var(--bg)] text-[var(--text-primary)] min-h-screen transition-colors duration-280">
-      
-      {/* Halo doré subtil */}
-      <div className="absolute top-0 left-0 right-0 h-[450px] bg-[radial-gradient(circle_at_50%_0%,rgba(184,142,62,0.12)_0%,transparent_70%)] pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <div className="min-h-screen bg-[var(--bg)] text-[var(--text-primary)] py-16 sm:py-24 px-4 sm:px-6 lg:px-12">
+      <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10">
         
-        {/* En-tête */}
-        <SectionHeading
-          label="Cabinet d'Audit Privé"
-          title="Entrer en Relation avec l'Ingénieur"
-          subtitle="Que ce soit pour l'acquisition d'un ouvrage physique, une mise en pratique du protocole de 30 jours, ou pour candidater à un accompagnement personnalisé in situ."
-        />
+        {/* COORDONNÉES */}
+        <div className="lg:col-span-5 space-y-6">
+          <span className="inline-flex px-3.5 py-1 rounded-full bg-[#087B53]/10 border border-[#087B53]/30 text-[#087B53] dark:text-[#34D399] font-mono text-[11px] font-bold uppercase tracking-wider">
+            CONTACT DIRECT · RÉPONSE SOUS 48 H
+          </span>
+          <h1 className="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900 dark:text-white tracking-tight">
+            Parlons de votre organisation ou de votre projet.
+          </h1>
+          <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            Chiffrage d&apos;une mission C.O.M.E.S. avec simulation OETH 30 %, dossier de partenariat B2G (France Travail / Collectivités) ou demande d&apos;Audit d&apos;Immersion Particulier SAP.
+          </p>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start mt-12 sm:mt-16 max-w-5xl mx-auto">
-          
-          {/* Informations Cabinet à gauche */}
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="lg:col-span-5 space-y-8"
-          >
-            <div className="border-b border-[var(--border)] pb-6">
-              <span className="text-[10px] font-semibold uppercase tracking-[0.25em] text-[#B88E3E] dark:text-[#D4A853]">Charte d&apos;Échange</span>
-              <h3 className="font-heading text-2xl font-bold text-[var(--text-primary)] mt-2">Discrétion &amp; Rigueur</h3>
+          <div className="p-6 rounded-2xl bg-white dark:bg-[#0D1B2A] border-2 border-slate-200 dark:border-white/10 space-y-3 text-xs sm:text-sm">
+            <div>
+              <span className="font-mono text-[11px] uppercase text-slate-500 block">Siège Social</span>
+              <strong className="text-slate-900 dark:text-white">1 Rue Charles Marq, 51100 Reims</strong>
             </div>
+            <div>
+              <span className="font-mono text-[11px] uppercase text-slate-500 block">Téléphone</span>
+              <a href="tel:+33615177702" className="font-bold text-[#087B53] dark:text-[#34D399]">
+                06 15 17 77 02
+              </a>
+            </div>
+            <div>
+              <span className="font-mono text-[11px] uppercase text-slate-500 block">Email professionnel</span>
+              <a href="mailto:contact@briserlesfrontieres.fr" className="font-bold text-[#087B53] dark:text-[#34D399]">
+                contact@briserlesfrontieres.fr
+              </a>
+            </div>
+            <div className="pt-2 border-t border-slate-200 dark:border-white/10 text-[11px] font-mono text-slate-500">
+              BRISER LES FRONTIÈRES · Mounir BYAR · SIREN 513 852 020 · Consultant TIH (RQTH à vie) · OSP déclaré NOVA
+            </div>
+          </div>
 
-            <ul className="space-y-6 text-xs text-[var(--text-secondary)] font-sans leading-relaxed">
-              <li className="flex gap-3">
-                <span className="text-[#B88E3E] dark:text-[#D4A853] font-bold">▪</span>
-                <div>
-                  <strong className="text-[var(--text-primary)] block mb-1">Secret Professionnel</strong>
-                  Chaque message reçu est traité personnellement et exclusivement par Mounir BYAR. Aucun intermédiaire.
-                </div>
-              </li>
-              <li className="flex gap-3">
-                <span className="text-[#B88E3E] dark:text-[#D4A853] font-bold">▪</span>
-                <div>
-                  <strong className="text-[var(--text-primary)] block mb-1">Réponse ciblée sous 48h</strong>
-                  Nous privilégions la qualité des échanges sur la quantité. Les demandes reçoivent une analyse attentive avant réponse.
-                </div>
-              </li>
-              <li className="flex gap-3">
-                <span className="text-[#B88E3E] dark:text-[#D4A853] font-bold">▪</span>
-                <div>
-                  <strong className="text-[var(--text-primary)] block mb-1">Coordonnées directes</strong>
-                  En cas d&apos;urgence relative à l&apos;application du protocole de 30 jours, utilisez l&apos;adresse directe : <ProtectedEmail />
-                </div>
-              </li>
-            </ul>
-          </motion.div>
-
-          {/* Formulaire de Contact à droite */}
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="lg:col-span-7 p-6 sm:p-10 border border-[var(--border)] bg-[var(--surface)] shadow-md rounded-2xl relative"
+          <Link
+            href="/rendez-vous"
+            className="inline-flex items-center gap-2 text-xs font-heading font-bold uppercase tracking-wider text-[#087B53] dark:text-[#E2BA6E] hover:underline"
           >
-            <div className="absolute top-0 right-10 w-20 h-px bg-[#B88E3E] dark:bg-[#D4A853]" />
-            <div className="absolute bottom-0 left-10 w-20 h-px bg-[#B88E3E] dark:bg-[#D4A853]" />
+            Préférez-vous réserver directement un créneau ? →
+          </Link>
+        </div>
 
-            {submitted ? (
-              <div className="text-center py-8 font-sans">
-                <span className="text-2xl text-[#B88E3E] dark:text-[#D4A853] font-heading font-bold mb-4 block">Message Transmis</span>
-                <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
-                  Votre demande a bien été enregistrée dans notre protocole d&apos;échange sécurisé. Mounir BYAR en prendra connaissance personnellement et reviendra vers vous sous 48h.
-                </p>
+        {/* FORMULAIRE */}
+        <div className="lg:col-span-7">
+          {submitted ? (
+            <div className="p-8 rounded-3xl bg-white dark:bg-[#0D1B2A] border-2 border-[#087B53] shadow-lg text-center space-y-4">
+              <div className="w-14 h-14 rounded-full bg-[#087B53]/15 text-[#087B53] flex items-center justify-center mx-auto text-2xl font-bold">
+                ✓
               </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="space-y-5">
-                
-                {/* Identité : Prénom & Nom */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="flex flex-col gap-2">
-                    <label htmlFor="prenom" className="text-[11px] font-semibold uppercase tracking-wider text-[var(--text-secondary)]">Votre Prénom</label>
-                    <input
-                      required
-                      type="text"
-                      id="prenom"
-                      value={prenom}
-                      onChange={(e) => setPrenom(e.target.value)}
-                      disabled={loading}
-                      placeholder="Ex: Sliman"
-                      className="px-4 py-3 bg-[var(--bg)] text-[var(--text-primary)] border border-[var(--border)] focus:border-[#B88E3E] dark:focus:border-[#D4A853] outline-none text-xs rounded-xl transition-colors uppercase"
-                    />
-                  </div>
-
-                  <div className="flex flex-col gap-2">
-                    <label htmlFor="nom" className="text-[11px] font-semibold uppercase tracking-wider text-[var(--text-secondary)]">Votre Nom</label>
-                    <input
-                      required
-                      type="text"
-                      id="nom"
-                      value={nom}
-                      onChange={(e) => setNom(e.target.value)}
-                      disabled={loading}
-                      placeholder="Ex: Amrani"
-                      className="px-4 py-3 bg-[var(--bg)] text-[var(--text-primary)] border border-[var(--border)] focus:border-[#B88E3E] dark:focus:border-[#D4A853] outline-none text-xs rounded-xl transition-colors uppercase"
-                    />
-                  </div>
-                </div>
-
-                {/* Coordonnées : Email & Téléphone */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="flex flex-col gap-2">
-                    <label htmlFor="email" className="text-[11px] font-semibold uppercase tracking-wider text-[var(--text-secondary)]">Email Personnel / Contact</label>
-                    <input
-                      required
-                      type="email"
-                      id="email"
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      disabled={loading}
-                      placeholder="Ex: sliman@exemple.com"
-                      className="px-4 py-3 bg-[var(--bg)] text-[var(--text-primary)] border border-[var(--border)] focus:border-[#B88E3E] dark:focus:border-[#D4A853] outline-none text-xs rounded-xl transition-colors lowercase"
-                    />
-                  </div>
-
-                  <div className="flex flex-col gap-2">
-                    <label htmlFor="telephone" className="text-[11px] font-semibold uppercase tracking-wider text-[var(--text-secondary)]">Téléphone de Contact</label>
-                    <input
-                      required
-                      type="tel"
-                      id="telephone"
-                      value={telephone}
-                      onChange={(e) => setTelephone(e.target.value)}
-                      disabled={loading}
-                      placeholder="Ex: 06 12 34 56 78"
-                      className="px-4 py-3 bg-[var(--bg)] text-[var(--text-primary)] border border-[var(--border)] focus:border-[#B88E3E] dark:focus:border-[#D4A853] outline-none text-xs rounded-xl transition-colors"
-                    />
-                  </div>
-                </div>
-
-                {/* Localisation : Adresse, CP, Ville */}
-                <div className="flex flex-col gap-2">
-                  <label htmlFor="adresse" className="text-[11px] font-semibold uppercase tracking-wider text-[var(--text-secondary)]">Adresse Physique</label>
+              <h2 className="font-heading font-extrabold text-2xl text-slate-900 dark:text-white">
+                Message envoyé avec succès
+              </h2>
+              <p className="text-sm text-slate-600 dark:text-slate-300">
+                Merci pour votre prise de contact. Mounir BYAR vous répondra sous 48 h ouvrées.
+              </p>
+            </div>
+          ) : (
+            <form
+              onSubmit={handleSubmit}
+              className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-[#0D1B2A] border-2 border-slate-300 dark:border-white/15 shadow-lg space-y-4"
+            >
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs font-heading font-bold text-slate-900 dark:text-slate-100 mb-1.5">
+                    Prénom *
+                  </label>
                   <input
                     required
                     type="text"
-                    id="adresse"
-                    value={adresse}
-                    onChange={(e) => setAdresse(e.target.value)}
-                    disabled={loading}
-                    placeholder="Ex: 14 Avenue de la République"
-                    className="px-4 py-3 bg-[var(--bg)] text-[var(--text-primary)] border border-[var(--border)] focus:border-[#B88E3E] dark:focus:border-[#D4A853] outline-none text-xs rounded-xl transition-colors"
+                    value={prenom}
+                    onChange={(e) => setPrenom(e.target.value)}
+                    className="w-full px-4 py-2.5 rounded-xl border-2 border-slate-300 dark:border-white/20 bg-white dark:bg-[#0A1128] text-xs font-semibold text-slate-900 dark:text-white focus:outline-none focus:border-[#087B53]"
                   />
                 </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="flex flex-col gap-2">
-                    <label htmlFor="codePostal" className="text-[11px] font-semibold uppercase tracking-wider text-[var(--text-secondary)]">Code Postal</label>
-                    <input
-                      required
-                      type="text"
-                      id="codePostal"
-                      value={codePostal}
-                      onChange={(e) => setCodePostal(e.target.value)}
-                      disabled={loading}
-                      placeholder="Ex: 51100"
-                      className="px-4 py-3 bg-[var(--bg)] text-[var(--text-primary)] border border-[var(--border)] focus:border-[#B88E3E] dark:focus:border-[#D4A853] outline-none text-xs rounded-xl transition-colors"
-                    />
-                  </div>
-
-                  <div className="flex flex-col gap-2">
-                    <label htmlFor="ville" className="text-[11px] font-semibold uppercase tracking-wider text-[var(--text-secondary)]">Ville de Résidence</label>
-                    <input
-                      required
-                      type="text"
-                      id="ville"
-                      value={ville}
-                      onChange={(e) => setVille(e.target.value)}
-                      disabled={loading}
-                      placeholder="Ex: Reims"
-                      className="px-4 py-3 bg-[var(--bg)] text-[var(--text-primary)] border border-[var(--border)] focus:border-[#B88E3E] dark:focus:border-[#D4A853] outline-none text-xs rounded-xl transition-colors uppercase"
-                    />
-                  </div>
-                </div>
-
-                {/* Type de Demande */}
-                <div className="space-y-4 pt-2">
-                  <div className="flex flex-col gap-2">
-                    <label htmlFor="typeRelation" className="text-[11px] font-semibold uppercase tracking-wider text-[var(--text-secondary)]">Nature de la Démarche</label>
-                    <select
-                      id="typeRelation"
-                      value={typeRelation}
-                      onChange={(e) => setTypeRelation(e.target.value)}
-                      disabled={loading}
-                      className="px-4 py-3 bg-[var(--bg)] text-[var(--text-primary)] border border-[var(--border)] focus:border-[#B88E3E] dark:focus:border-[#D4A853] outline-none text-xs rounded-xl"
-                    >
-                      <option value="accompagnement_9_mois">Candidater à l&apos;Accompagnement Privé (Mounir Byar)</option>
-                      <option value="retour_spirituel">Diagnostic &amp; Protocole de Restructuration</option>
-                      <option value="livre">Acquisition &amp; Consultation d&apos;un Traité Écrit</option>
-                      <option value="autre">Autre Demande Officielle</option>
-                    </select>
-                  </div>
-
-                  {(typeRelation === "accompagnement_9_mois" || typeRelation === "retour_spirituel") && (
-                    <div className="flex flex-col gap-2">
-                      <label htmlFor="formuleAccompagnement" className="text-[11px] font-semibold uppercase tracking-wider text-[#B88E3E] dark:text-[#D4A853]">Format de l&apos;Accompagnement</label>
-                      <select
-                        id="formuleAccompagnement"
-                        value={formuleAccompagnement}
-                        onChange={(e) => setFormuleAccompagnement(e.target.value)}
-                        disabled={loading}
-                        className="px-4 py-3 bg-[var(--bg)] text-[var(--text-primary)] border border-[var(--border)] focus:border-[#B88E3E] dark:focus:border-[#D4A853] outline-none text-xs rounded-xl"
-                      >
-                        <option value="individuel">Accompagnement Individuel (1 personne)</option>
-                        <option value="famille">Accompagnement Familles (Foyer / Couple)</option>
-                        <option value="groupe">Accompagnement Collectif / Groupes</option>
-                      </select>
-                    </div>
-                  )}
-
-                  {typeRelation === "livre" && (
-                    <div className="flex flex-col gap-2">
-                      <label htmlFor="livreSelection" className="text-[11px] font-semibold uppercase tracking-wider text-[#B88E3E] dark:text-[#D4A853]">Sélectionner l&apos;Ouvrage</label>
-                      <select
-                        id="livreSelection"
-                        value={livreSelection}
-                        onChange={(e) => setLivreSelection(e.target.value)}
-                        disabled={loading}
-                        className="px-4 py-3 bg-[var(--bg)] text-[var(--text-primary)] border border-[var(--border)] focus:border-[#B88E3E] dark:focus:border-[#D4A853] outline-none text-xs rounded-xl"
-                      >
-                        <option value="secrets">Les Secrets du Retour vers Allah — Format ePub (5,90 €)</option>
-                        <option value="rahman">Ar-Rahman : La Mer sans Rivage — Format PDF (12,65 €)</option>
-                        <option value="pack">Pack Intégral (ePub + PDF) (18,55 €)</option>
-                      </select>
-                    </div>
-                  )}
-                </div>
-
-                {/* Message situationnel */}
-                <div className="flex flex-col gap-2">
-                  <label htmlFor="message" className="text-[11px] font-semibold uppercase tracking-wider text-[var(--text-secondary)]">Description de votre Situation / Message</label>
-                  <textarea
+                <div>
+                  <label className="block text-xs font-heading font-bold text-slate-900 dark:text-slate-100 mb-1.5">
+                    Nom *
+                  </label>
+                  <input
                     required
-                    id="message"
-                    rows={5}
-                    value={message}
-                    onChange={(e) => setMessage(e.target.value)}
-                    disabled={loading}
-                    placeholder="Détaillez votre demande en toute franchise. Quelle impasse traversez-vous ?"
-                    className="px-4 py-3 bg-[var(--bg)] text-[var(--text-primary)] border border-[var(--border)] focus:border-[#B88E3E] dark:focus:border-[#D4A853] outline-none text-xs font-sans rounded-xl"
+                    type="text"
+                    value={nom}
+                    onChange={(e) => setNom(e.target.value)}
+                    className="w-full px-4 py-2.5 rounded-xl border-2 border-slate-300 dark:border-white/20 bg-white dark:bg-[#0A1128] text-xs font-semibold text-slate-900 dark:text-white focus:outline-none focus:border-[#087B53]"
                   />
                 </div>
+              </div>
 
-                {error && (
-                  <p className="text-xs text-red-500 font-mono uppercase tracking-wider text-center">{error}</p>
-                )}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs font-heading font-bold text-slate-900 dark:text-slate-100 mb-1.5">
+                    Email professionnel ou personnel *
+                  </label>
+                  <input
+                    required
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    className="w-full px-4 py-2.5 rounded-xl border-2 border-slate-300 dark:border-white/20 bg-white dark:bg-[#0A1128] text-xs font-semibold text-slate-900 dark:text-white focus:outline-none focus:border-[#087B53]"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-heading font-bold text-slate-900 dark:text-slate-100 mb-1.5">
+                    Téléphone *
+                  </label>
+                  <input
+                    required
+                    type="tel"
+                    value={telephone}
+                    onChange={(e) => setTelephone(e.target.value)}
+                    className="w-full px-4 py-2.5 rounded-xl border-2 border-slate-300 dark:border-white/20 bg-white dark:bg-[#0A1128] text-xs font-mono font-bold text-slate-900 dark:text-white focus:outline-none focus:border-[#087B53]"
+                  />
+                </div>
+              </div>
 
-                <Button type="submit" disabled={loading} className="w-full mt-4 py-4 justify-center">
-                  {loading ? "Validation..." : "Transmettre au Cabinet"}
-                </Button>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs font-heading font-bold text-slate-900 dark:text-slate-100 mb-1.5">
+                    Entreprise / Institution (si applicable)
+                  </label>
+                  <input
+                    type="text"
+                    value={organisation}
+                    onChange={(e) => setOrganisation(e.target.value)}
+                    className="w-full px-4 py-2.5 rounded-xl border-2 border-slate-300 dark:border-white/20 bg-white dark:bg-[#0A1128] text-xs font-semibold text-slate-900 dark:text-white focus:outline-none focus:border-[#087B53]"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-heading font-bold text-slate-900 dark:text-slate-100 mb-1.5">
+                    Ville
+                  </label>
+                  <input
+                    type="text"
+                    value={ville}
+                    onChange={(e) => setVille(e.target.value)}
+                    placeholder="Reims, Paris, France..."
+                    className="w-full px-4 py-2.5 rounded-xl border-2 border-slate-300 dark:border-white/20 bg-white dark:bg-[#0A1128] text-xs font-semibold text-slate-900 dark:text-white focus:outline-none focus:border-[#087B53]"
+                  />
+                </div>
+              </div>
 
-              </form>
-            )}
+              <div>
+                <label className="block text-xs font-heading font-bold text-slate-900 dark:text-slate-100 mb-1.5">
+                  Objet de votre demande *
+                </label>
+                <select
+                  value={sujet}
+                  onChange={(e) => setSujet(e.target.value)}
+                  className="w-full px-4 py-2.5 rounded-xl border-2 border-slate-300 dark:border-white/20 bg-white dark:bg-[#0A1128] text-xs font-semibold text-slate-900 dark:text-white focus:outline-none focus:border-[#087B53]"
+                >
+                  <option value="b2b_oeth">Entreprise B2B — Devis C.O.M.E.S. &amp; Déduction OETH (30 %)</option>
+                  <option value="b2g_partenariat">Institution B2G — Partenariat / Appel à Projets</option>
+                  <option value="sap_life_reset">Particulier (SAP) — Protocole Life-Reset (−50 % URSSAF)</option>
+                  <option value="kosmos_tih">Kosmos Academy — Rejoindre le réseau TIH</option>
+                  <option value="autre">Autre demande</option>
+                </select>
+              </div>
 
-          </motion.div>
+              <div>
+                <label className="block text-xs font-heading font-bold text-slate-900 dark:text-slate-100 mb-1.5">
+                  Votre message *
+                </label>
+                <textarea
+                  required
+                  rows={4}
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                  placeholder="Précisez votre contexte, effectif ETP ou besoin..."
+                  className="w-full px-4 py-2.5 rounded-xl border-2 border-slate-300 dark:border-white/20 bg-white dark:bg-[#0A1128] text-xs font-semibold text-slate-900 dark:text-white focus:outline-none focus:border-[#087B53]"
+                />
+              </div>
 
+              {error && <p className="text-xs font-bold text-red-600 dark:text-red-400">{error}</p>}
+
+              <button
+                type="submit"
+                disabled={loading}
+                className="w-full py-3.5 rounded-full bg-[#087B53] hover:bg-[#065F41] text-white text-xs font-heading font-bold uppercase tracking-wider shadow-md cursor-pointer disabled:opacity-50"
+              >
+                {loading ? "Envoi en cours..." : "Envoyer ma demande"}
+              </button>
+            </form>
+          )}
         </div>
       </div>
     </div>

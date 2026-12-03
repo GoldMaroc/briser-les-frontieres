@@ -1,8 +1,9 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import Button from "@/components/ui/Button";
+import ArrowIcon from "@/components/ui/ArrowIcon";
 
 interface Question {
   id: number;
@@ -14,390 +15,274 @@ interface Question {
 const questions: Question[] = [
   {
     id: 1,
-    category: "Dispersion Numérique",
-    title: "Quel temps accordez-vous quotidiennement aux flux numériques récréatifs (réseaux sociaux, vidéos, actualités) ?",
+    category: "Charge Extrinsèque (Sweller)",
+    title: "Quel est l'état d'encombrement physique et numérique de votre poste de travail / télétravail ?",
     choices: [
-      { text: "Plus de 4 heures. Totalement dépendant des flux algorithmiques et des notifications.", points: 0 },
-      { text: "Entre 2 et 4 heures. Conscient de ma perte de temps mais incapable de couper durablement.", points: 3.5 },
-      { text: "Entre 1 et 2 heures. J'essaie de me restreindre, avec des rechutes fréquentes.", points: 7.5 },
-      { text: "Moins d'une heure. Mes applications sont verrouillées par des barrières environnementales strictes.", points: 12.5 }
-    ]
+      { text: "Saturé : piles de documents, dizaines d'onglets ouverts et bureau visuellement chargé.", points: 0 },
+      { text: "Désordonné : je range ponctuellement mais le chaos revient en quelques jours.", points: 4 },
+      { text: "Correct : l'essentiel est rangé mais mes flux documentaires restent perfectibles.", points: 8 },
+      { text: "Épuré : mon espace de travail agit comme un exosquelette sans friction visuelle.", points: 12.5 },
+    ],
   },
   {
     id: 2,
-    category: "Fatigue Décisionnelle",
-    title: "Ressentez-vous une baisse drastique de concentration ou un brouillard mental l'après-midi ?",
+    category: "Interruptions & Multitâche",
+    title: "À quelle fréquence votre concentration est-elle interrompue (emails, messageries, notifications) ?",
     choices: [
-      { text: "Systématique. Après 14h, mon esprit sature, je procrastine et subis ma fin de journée.", points: 0 },
-      { text: "Fréquente. Je dois lutter par la volonté pure ou compenser avec des stimulants (caféine, sucre).", points: 3.5 },
-      { text: "Modérée. J'observe des baisses d'énergie mais je parviens à me recadrer en changeant d'activité.", points: 7.5 },
-      { text: "Inexistante. Mes blocs de travail profond sont sanctuarisés et mon niveau d'énergie est stable.", points: 12.5 }
-    ]
+      { text: "Toutes les 5 à 10 minutes : je suis en réactivité permanente toute la journée.", points: 0 },
+      { text: "Plusieurs fois par heure : impossible de tenir un bloc de travail profond.", points: 4 },
+      { text: "Quelques interruptions maîtrisées, sauf en période de forte tension.", points: 8 },
+      { text: "Rarement : mes plages de travail focalisé sont sanctuarisées et asynchrones.", points: 12.5 },
+    ],
   },
   {
     id: 3,
-    category: "Constance de la Prière",
-    title: "Comment gérez-vous l'organisation de vos 5 prières quotidiennes (Salat) face à vos impératifs ?",
+    category: "Effet Zeigarnik (Boucles Ouvertes)",
+    title: "Combien de tâches administratives, dossiers ou décisions en suspens occupent votre esprit en arrière-plan ?",
     choices: [
-      { text: "Retards systématiques. Je regroupe régulièrement mes prières en fin de journée par manque d'organisation.", points: 0 },
-      { text: "Instable. Je prie à l'heure uniquement lorsque mon agenda professionnel ou familial me le permet facilement.", points: 3.5 },
-      { text: "Régulière. La plupart de mes prières sont faites dans leur intervalle, parfois avec de légères frictions.", points: 7.5 },
-      { text: "Pivot central absolu. Mon emploi du temps s'articule entièrement autour des 5 rendez-vous divins.", points: 12.5 }
-    ]
+      { text: "Une accumulation chronique : j'ai le sentiment d'être dépassé par les retards.", points: 0 },
+      { text: "Beaucoup : j'y pense encore le soir et le week-end sans réussir à tout clore.", points: 4 },
+      { text: "Quelques dossiers en attente mais suivis dans un système clair.", points: 8 },
+      { text: "Aucune charge fantôme : chaque tâche est capturée, planifiée ou clôturée.", points: 12.5 },
+    ],
   },
   {
     id: 4,
-    category: "Discipline du Nafs",
-    title: "Quelle est votre capacité à résister aux micro-impulsions de distraction immédiate au travail ?",
+    category: "Fatigue Décisionnelle",
+    title: "Observez-vous un brouillard mental ou une chute de lucidité en seconde partie de journée ?",
     choices: [
-      { text: "Nulle. Dès qu'un stimulus (bruit, notification, doute) survient, j'abandonne instantanément mon effort.", points: 0 },
-      { text: "Faible. Je parviens à lutter quelques minutes, puis je cède sous prétexte de faire une 'courte pause'.", points: 3.5 },
-      { text: "Moyenne. J'arrive à bloquer les impulsions uniquement lors des périodes de rush à forte contrainte.", points: 7.5 },
-      { text: "Totale. Mon espace de travail physique et logique est configuré de façon à rendre la distraction impossible.", points: 12.5 }
-    ]
+      { text: "Quotidiennement dès 14 h : procrastination, irritabilité ou erreurs d'inattention.", points: 0 },
+      { text: "Souvent : je compense par la caféine ou des heures supplémentaires le soir.", points: 4 },
+      { text: "Modérément : quelques baisses de régime gérées par des pauses.", points: 8 },
+      { text: "Non : mon niveau de clarté cognitive reste stable jusqu'à la clôture de journée.", points: 12.5 },
+    ],
   },
   {
     id: 5,
-    category: "Environnement Spatial",
-    title: "Quel est l'état d'ordre et de pureté sémantique de votre foyer et de votre bureau ?",
+    category: "Restauration de l'Attention (Kaplan ART)",
+    title: "Vos temps de pause et vos soirées permettent-ils réellement à votre cerveau de récupérer ?",
     choices: [
-      { text: "Désordre fréquent. Mes espaces sont encombrés d'objets inutiles, de câbles et de distractions.", points: 0 },
-      { text: "Variable. Je range uniquement lorsque le chaos visuel devient trop insupportable pour travailler.", points: 3.5 },
-      { text: "Correct mais saturé. C'est propre, mais rempli d'éléments visuels et d'ancrages de divertissement.", points: 7.5 },
-      { text: "Minimalisme et pureté. Zéro stimuli parasite. Chaque élément a sa fonction pour préserver la clarté.", points: 12.5 }
-    ]
+      { text: "Jamais : je reste connecté aux écrans et mes pensées tournent en boucle.", points: 0 },
+      { text: "Rarement : même hors travail, la frontière pro/perso reste floue.", points: 4 },
+      { text: "Parfois : j'arrive à décrocher le week-end mais peu en semaine.", points: 8 },
+      { text: "Oui : j'applique de vrais sas de déconnexion et de récupération attentionnelle.", points: 12.5 },
+    ],
   },
   {
     id: 6,
-    category: "Muhasaba (Introspection)",
-    title: "Dressez-vous un bilan régulier et écrit de vos décisions, de votre temps et de vos failles ?",
+    category: "Organisation & Réunions",
+    title: "Quelle part de votre agenda est subie (réunions sans ordre du jour, urgences d'autrui) ?",
     choices: [
-      { text: "Jamais. Je subis mes journées de manière réactive, sans audit ni rétrospection comptable.", points: 0 },
-      { text: "Rarement. Uniquement en fin d'année ou lors de crises personnelles majeures.", points: 3.5 },
-      { text: "Périodiquement. Je prends parfois du recul (mensuellement) pour faire le point sur mes objectifs.", points: 7.5 },
-      { text: "Quotidiennement. J'audite mes engagements ouverts et ma journée chaque soir avant de dormir.", points: 12.5 }
-    ]
+      { text: "Plus de 60 % : mon agenda ne m'appartient plus.", points: 0 },
+      { text: "Entre 40 et 60 % : je dois travailler tôt ou tard pour avancer sur le fond.", points: 4 },
+      { text: "Entre 20 et 40 % : je conserve des marges de manœuvre sur mes priorités.", points: 8 },
+      { text: "Moins de 20 % : mes priorités stratégiques dictent la structure de ma semaine.", points: 12.5 },
+    ],
   },
   {
     id: 7,
-    category: "Le Mandat de Khalifa",
-    title: "À quel point votre activité professionnelle ou entrepreneuriale est-elle alignée sur votre mission terrestre ?",
+    category: "Sommeil & Régulation du SAR",
+    title: "Comment évaluez-vous la qualité de votre sommeil et votre énergie au réveil ?",
     choices: [
-      { text: "Aucun alignement. Mon activité me fatigue et sert uniquement à payer mes factures matérielles.", points: 0 },
-      { text: "Alignement partiel. J'y pense parfois, mais mon exécution quotidienne manque d'intention noble claire.", points: 3.5 },
-      { text: "En recherche. J'essaie d'apporter de la valeur éthique, mais je manque de structure pour aller plus loin.", points: 7.5 },
-      { text: "Mandat total. Chaque heure travaillée est vécue comme un acte d'excellence et une adoration structurée.", points: 12.5 }
-    ]
+      { text: "Épuisement dès le réveil, réveils nocturnes liés aux préoccupations.", points: 0 },
+      { text: "Sommeil irrégulier et sensation de dette de repos permanente.", points: 4 },
+      { text: "Globalement satisfaisant, avec quelques nuits agitées en période de rush.", points: 8 },
+      { text: "Réparateur et régulier, soutenu par une hygiène de vie structurée.", points: 12.5 },
+    ],
   },
   {
     id: 8,
-    category: "Clarté Cognitive",
-    title: "Quelle est la qualité de votre présence d'esprit (Khuchu') dans vos prières et vos tâches clés ?",
+    category: "Pilotage & Stabilité",
+    title: "Disposez-vous d'une méthode éprouvée pour prévenir la surcharge avant qu'elle ne devienne critique ?",
     choices: [
-      { text: "Absente. Mon esprit divague en permanence, je suis assailli par les threads mentaux ouverts.", points: 0 },
-      { text: "Faible. J'ai de rares moments de présence, vite submergés par le flux de mes pensées parasites.", points: 3.5 },
-      { text: "Moyenne. Je parviens à me concentrer si la contrainte extérieure ou l'intérêt intellectuel est fort.", points: 7.5 },
-      { text: "Profonde. Je maîtrise les protocoles d'entrée en état de flow et de recueillement spirituel stable.", points: 12.5 }
-    ]
-  }
+      { text: "Aucune : j'attends d'être au bord de la rupture pour réagir.", points: 0 },
+      { text: "Des astuces ponctuelles qui ne tiennent pas sur la durée.", points: 4 },
+      { text: "Quelques bonnes pratiques mais pas de protocole systémique complet.", points: 8 },
+      { text: "Oui : un système robuste et auditable garantit ma constance dans le temps.", points: 12.5 },
+    ],
+  },
 ];
 
 export default function AuditClient() {
-  const [currentStep, setCurrentStep] = useState(0); // 0 to 7 = questions, 8 = form, 9 = score
-  const [answers, setAnswers] = useState<Record<number, number>>({});
-  const [nom, setNom] = useState("");
-  const [email, setEmail] = useState("");
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [errorMsg, setErrorMsg] = useState("");
-  const [finalScore, setFinalScore] = useState(0);
+  const [step, setStep] = useState<"intro" | "quiz" | "result">("intro");
+  const [currentIdx, setCurrentIdx] = useState(0);
+  const [answers, setAnswers] = useState<number[]>([]);
 
-  const progress = ((currentStep) / questions.length) * 100;
+  const totalScore = Math.round(answers.reduce((acc, v) => acc + v, 0));
 
-  const handleSelectChoice = (points: number) => {
-    setAnswers({ ...answers, [currentStep]: points });
-    if (currentStep < questions.length - 1) {
-      setCurrentStep(currentStep + 1);
+  const handleChoice = (points: number) => {
+    const next = [...answers, points];
+    setAnswers(next);
+    if (currentIdx + 1 < questions.length) {
+      setCurrentIdx(currentIdx + 1);
     } else {
-      setCurrentStep(questions.length); // Go to form
+      setStep("result");
     }
   };
 
-  const handlePrevStep = () => {
-    if (currentStep > 0) {
-      setCurrentStep(currentStep - 1);
-    }
+  const reset = () => {
+    setStep("intro");
+    setCurrentIdx(0);
+    setAnswers([]);
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!nom.trim() || !email.trim()) {
-      setErrorMsg("Veuillez renseigner votre nom et votre adresse e-mail.");
-      return;
-    }
-
-    setIsSubmitting(true);
-    setErrorMsg("");
-
-    try {
-      const response = await fetch("/api/audit", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          nom: nom.trim(),
-          email: email.trim().toLowerCase(),
-          responses: answers
-        })
-      });
-
-      const data = await response.json();
-
-      if (response.ok) {
-        setFinalScore(data.score);
-        setCurrentStep(questions.length + 1); // Go to results
-      } else {
-        setErrorMsg(data.message || "Une erreur est survenue lors de l'enregistrement.");
-      }
-    } catch (err) {
-      setErrorMsg("Échec de la connexion avec le serveur.");
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
-
-  const getScoreAssessment = (score: number) => {
-    if (score < 30) {
-      return {
-        title: "Entropie Cognitive Sévère",
-        color: "text-red-400 border-red-500/20 bg-red-500/5",
-        desc: "Votre Nafs et les stimulations numériques extérieures dictent entièrement votre emploi du temps. La fatigue décisionnelle sature votre cortex préfrontal, rendant la Salat constante et le mandat de Khalifa extrêmement difficiles à honorer. Une restructuration radicale in situ est urgente."
-      };
-    } else if (score < 60) {
-      return {
-        title: "Instabilité Comportementale",
-        color: "text-amber-400 border-amber-500/20 bg-amber-500/5",
-        desc: "Vous possédez la foi et l'intention sincère de bien faire, mais vous manquez cruellement d'architecture et de systèmes d'engagement. Vous fonctionnez à la motivation éphémère. Dès que la fatigue s'installe, vos bonnes résolutions s'effondrent. Le protocole C.O.M.E.S. stabilisera cette trajectoire."
-      };
-    } else if (score < 85) {
-      return {
-        title: "Rectitude en Construction",
-        color: "text-emerald border-emerald/20 bg-emerald/5",
-        desc: "Vous avez mis en place de solides défenses comportementales. Vos intentions sont canalisées et vos Salat sont prioritaires. Cependant, des boucles de dispersion actives saturent encore occasionnellement votre mémoire de travail. Un compagnonnage (Suhba) permettra de régler ces derniers détails pour atteindre l'excellence durable."
-      };
-    } else {
-      return {
-        title: "Souveraineté Cognitive Alignée",
-        color: "text-gold border-gold/20 bg-gold/5",
-        desc: "Félicitations. Vous avez dompté l'entropie de votre environnement. Votre espace physique et logique est au service direct de votre âme et de votre mandat. Vous opérez dans un état de Khuchu' et de clarté intellectuelle remarquable. Maintenez ce degré élevé de Muhasaba quotidien pour préserver ce don de droiture."
-      };
-    }
-  };
+  const diagnosis =
+    totalScore < 40
+      ? {
+          level: "Zone Rouge — Surcharge Cognitive Critique",
+          color: "text-[#C2410C] dark:text-orange-400",
+          summary:
+            "Votre mémoire de travail subit une charge extrinsèque élevée (entropie, boucles ouvertes Zeigarnik, hyperconnexion). Le risque d'épuisement professionnel ou de blocage opérationnel est élevé.",
+          reco: "Déploiement recommandé : Niveau 1 (Audit & Quick Wins) immédiat ou Protocole Life-Reset (−50 % URSSAF pour particuliers).",
+        }
+      : totalScore < 75
+      ? {
+          level: "Zone Orange — Tension Attentionnelle & Friction",
+          color: "text-amber-700 dark:text-[#E2BA6E]",
+          summary:
+            "Votre organisation fonctionne au prix d'une dépense d'énergie excessive. Sans exosquelette logistique et hygiène numérique, la fatigue décisionnelle finit par rogner vos marges de performance.",
+          reco: "Déploiement recommandé : Niveau 2 (Exosquelette Logistique — 3 mois, déductible OETH 30 %).",
+        }
+      : {
+          level: "Zone Verte — Souveraineté Cognitive Consolidée",
+          color: "text-[#087B53] dark:text-[#34D399]",
+          summary:
+            "Vous disposez déjà de bases solides de gestion attentionnelle. Un audit ciblé (Niveau 3 / QAI ou déploiement collectif équipe) permet d'ancrer ce niveau d'excellence à l'échelle de votre organisation.",
+          reco: "Déploiement recommandé : Niveau 3 (Programme Premium & QAI) ou déploiement collectif DRH.",
+        };
 
   return (
-    <div className="max-w-3xl mx-auto bg-midnight-light border border-gold/20 p-8 md:p-12 rounded-sm shadow-2xl relative font-body overflow-hidden">
-      {/* Ligne dorée supérieure */}
-      <div className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-gold/50 to-transparent" />
-
-      {/* Barre de Progression Céleste (uniquement durant le quiz) */}
-      {currentStep <= questions.length && (
-        <div className="w-full h-1 bg-midnight mb-10 rounded-full overflow-hidden">
-          <motion.div
-            className="h-full bg-gold shadow-[0_0_8px_rgba(212,168,83,0.5)]"
-            animate={{ width: `${progress}%` }}
-            transition={{ duration: 0.4 }}
-          />
-        </div>
-      )}
-
-      <AnimatePresence mode="wait">
-        {currentStep < questions.length ? (
-          /* SECTION QUESTIONNAIRE */
-          <motion.div
-            key={currentStep}
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -20 }}
-            transition={{ duration: 0.35, ease: "easeInOut" }}
-            className="space-y-8"
-          >
-            {/* Header Question */}
-            <div className="space-y-1">
-              <span className="text-[10px] tracking-[0.3em] uppercase text-emerald font-bold">
-                Pilier {currentStep + 1} / {questions.length} — {questions[currentStep].category}
+    <div className="min-h-screen bg-[var(--bg)] text-[var(--text-primary)] py-16 sm:py-24 px-4 sm:px-6">
+      <div className="max-w-3xl mx-auto">
+        <AnimatePresence mode="wait">
+          {step === "intro" && (
+            <motion.div
+              key="intro"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -12 }}
+              className="p-8 sm:p-10 rounded-3xl bg-white dark:bg-[#0D1B2A] border-2 border-slate-300 dark:border-white/15 shadow-lg space-y-6 text-center"
+            >
+              <span className="inline-flex px-3.5 py-1 rounded-full bg-[#087B53]/10 border border-[#087B53]/30 text-[#087B53] dark:text-[#34D399] font-mono text-[11px] font-bold uppercase tracking-wider">
+                AUTO-DIAGNOSTIC C.O.M.E.S. · 2 MINUTES
               </span>
-              <h2 className="font-heading text-2xl md:text-3xl text-cream font-light leading-snug">
-                {questions[currentStep].title}
-              </h2>
-            </div>
-
-            {/* Liste des choix */}
-            <div className="space-y-3.5 pt-2">
-              {questions[currentStep].choices.map((choice, i) => (
+              <h1 className="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900 dark:text-white">
+                Évaluez votre Indice de Souveraineté Cognitive
+              </h1>
+              <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed max-w-xl mx-auto">
+                8 questions issues de la neuro-ergonomie (Sweller, Kaplan ART, Effet Zeigarnik) pour mesurer instantanément votre niveau de charge cognitive extrinsèque et identifier vos leviers prioritaires.
+              </p>
+              <div className="pt-2">
                 <button
-                  key={i}
-                  onClick={() => handleSelectChoice(choice.points)}
-                  className="w-full text-left p-5 border border-border bg-surface/50 rounded-sm hover:border-gold hover:bg-gold-muted/5 transition-all duration-300 group cursor-pointer"
+                  type="button"
+                  onClick={() => setStep("quiz")}
+                  className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-[#087B53] hover:bg-[#065F41] text-white text-xs font-heading font-bold uppercase tracking-wider shadow-md cursor-pointer"
                 >
-                  <div className="flex gap-4 items-center">
-                    <span className="w-6 h-6 rounded-full border border-border/40 flex items-center justify-center text-[10px] text-cream-muted font-bold group-hover:border-gold group-hover:text-gold transition-colors">
-                      {String.fromCharCode(65 + i)}
-                    </span>
-                    <span className="text-sm text-cream-muted group-hover:text-cream transition-colors leading-relaxed">
-                      {choice.text}
-                    </span>
-                  </div>
+                  <span>Démarrer le diagnostic gratuit</span>
+                  <ArrowIcon className="w-4 h-4" />
                 </button>
-              ))}
-            </div>
+              </div>
+            </motion.div>
+          )}
 
-            {/* Bouton de retour discret */}
-            {currentStep > 0 && (
-              <button
-                onClick={handlePrevStep}
-                className="text-[10px] tracking-widest uppercase text-cream-muted hover:text-cream cursor-pointer transition-colors duration-300"
-              >
-                ← Question Précédente
-              </button>
-            )}
-          </motion.div>
-        ) : currentStep === questions.length ? (
-          /* SECTION FORMULAIRE */
-          <motion.div
-            key="form"
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -30 }}
-            className="space-y-8"
-          >
-            <div className="text-center space-y-3">
-              <span className="text-[10px] tracking-[0.35em] uppercase text-emerald font-bold block">
-                Qualification Initiale
-              </span>
-              <h2 className="font-heading text-3xl font-light text-cream leading-tight">
-                Révéler Votre Niveau de Souveraineté
+          {step === "quiz" && (
+            <motion.div
+              key={`q-${currentIdx}`}
+              initial={{ opacity: 0, x: 16 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -16 }}
+              className="p-8 sm:p-10 rounded-3xl bg-white dark:bg-[#0D1B2A] border-2 border-slate-300 dark:border-white/15 shadow-lg space-y-6"
+            >
+              <div className="flex items-center justify-between text-xs font-mono">
+                <span className="font-bold text-[#087B53] dark:text-[#34D399] uppercase">
+                  {questions[currentIdx].category}
+                </span>
+                <span className="text-slate-500">
+                  Question {currentIdx + 1} / {questions.length}
+                </span>
+              </div>
+
+              <div className="w-full h-1.5 rounded-full bg-slate-200 dark:bg-white/10 overflow-hidden">
+                <div
+                  className="h-full bg-[#087B53] transition-all duration-300"
+                  style={{ width: `${((currentIdx + 1) / questions.length) * 100}%` }}
+                />
+              </div>
+
+              <h2 className="font-heading font-extrabold text-xl sm:text-2xl text-slate-900 dark:text-white leading-snug">
+                {questions[currentIdx].title}
               </h2>
-              <p className="text-xs text-cream-muted max-w-md mx-auto leading-relaxed">
-                Entrez votre identité pour générer votre indice de souveraineté cognitive et débloquer instantanément le téléchargement complet du livre de prestige.
-              </p>
-            </div>
-
-            <form onSubmit={handleSubmit} className="space-y-6 max-w-md mx-auto">
-              <div className="space-y-1">
-                <label className="text-[9px] uppercase tracking-[0.2em] text-cream-muted font-semibold block">Votre Nom Prénom</label>
-                <input
-                  type="text"
-                  required
-                  value={nom}
-                  onChange={(e) => setNom(e.target.value)}
-                  className="w-full bg-midnight border border-border focus:border-gold p-3.5 text-sm text-cream outline-none rounded-sm transition-colors"
-                  placeholder="Ex : Mounir Byar"
-                />
-              </div>
-
-              <div className="space-y-1">
-                <label className="text-[9px] uppercase tracking-[0.2em] text-cream-muted font-semibold block">Votre Adresse E-mail</label>
-                <input
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  className="w-full bg-midnight border border-border focus:border-gold p-3.5 text-sm text-cream outline-none rounded-sm transition-colors"
-                  placeholder="Ex : contact@briserlesfrontieres.fr"
-                />
-              </div>
-
-              {errorMsg && (
-                <p className="text-xs text-red-400 border border-red-500/20 bg-red-500/5 p-3 text-center rounded-sm font-semibold">
-                  ⚠️ {errorMsg}
-                </p>
-              )}
-
-              <Button
-                type="submit"
-                disabled={isSubmitting}
-                variant="primary"
-                className="w-full py-4 text-center justify-center flex font-bold tracking-[0.2em]"
-              >
-                {isSubmitting ? "Calcul et Enregistrement..." : "Calculer Mon Indice →"}
-              </Button>
-            </form>
-          </motion.div>
-        ) : (
-          /* SECTION RÉSULTAT */
-          <motion.div
-            key="result"
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            className="space-y-10 text-center relative py-6"
-          >
-            {/* Score principal circulaire */}
-            <div className="space-y-3 relative z-10">
-              <span className="text-[10px] tracking-[0.4em] uppercase text-cream-muted font-semibold block">
-                Votre Indice Global
-              </span>
-              <div className="relative w-44 h-44 mx-auto flex items-center justify-center border-2 border-gold/20 rounded-full shadow-[0_0_30px_rgba(212,168,83,0.08)] bg-midnight/40">
-                {/* Lueur or */}
-                <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_center,rgba(212,168,83,0.1)_0%,rgba(0,0,0,0)_70%)] animate-pulse" />
-                <div className="text-center z-10">
-                  <span className="font-heading text-6xl font-light text-gold leading-none tracking-widest">{finalScore}</span>
-                  <span className="text-xs text-cream-muted block font-semibold mt-1">% SOUVERAIN</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Diagnostic */}
-            <div className={`border p-6 rounded-sm text-left max-w-xl mx-auto space-y-3 ${getScoreAssessment(finalScore).color}`}>
-              <h3 className="font-heading text-xl font-light">
-                Statut : {getScoreAssessment(finalScore).title}
-              </h3>
-              <p className="text-xs leading-relaxed text-cream-muted font-body">
-                {getScoreAssessment(finalScore).desc}
-              </p>
-            </div>
-
-            {/* Call to Action Livre & Suhba */}
-            <div className="space-y-6 pt-4 max-w-md mx-auto">
-              <div className="bg-midnight/20 border border-border p-5 rounded-sm space-y-3">
-                <span className="text-[9px] uppercase tracking-[0.2em] text-emerald font-bold block">Accès Immédiat Débloqué</span>
-                <h4 className="font-heading text-lg text-cream font-light">Extrait Offert : Les Secrets du Retour vers Allah</h4>
-                <p className="text-[11px] text-cream-muted leading-relaxed max-w-xs mx-auto">
-                  Votre bilan est validé. Téléchargez gratuitement les <strong>deux premiers chapitres</strong> de sensibilisation pour entamer immédiatement votre réflexion.
-                </p>
-                <div className="flex flex-col gap-3">
-                  <a
-                    href="/Les-Secrets-du-Retour-vers-Allah-EXTRAIT-OFFERT.pdf"
-                    download="Les-Secrets-du-Retour-vers-Allah-Extrait.pdf"
-                    className="inline-flex items-center justify-center px-6 py-3 border border-emerald text-emerald hover:bg-emerald hover:text-midnight text-xs font-bold uppercase tracking-[0.15em] transition-all duration-300 w-full rounded-sm"
-                  >
-                    Télécharger l&apos;Extrait (PDF Gratuit) 📥
-                  </a>
-                  <a
-                    href="/livres#secrets"
-                    className="inline-flex items-center justify-center px-6 py-3 border border-gold text-gold hover:bg-gold hover:text-stone-950 text-xs font-bold uppercase tracking-[0.15em] transition-all duration-300 w-full rounded-sm"
-                  >
-                    Acquérir l&apos;eBook Complet (5,90 €) ➔
-                  </a>
-                </div>
-              </div>
 
               <div className="space-y-3">
-                <p className="text-xs text-cream-muted">
-                  Besoin d&apos;une interposition structurée in situ pour corriger cette entropie ?
-                </p>
-                <Button variant="primary" href="/contact" className="w-full">
-                  Solliciter un Bilan Personnel avec l&apos;Ingénieur
-                </Button>
+                {questions[currentIdx].choices.map((c, idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={() => handleChoice(c.points)}
+                    className="w-full p-4 rounded-xl border-2 border-slate-200 dark:border-white/15 hover:border-[#087B53] bg-slate-50 dark:bg-white/5 hover:bg-white dark:hover:bg-white/10 text-left text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-200 transition-all cursor-pointer"
+                  >
+                    {c.text}
+                  </button>
+                ))}
+              </div>
+            </motion.div>
+          )}
+
+          {step === "result" && (
+            <motion.div
+              key="result"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="p-8 sm:p-10 rounded-3xl bg-white dark:bg-[#0D1B2A] border-2 border-[#087B53] shadow-xl space-y-6"
+            >
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 dark:border-white/10 pb-6">
+                <div>
+                  <span className="text-xs font-mono uppercase font-bold text-slate-500 block">
+                    Votre Indice de Souveraineté Cognitive
+                  </span>
+                  <h2 className={`font-heading font-extrabold text-xl sm:text-2xl mt-1 ${diagnosis.color}`}>
+                    {diagnosis.level}
+                  </h2>
+                </div>
+                <div className="text-4xl sm:text-5xl font-heading font-black text-[#087B53] dark:text-[#34D399]">
+                  {totalScore} %
+                </div>
               </div>
 
-              <div className="space-y-3 border-t border-border/40 pt-6">
-                <p className="text-[10px] uppercase tracking-wider text-cream-muted font-semibold">➔ Étape Suivante</p>
-                <Button variant="primary" href="/fondements" className="w-full shadow-lg shadow-gold/5 font-bold tracking-widest py-3 text-xs">
-                  Étape 03 : Découvrir les Fondements →
-                </Button>
+              <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                {diagnosis.summary}
+              </p>
+
+              <div className="p-4 rounded-2xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs sm:text-sm font-semibold text-slate-900 dark:text-white">
+                {diagnosis.reco}
               </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+
+              <div className="flex flex-wrap gap-3 pt-2">
+                <Link
+                  href="/rendez-vous"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#087B53] hover:bg-[#065F41] text-white text-xs font-heading font-bold uppercase tracking-wider shadow-md"
+                >
+                  <span>Débriefer gratuitement avec Mounir BYAR</span>
+                  <ArrowIcon className="w-3.5 h-3.5" />
+                </Link>
+                <Link
+                  href="/oeth#simulateur"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border-2 border-slate-300 dark:border-white/20 text-slate-900 dark:text-white text-xs font-heading font-bold uppercase tracking-wider"
+                >
+                  <span>Simuler ma déduction OETH</span>
+                </Link>
+                <button
+                  type="button"
+                  onClick={reset}
+                  className="px-4 py-3 text-xs font-mono text-slate-500 hover:text-slate-900 dark:hover:text-white cursor-pointer"
+                >
+                  Refaire le test
+                </button>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
     </div>
   );
 }
