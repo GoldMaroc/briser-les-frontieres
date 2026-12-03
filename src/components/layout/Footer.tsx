@@ -21,8 +21,38 @@ const footerServices = [
 
 export default function Footer() {
   return (
-    <footer className="bg-[#0A1128] border-t border-white/10 text-white">
-      <div className="max-w-[1400px] mx-auto px-6 lg:px-12 py-16 sm:py-20">
+    <footer className="relative isolate overflow-hidden bg-[#050914] border-t border-white/10 text-white">
+      {/* Ambient emerald/gold glow at base (Flexion / Trypico closing signature) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-24 left-1/2 -translate-x-1/2 w-[900px] h-[260px] rounded-full bg-gradient-to-r from-[#087B53]/45 via-[#34D399]/30 to-[#E2BA6E]/35 blur-[110px]"
+      />
+
+      {/* Giant Background Marquee Ribbon (Trypico Footer Watermark) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none select-none border-b border-white/10 py-5 overflow-hidden opacity-45"
+      >
+        <div className="animate-footer-marquee flex items-center gap-12 font-heading font-black text-3xl sm:text-5xl tracking-[-0.04em] uppercase whitespace-nowrap text-transparent bg-clip-text bg-gradient-to-b from-white/50 to-white/5">
+          <span>BRISER LES FRONTIÈRES</span>
+          <span className="text-[#34D399]/60">·</span>
+          <span>MÉTHODE C.O.M.E.S.</span>
+          <span className="text-[#E2BA6E]/60">·</span>
+          <span>DÉDUCTION OETH 30 %</span>
+          <span className="text-[#34D399]/60">·</span>
+          <span>LIFE-RESET SAP −50 %</span>
+          <span className="text-[#E2BA6E]/60">·</span>
+          <span>BRISER LES FRONTIÈRES</span>
+          <span className="text-[#34D399]/60">·</span>
+          <span>MÉTHODE C.O.M.E.S.</span>
+          <span className="text-[#E2BA6E]/60">·</span>
+          <span>DÉDUCTION OETH 30 %</span>
+          <span className="text-[#34D399]/60">·</span>
+          <span>LIFE-RESET SAP −50 %</span>
+        </div>
+      </div>
+
+      <div className="relative z-10 max-w-[1400px] mx-auto px-6 lg:px-12 pt-14 pb-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 items-start">
           
           {/* Colonne 1 - Marque & Statut Officiel */}
@@ -74,7 +104,7 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Colonne 3 - Services B2B / B2G / SAP */}
+          {/* Colonne 3 - Services */}
           <div className="space-y-4">
             <h4 className="text-[11px] tracking-[0.22em] uppercase text-[#E2BA6E] font-bold mb-5 font-mono">
               Solutions &amp; Offres
@@ -94,7 +124,7 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Colonne 4 - Contact & Simulateur */}
+          {/* Colonne 4 - Contact Direct */}
           <div className="space-y-4">
             <h4 className="text-[11px] tracking-[0.22em] uppercase text-[#E2BA6E] font-bold mb-5 font-mono">
               Contact Direct
@@ -118,7 +148,7 @@ export default function Footer() {
             <div className="flex flex-col gap-2.5 pt-2">
               <Link
                 href="/oeth#simulateur"
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#087B53] hover:bg-[#065F41] text-white text-xs font-heading font-bold uppercase tracking-wider transition-all shadow-md"
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-white hover:bg-slate-100 text-[#050914] text-xs font-heading font-bold uppercase tracking-wider transition-all shadow-md"
               >
                 <span>Simuler ma Déduction OETH</span>
                 <ArrowIcon className="w-3.5 h-3.5" />
@@ -133,8 +163,15 @@ export default function Footer() {
           </div>
         </div>
 
+        {/* Monumental Brand Wordmark (Flexion / Awwwards Signature) */}
+        <div className="mt-14 pt-6 border-t border-white/10 select-none overflow-hidden">
+          <div className="font-heading font-black text-[clamp(2.2rem,9.2vw,8.5rem)] leading-[0.88] tracking-[-0.045em] text-center uppercase text-transparent bg-clip-text bg-gradient-to-b from-white/95 via-white/75 to-white/25">
+            BRISER LES FRONTIÈRES
+          </div>
+        </div>
+
         {/* Bas de page légal */}
-        <div className="mt-14 pt-7 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] font-mono text-slate-400">
+        <div className="mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] font-mono text-slate-400">
           <div>
             © {new Date().getFullYear()} Briser les Frontières (Mounir BYAR) — SIREN 513 852 020 · OSP NOVA · Tous droits réservés.
           </div>

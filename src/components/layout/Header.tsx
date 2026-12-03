@@ -101,10 +101,24 @@ export default function Header() {
 
           <Link
             href="/oeth#simulateur"
-            className="group relative inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#087B53] hover:bg-[#065F41] text-white dark:bg-[#E2BA6E] dark:hover:bg-[#F3D28A] dark:text-[#0A1128] text-[11px] font-heading font-bold uppercase tracking-wider transition-all duration-200 shadow-sm hover:-translate-y-0.5 whitespace-nowrap"
+            className="group inline-flex items-center gap-1 select-none active:scale-[0.97] transition-transform duration-200 whitespace-nowrap"
           >
-            <span>Simuler OETH</span>
-            <ArrowIcon className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+            <span className="h-[38px] px-4 rounded-full bg-[#087B53] group-hover:bg-[#065F41] text-white dark:bg-white dark:text-[#050914] dark:group-hover:bg-slate-100 text-[11px] font-heading font-bold uppercase tracking-wider inline-flex items-center transition-colors shadow-sm">
+              Simuler OETH
+            </span>
+            <span
+              aria-hidden="true"
+              className="relative w-[38px] h-[38px] rounded-full bg-[#087B53] group-hover:bg-[#065F41] text-white dark:bg-white dark:text-[#050914] inline-flex items-center justify-center overflow-hidden shrink-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-0.5 shadow-sm"
+            >
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-[150%] group-hover:-translate-y-[150%]">
+                <path d="M7 17 17 7" />
+                <path d="M7 7h10v10" />
+              </svg>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="absolute -translate-x-[150%] translate-y-[150%] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-0 group-hover:translate-y-0">
+                <path d="M7 17 17 7" />
+                <path d="M7 7h10v10" />
+              </svg>
+            </span>
           </Link>
         </div>
 

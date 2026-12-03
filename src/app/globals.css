@@ -276,3 +276,93 @@ body {
     padding: 24px 20px;
   }
 }
+
+/* ═══════════════════════════════════════════════════════════
+   MOTEUR CINÉTIQUE AWWWARDS (INSPIRATION TRYPICO / FLEXION)
+   ═══════════════════════════════════════════════════════════ */
+:root {
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-drum: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@keyframes ring-breathe {
+  0%, 100% {
+    transform: rotate(var(--ring-rotate, 50.34deg)) scale(1);
+    opacity: var(--ring-op, 0.55);
+  }
+  50% {
+    transform: rotate(calc(var(--ring-rotate, 50.34deg) + 3deg)) scale(1.045);
+    opacity: calc(var(--ring-op, 0.55) + 0.25);
+  }
+}
+
+@keyframes kinetic-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, var(--float-y, -10px), 0);
+  }
+}
+
+@keyframes connect-ripple {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.65;
+  }
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+
+@keyframes footer-marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-ring-breathe {
+  animation: ring-breathe var(--ring-dur, 7s) ease-in-out infinite;
+  animation-delay: var(--ring-delay, 0s);
+}
+
+.animate-kinetic-float {
+  animation: kinetic-float var(--float-dur, 6.5s) ease-in-out infinite;
+  animation-delay: var(--float-delay, 0s);
+}
+
+.animate-connect-ripple {
+  animation: connect-ripple 3.2s var(--ease-out-expo) infinite;
+}
+
+.animate-footer-marquee {
+  display: flex;
+  width: max-content;
+  animation: footer-marquee-scroll 34s linear infinite;
+}
+
+.animate-footer-marquee:hover {
+  animation-play-state: paused;
+}
+
+.hero-ring-parallax {
+  transition: transform 0.22s var(--ease-out-expo);
+  transform: translate3d(
+    calc(var(--px, 0) * var(--depth, 24px)),
+    calc(var(--py, 0) * var(--depth, 24px)),
+    0
+  );
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
