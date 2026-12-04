@@ -8,11 +8,11 @@ import {
   SplitArrowButton,
   MaskedWordReveal,
   PromptDrum3D,
-  ComesArcWheel,
   PhotoFilmstripMarquee,
   FloatingMedallions,
   CylindricalCarousel3D,
 } from "@/components/ui/KineticPrimitives";
+import ShowcaseStage from "@/components/ui/ShowcaseStage";
 import OethSimulator from "@/components/ui/OethSimulator";
 import AgendaDoctolib from "@/components/ui/AgendaDoctolib";
 
@@ -366,38 +366,25 @@ export default function SovereigntyCyberneticHero() {
       </section>
 
       {/* ═══════════════════════════════════════════════════════════════
-          4. FULL-WIDTH KINETIC SPLIT : 3D DRUM + ROUE C.O.M.E.S.
+          4. SCÈNE MONUMENTALE PLEIN ÉCRAN PINNÉE — C · O · M · E · S
+          (SCROLL SUR PLACE AVEC WIPE PHOTO DROITE -> GAUCHE)
           ═══════════════════════════════════════════════════════════════ */}
-      <section className="w-full px-5 sm:px-8 lg:px-14 py-16 sm:py-24 border-b border-[var(--border)]">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-          <div className="lg:col-span-6 space-y-6">
-            <div>
-              <span className="font-mono text-xs uppercase tracking-[0.22em] text-[#087B53] dark:text-[#34D399] font-bold">
-                EN DIRECT DU TERRAIN
-              </span>
-              <h2 className="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900 dark:text-white mt-1 tracking-[-0.03em]">
-                Un levier concret par enjeu.
-              </h2>
-            </div>
-            <PromptDrum3D />
-          </div>
+      <ShowcaseStage />
 
-          <div className="lg:col-span-6 space-y-6">
-            <div className="flex items-end justify-between gap-4">
-              <div>
-                <span className="font-mono text-xs uppercase tracking-[0.22em] text-amber-800 dark:text-[#E2BA6E] font-bold">
-                  MÉTHODE PROPRIÉTAIRE INPI
-                </span>
-                <h2 className="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900 dark:text-white mt-1 tracking-[-0.03em]">
-                  Les 5 Piliers C.O.M.E.S.
-                </h2>
-              </div>
-              <Link href="/methode" className="text-xs font-mono font-bold uppercase text-[#087B53] dark:text-[#34D399] hover:underline">
-                Détails ↗
-              </Link>
-            </div>
-            <ComesArcWheel />
+      {/* ═══════════════════════════════════════════════════════════════
+          4B. TAMBOUR 3D INTERACTIF EN DIRECT DU TERRAIN
+          ═══════════════════════════════════════════════════════════════ */}
+      <section className="w-full px-5 sm:px-8 lg:px-14 py-16 sm:py-22 border-b border-[var(--border)]">
+        <div className="max-w-4xl mx-auto text-center space-y-6">
+          <div>
+            <span className="font-mono text-xs uppercase tracking-[0.22em] text-[#087B53] dark:text-[#34D399] font-bold">
+              EN DIRECT DU TERRAIN
+            </span>
+            <h2 className="font-heading font-extrabold text-3xl sm:text-5xl text-slate-900 dark:text-white mt-1 tracking-[-0.03em]">
+              Un levier concret par enjeu.
+            </h2>
           </div>
+          <PromptDrum3D />
         </div>
       </section>
 
