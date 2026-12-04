@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import ArrowIcon from "@/components/ui/ArrowIcon";
 
@@ -61,31 +62,40 @@ export default function ServicesB2BPage() {
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--text-primary)] pb-24">
       
-      {/* HERO B2B */}
-      <section className="pt-16 pb-16 sm:pt-20 sm:pb-20 border-b border-[var(--border)] bg-gradient-to-b from-slate-50 to-white dark:from-[#0A1128] dark:to-[#0D1B2A]">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12 space-y-6">
-          <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#087B53]/10 border border-[#087B53]/30 text-[#087B53] dark:text-[#34D399] text-[11px] font-mono font-bold uppercase tracking-wider">
-            Secteur Privé — Entreprises, ETI &amp; Grands Comptes
+      {/* HERO B2B PLEINE LARGEUR PHOTO */}
+      <section className="relative w-full min-h-[460px] flex items-end overflow-hidden bg-[#050914] text-white border-b border-white/10">
+        <Image
+          src="/images/blf-b2b-strategy.jpg"
+          alt="Services Entreprises B2B — Briser les Frontières"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center opacity-55"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#050914] via-[#050914]/55 to-transparent" />
+        <div className="relative z-10 w-full px-5 sm:px-8 lg:px-14 py-14 sm:py-18 space-y-5">
+          <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#087B53]/85 text-white text-[11px] font-mono font-bold uppercase tracking-wider">
+            Entreprises B2B · Déduction OETH 30 %
           </span>
-          <h1 className="font-heading font-extrabold text-3xl sm:text-5xl text-slate-900 dark:text-white tracking-tight max-w-4xl leading-[1.08]">
-            Protégez le <span className="text-[#087B53] dark:text-[#34D399]">capital cérébral</span> de vos équipes tout en optimisant votre OETH.
+          <h1 className="font-heading font-extrabold text-3xl sm:text-5xl lg:text-6xl tracking-tight max-w-4xl leading-[1.03]">
+            Prévention RPS. <span className="text-[#34D399]">Levier OETH 30 %.</span>
           </h1>
-          <p className="text-sm sm:text-base text-slate-700 dark:text-slate-300 max-w-3xl leading-relaxed">
-            Contrairement aux approches QVCT immatérielles, Briser les Frontières intervient directement sur la matérialité de l&apos;espace de travail et de télétravail pour réduire la charge cognitive extrinsèque, prévenir les arrêts longs et générer jusqu&apos;à <strong>30 % de déduction OETH</strong>.
+          <p className="text-sm sm:text-base text-white/85 max-w-2xl">
+            3 niveaux gradués C.O.M.E.S. conformes Art. L1222-9 &amp; Art. D5212-22.
           </p>
-          <div className="flex flex-wrap gap-3 pt-2">
+          <div className="flex flex-wrap gap-3 pt-1">
             <Link
               href="/rendez-vous"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#087B53] hover:bg-[#065F41] text-white text-xs font-heading font-bold uppercase tracking-wider shadow-md"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white hover:bg-slate-100 text-[#050914] text-xs font-heading font-bold uppercase tracking-wider shadow-md"
             >
-              <span>Demander un devis / pilote</span>
+              <span>Demander un pilote</span>
               <ArrowIcon className="w-3.5 h-3.5" />
             </Link>
             <Link
               href="/oeth#simulateur"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border-2 border-slate-300 dark:border-white/20 hover:border-[#087B53] text-slate-900 dark:text-white text-xs font-heading font-bold uppercase tracking-wider"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-white/30 bg-white/10 backdrop-blur-md hover:bg-white/20 text-white text-xs font-heading font-bold uppercase tracking-wider"
             >
-              <span>Simuler ma déduction OETH</span>
+              <span>Simuler OETH 30 %</span>
             </Link>
           </div>
         </div>

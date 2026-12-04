@@ -163,7 +163,7 @@ export default function AgendaDoctolib() {
   };
 
   return (
-    <div ref={containerRef} className="w-full max-w-4xl mx-auto transition-all duration-300">
+    <div ref={containerRef} className="w-full max-w-6xl mx-auto transition-all duration-300">
       
       {/* ÉTAPE 1 : CHOIX DU TYPE DE RENDEZ-VOUS */}
       {screen === "select" && (

@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import ArrowIcon from "@/components/ui/ArrowIcon";
 
@@ -62,38 +63,47 @@ export default function ParticuliersPage() {
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--text-primary)] pb-24">
       
-      {/* HERO LIFE-RESET SAP */}
-      <section className="pt-16 pb-16 sm:pt-20 sm:pb-20 border-b border-[var(--border)] bg-gradient-to-b from-slate-50 to-white dark:from-[#0A1128] dark:to-[#0D1B2A]">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12 space-y-6">
+      {/* HERO LIFE-RESET SAP PLEINE LARGEUR PHOTO */}
+      <section className="relative w-full min-h-[460px] flex items-end overflow-hidden bg-[#050914] text-white border-b border-white/10">
+        <Image
+          src="/images/blf-sanctuary-light.jpg"
+          alt="Protocole Life-Reset — Particuliers SAP"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center opacity-55"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#050914] via-[#050914]/55 to-transparent" />
+        <div className="relative z-10 w-full px-5 sm:px-8 lg:px-14 py-14 sm:py-18 space-y-5">
           <div className="flex flex-wrap gap-2">
-            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#087B53]/10 border border-[#087B53]/30 text-[#087B53] dark:text-[#34D399] text-[11px] font-mono font-bold uppercase tracking-wider">
-              Organisme de Services à la Personne (OSP NOVA) · SIREN 513 852 020
+            <span className="inline-flex px-3.5 py-1.5 rounded-full bg-[#087B53] text-white text-[11px] font-mono font-bold uppercase tracking-wider">
+              OSP NOVA · −50 % URSSAF Immédiat
             </span>
-            <span className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-amber-500/15 border border-amber-600/30 text-amber-800 dark:text-[#E2BA6E] text-[11px] font-mono font-bold uppercase tracking-wider">
-              Avance Immédiate URSSAF −50 %
+            <span className="inline-flex px-3.5 py-1.5 rounded-full bg-black/50 backdrop-blur-md border border-white/20 text-white text-[11px] font-mono font-bold uppercase tracking-wider">
+              Audit 60 min Offert
             </span>
           </div>
 
-          <h1 className="font-heading font-extrabold text-3xl sm:text-5xl text-slate-900 dark:text-white tracking-tight max-w-4xl leading-[1.08]">
-            Protocole <span className="text-[#087B53] dark:text-[#34D399]">« Life-Reset »</span> : restructurez votre environnement et reprenez la maîtrise.
+          <h1 className="font-heading font-extrabold text-3xl sm:text-5xl lg:text-6xl tracking-tight max-w-4xl leading-[1.03]">
+            Protocole <span className="text-[#34D399]">Life-Reset</span> : 8 Piliers, −50 % immédiat.
           </h1>
-          <p className="text-sm sm:text-base text-slate-700 dark:text-slate-300 max-w-3xl leading-relaxed">
-            Face au burn-out, à la phobie administrative, à l&apos;isolement ou à une période de transition difficile, l&apos;aide ménagère classique ne suffit pas. Nous déployons une ingénierie de vie globale sur <strong>8 piliers</strong>, fondée sur la régulation cognitive (SAR), avec <strong>50 % pris en charge immédiatement par l&apos;État</strong>.
+          <p className="text-sm sm:text-base text-white/85 max-w-2xl">
+            Habitat, administratif, routines et veille 06h30–01h00 à Reims · Dès <strong>30 €/h net</strong>.
           </p>
 
-          <div className="flex flex-wrap gap-3 pt-2">
+          <div className="flex flex-wrap gap-3 pt-1">
             <Link
               href="/rendez-vous"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#087B53] hover:bg-[#065F41] text-white text-xs font-heading font-bold uppercase tracking-wider shadow-md"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white hover:bg-slate-100 text-[#050914] text-xs font-heading font-bold uppercase tracking-wider shadow-md"
             >
-              <span>Réserver l&apos;Audit d&apos;Immersion 60 min (Offert)</span>
+              <span>Réserver l&apos;Audit 60 min Offert</span>
               <ArrowIcon className="w-3.5 h-3.5" />
             </Link>
             <a
               href="#tarifs-sap"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border-2 border-slate-300 dark:border-white/20 hover:border-[#087B53] text-slate-900 dark:text-white text-xs font-heading font-bold uppercase tracking-wider"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-white/30 bg-white/10 backdrop-blur-md hover:bg-white/20 text-white text-xs font-heading font-bold uppercase tracking-wider"
             >
-              <span>Voir les tarifs nets (−50 %)</span>
+              <span>Voir les tarifs nets</span>
             </a>
           </div>
         </div>

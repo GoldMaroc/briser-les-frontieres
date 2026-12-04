@@ -1,40 +1,89 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { useRef, useState, useEffect } from "react";
 import Image from "next/image";
-import { motion, useScroll, useTransform } from "framer-motion";
+import Link from "next/link";
+import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
 import {
   SplitArrowButton,
   MaskedWordReveal,
   PromptDrum3D,
   ComesArcWheel,
+  PhotoFilmstripMarquee,
   FloatingMedallions,
   CylindricalCarousel3D,
 } from "@/components/ui/KineticPrimitives";
 import OethSimulator from "@/components/ui/OethSimulator";
 import AgendaDoctolib from "@/components/ui/AgendaDoctolib";
 
+const HERO_SLIDES = [
+  {
+    src: "/images/blf-hero-studio.jpg",
+    tag: "01 · INGÉNIERIE COGNITIVE",
+    title: "Libérez le potentiel cognitif.",
+    sub: "Méthode C.O.M.E.S. · Déduction OETH 30 % · Life-Reset SAP −50 %.",
+  },
+  {
+    src: "/images/blf-b2b-strategy.jpg",
+    tag: "02 · ENTREPRISES & OETH",
+    title: "Prévention RPS. Levier OETH 30 %.",
+    sub: "Consultant TIH (RQTH à vie) · Art. D5212-22 & L1222-9.",
+  },
+  {
+    src: "/images/blf-sanctuary-light.jpg",
+    tag: "03 · LIFE-RESET SAP",
+    title: "Clarté mentale. Autonomie durable.",
+    sub: "8 Piliers à domicile · Avance Immédiate URSSAF −50 %.",
+  },
+];
+
+const THREE_POLES = [
+  {
+    tag: "B2B · −30 % OETH",
+    title: "Entreprises & ETI",
+    line: "Niveaux 1, 2 & 3 · Prévention burn-out + déduction fiscale.",
+    img: "/images/blf-b2b-strategy.jpg",
+    href: "/services/b2b",
+  },
+  {
+    tag: "B2G · COHORTES",
+    title: "Institutions Publiques",
+    line: "France Travail, RSA, Missions Locales · Freins périphériques.",
+    img: "/images/blf-cognitive-precision.jpg",
+    href: "/services/b2g",
+  },
+  {
+    tag: "SAP · −50 % URSSAF",
+    title: "Particuliers Life-Reset",
+    line: "8 Piliers · Audit 60 min offert · Dès 30 €/h net.",
+    img: "/images/blf-sanctuary-light.jpg",
+    href: "/particuliers",
+  },
+];
+
 const ORBITAL_RINGS = [
-  { w: 520, h: 780, depth: "16px", dur: "6.5s", delay: "-1.2s", op: "0.42", rot: "50.34deg" },
-  { w: 720, h: 1040, depth: "24px", dur: "7.4s", delay: "-3.1s", op: "0.34", rot: "50.34deg" },
-  { w: 940, h: 1320, depth: "32px", dur: "8.2s", delay: "-5.0s", op: "0.26", rot: "50.34deg" },
-  { w: 1180, h: 1620, depth: "40px", dur: "9.1s", delay: "-2.4s", op: "0.18", rot: "50.34deg" },
+  { w: 580, h: 860, depth: "18px", dur: "6.5s", delay: "-1.1s", op: "0.40", rot: "50.34deg" },
+  { w: 860, h: 1220, depth: "30px", dur: "7.8s", delay: "-3.2s", op: "0.28", rot: "50.34deg" },
+  { w: 1160, h: 1580, depth: "42px", dur: "9.0s", delay: "-5.0s", op: "0.18", rot: "50.34deg" },
 ];
 
 export default function SovereigntyCyberneticHero() {
-  const heroTrackRef = useRef<HTMLDivElement>(null);
+  const [slideIdx, setSlideIdx] = useState(0);
   const heroStageRef = useRef<HTMLDivElement>(null);
+  const bigPhotoRef = useRef<HTMLDivElement>(null);
 
-  const { scrollYProgress: heroScroll } = useScroll({
-    target: heroTrackRef,
-    offset: ["start start", "end start"],
+  useEffect(() => {
+    const id = setInterval(() => {
+      setSlideIdx((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, 6000);
+    return () => clearInterval(id);
+  }, []);
+
+  const { scrollYProgress: bigPhotoProgress } = useScroll({
+    target: bigPhotoRef,
+    offset: ["start end", "end start"],
   });
-
-  // Scroll-driven orbital zoom & smooth content exit (Trypico --hz architecture)
-  const ringsScale = useTransform(heroScroll, [0, 1], [1, 1.48]);
-  const ringsOpacity = useTransform(heroScroll, [0, 0.85, 1], [1, 0.55, 0.12]);
-  const heroContentY = useTransform(heroScroll, [0, 1], [0, -70]);
-  const heroContentOpacity = useTransform(heroScroll, [0, 0.72, 1], [1, 0.85, 0.15]);
+  const bigPhotoScale = useTransform(bigPhotoProgress, [0, 0.5, 1], [1.14, 1.02, 1.0]);
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     const el = heroStageRef.current;
@@ -46,347 +95,411 @@ export default function SovereigntyCyberneticHero() {
     el.style.setProperty("--py", ny.toFixed(3));
   };
 
-  const handlePointerLeave = () => {
-    const el = heroStageRef.current;
-    if (!el) return;
-    el.style.setProperty("--px", "0");
-    el.style.setProperty("--py", "0");
-  };
+  const slide = HERO_SLIDES[slideIdx];
 
   return (
     <div className="relative w-full bg-[var(--bg)] text-[var(--text-primary)] overflow-x-clip">
       
       {/* ═══════════════════════════════════════════════════════════════
-          1. HERO ORBITAL PARALLAX + SCROLL-ZOOM TRACK (TRYPICO ENGINE)
+          1. FULL-BLEED 100vw CINEMATIC HERO (FLEXION × TRYPICO)
           ═══════════════════════════════════════════════════════════════ */}
-      <section ref={heroTrackRef} className="relative w-full h-[145vh] sm:h-[155vh]">
+      <section
+        ref={heroStageRef}
+        onPointerMove={handlePointerMove}
+        onPointerLeave={() => {
+          heroStageRef.current?.style.setProperty("--px", "0");
+          heroStageRef.current?.style.setProperty("--py", "0");
+        }}
+        className="relative w-full h-[calc(100svh-4.5rem)] min-h-[600px] max-h-[960px] overflow-hidden bg-[#050914] text-white"
+      >
+        {/* Background Photo Carousel with Live Ken Burns Motion */}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={slide.src}
+            initial={{ opacity: 0, scale: 1.09 }}
+            animate={{ opacity: 1, scale: 1.0 }}
+            exit={{ opacity: 0, scale: 1.04 }}
+            transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
+            className="absolute inset-0"
+          >
+            <Image
+              src={slide.src}
+              alt={slide.title}
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover object-center"
+            />
+          </motion.div>
+        </AnimatePresence>
+
+        {/* Cinematic Dark Scrim for High Legibility */}
         <div
-          ref={heroStageRef}
-          onPointerMove={handlePointerMove}
-          onPointerLeave={handlePointerLeave}
-          className="sticky top-0 h-[calc(100svh-4.5rem)] min-h-[620px] w-full flex items-center justify-center overflow-hidden bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:from-[#030712] dark:via-[#070E20] dark:to-[#030712] border-b border-[var(--border)]"
-        >
-          {/* Ambient Luminous Orbs */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[560px] h-[560px] rounded-full bg-[#087B53]/12 dark:bg-[#087B53]/22 blur-[120px]"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute top-[35%] left-[60%] -translate-x-1/2 -translate-y-1/2 w-[380px] h-[380px] rounded-full bg-amber-500/8 dark:bg-[#E2BA6E]/12 blur-[100px]"
-          />
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-t from-[#050914]/92 via-[#050914]/38 to-[#050914]/45"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-r from-[#050914]/75 via-transparent to-transparent"
+        />
 
-          {/* Concentric Tilted Orbital Rings (Mouse Parallax + Breathe + Scroll Zoom) */}
-          <motion.div
-            aria-hidden="true"
-            style={{ scale: ringsScale, opacity: ringsOpacity }}
-            className="pointer-events-none absolute inset-0 flex items-center justify-center"
-          >
-            {ORBITAL_RINGS.map((ring, idx) => (
-              <div
-                key={idx}
-                className="hero-ring-parallax absolute flex items-center justify-center"
-                style={{ "--depth": ring.depth } as React.CSSProperties}
+        {/* Mouse-Reactive Breathing Orbital Rings (Trypico) */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden">
+          {ORBITAL_RINGS.map((ring, idx) => (
+            <div
+              key={idx}
+              className="hero-ring-parallax absolute flex items-center justify-center"
+              style={{ "--depth": ring.depth } as React.CSSProperties}
+            >
+              <svg
+                width={ring.w}
+                height={ring.h}
+                viewBox={`0 0 ${ring.w} ${ring.h}`}
+                fill="none"
+                className="animate-ring-breathe max-w-none"
+                style={
+                  {
+                    "--ring-rotate": ring.rot,
+                    "--ring-dur": ring.dur,
+                    "--ring-delay": ring.delay,
+                    "--ring-op": ring.op,
+                  } as React.CSSProperties
+                }
               >
-                <svg
-                  width={ring.w}
-                  height={ring.h}
-                  viewBox={`0 0 ${ring.w} ${ring.h}`}
-                  fill="none"
-                  className="animate-ring-breathe max-w-none"
-                  style={
-                    {
-                      "--ring-rotate": ring.rot,
-                      "--ring-dur": ring.dur,
-                      "--ring-delay": ring.delay,
-                      "--ring-op": ring.op,
-                    } as React.CSSProperties
-                  }
-                >
-                  <ellipse
-                    cx={ring.w / 2}
-                    cy={ring.h / 2}
-                    rx={ring.w / 2 - 2}
-                    ry={ring.h / 2 - 2}
-                    stroke="url(#blf-orbit-grad)"
-                    strokeWidth={idx === 0 ? "1.6" : "1.1"}
-                  />
-                  <defs>
-                    <linearGradient id="blf-orbit-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stopColor="#087B53" stopOpacity="0.95" />
-                      <stop offset="50%" stopColor="#34D399" stopOpacity="0.55" />
-                      <stop offset="100%" stopColor="#E2BA6E" stopOpacity="0.85" />
-                    </linearGradient>
-                  </defs>
-                </svg>
-              </div>
-            ))}
-          </motion.div>
-
-          {/* Bottom soft atmospheric veil */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-white dark:from-[#030712] to-transparent"
-          />
-
-          {/* Centered Editorial Hero Copy */}
-          <motion.div
-            style={{ y: heroContentY, opacity: heroContentOpacity }}
-            className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-6"
-          >
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-              className="inline-flex flex-wrap items-center justify-center gap-2"
-            >
-              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/85 dark:bg-white/10 border border-[#087B53]/30 dark:border-white/15 backdrop-blur-md text-[#087B53] dark:text-[#34D399] font-mono text-[11px] font-bold uppercase tracking-[0.18em] shadow-xs">
-                <span className="w-2 h-2 rounded-full bg-[#087B53] dark:bg-[#34D399] animate-pulse" />
-                Ingénierie de la Souveraineté Cognitive
-              </span>
-              <span className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-amber-500/12 dark:bg-[#E2BA6E]/15 border border-amber-600/30 dark:border-[#E2BA6E]/30 backdrop-blur-md text-amber-800 dark:text-[#E2BA6E] font-mono text-[11px] font-bold uppercase tracking-wider">
-                Consultant TIH · −30 % OETH
-              </span>
-            </motion.div>
-
-            <MaskedWordReveal
-              as="h1"
-              text="Libérez le potentiel cognitif de vos équipes."
-              accentWords={["cognitif"]}
-              className="font-heading font-extrabold text-[clamp(2.2rem,5.4vw,4.6rem)] text-slate-900 dark:text-white tracking-[-0.035em] leading-[1.03] text-balance"
-              delayStart={0.18}
-            />
-
-            <motion.p
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.85, delay: 0.55, ease: [0.16, 1, 0.3, 1] }}
-              className="text-sm sm:text-base md:text-lg text-slate-700 dark:text-slate-300 max-w-2xl mx-auto leading-relaxed font-sans"
-            >
-              La méthode propriétaire <strong>C.O.M.E.S.</strong> (INPI) réduit la surcharge mentale, prévient le burn-out et convertit votre contribution OETH en investissement rentable (Art. D5212-22) — complétée par le protocole <strong>Life-Reset</strong> (−50 % URSSAF SAP).
-            </motion.p>
-
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.85, delay: 0.72, ease: [0.16, 1, 0.3, 1] }}
-              className="flex flex-wrap items-center justify-center gap-3.5 pt-2"
-            >
-              <SplitArrowButton href="/oeth#simulateur" label="Simuler ma déduction OETH" variant="primary" />
-              <SplitArrowButton href="/methode" label="Explorer C.O.M.E.S." variant="glass" />
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.9, delay: 0.9 }}
-              className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 pt-3 text-[11px] font-mono text-slate-600 dark:text-slate-400 font-semibold"
-            >
-              <span>✓ TIH · RQTH à vie</span>
-              <span>✓ Art. D5212-22 &amp; L1222-9</span>
-              <span>✓ OSP NOVA (−50 % SAP)</span>
-              <span>✓ RGPD Natif</span>
-            </motion.div>
-          </motion.div>
-
-          {/* Indicateur de scroll */}
-          <div className="pointer-events-none absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 text-[10px] font-mono uppercase tracking-[0.22em] text-slate-500 dark:text-white/45">
-            <span>Scrollez</span>
-            <span className="animate-bounce">↓</span>
-          </div>
-        </div>
-      </section>
-
-      {/* ═══════════════════════════════════════════════════════════════
-          2. 3D INTERACTIVE SCENARIO DRUM (MEET BLF · TRYPICO DRUM)
-          ═══════════════════════════════════════════════════════════════ */}
-      <section className="relative py-20 sm:py-28 bg-slate-50/80 dark:bg-[#050A18] border-b border-[var(--border)] overflow-hidden">
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-12 space-y-10 text-center">
-          <div className="space-y-3 max-w-2xl mx-auto">
-            <span className="font-mono text-xs uppercase tracking-[0.24em] text-[#087B53] dark:text-[#34D399] font-bold block">
-              INGÉNIERIE DU RÉEL.
-            </span>
-            <MaskedWordReveal
-              as="h2"
-              text="Votre capital cérébral. Votre levier financier."
-              accentWords={["cérébral", "financier"]}
-              className="font-heading font-extrabold text-[clamp(1.9rem,4vw,3.3rem)] text-slate-900 dark:text-white tracking-[-0.03em] leading-[1.06]"
-            />
-            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-xl mx-auto">
-              Survolez ou cliquez un scénario pour explorer les problématiques résolues quotidiennement par Briser les Frontières.
-            </p>
-          </div>
-
-          <PromptDrum3D />
-        </div>
-      </section>
-
-      {/* ═══════════════════════════════════════════════════════════════
-          3. CURVED ARC WHEEL — LA MÉTHODE C.O.M.E.S. EN ACTION
-          ═══════════════════════════════════════════════════════════════ */}
-      <section className="relative py-20 sm:py-28 bg-[var(--bg)] border-b border-[var(--border)]">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12 space-y-12">
-          <div className="max-w-3xl space-y-3">
-            <span className="font-mono text-xs uppercase tracking-[0.24em] text-[#087B53] dark:text-[#E2BA6E] font-bold block">
-              ARCHITECTURE PROPRIÉTAIRE INPI.
-            </span>
-            <MaskedWordReveal
-              as="h2"
-              text="Cinq piliers. Une souveraineté mesurable."
-              accentWords={["souveraineté"]}
-              className="font-heading font-extrabold text-[clamp(1.9rem,3.8vw,3.2rem)] text-slate-900 dark:text-white tracking-[-0.03em] leading-[1.06]"
-            />
-            <p className="text-sm text-slate-600 dark:text-slate-300 max-w-2xl leading-relaxed">
-              À la croisée des sciences cognitives (Sweller, Kaplan ART, Zeigarnik) et de l&apos;ergonomie matérielle de terrain, chaque pilier produit des livrables auditables avant et après intervention.
-            </p>
-          </div>
-
-          <ComesArcWheel />
-        </div>
-      </section>
-
-      {/* ═══════════════════════════════════════════════════════════════
-          4. FLOATING GLASS MEDALLIONS — CHIFFRES & IMPACT TERRAIN
-          ═══════════════════════════════════════════════════════════════ */}
-      <section className="relative py-20 sm:py-28 bg-slate-50/80 dark:bg-[#050A18] border-b border-[var(--border)] overflow-hidden">
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-12 text-center space-y-10">
-          <div className="space-y-3 max-w-2xl mx-auto">
-            <span className="font-mono text-xs uppercase tracking-[0.24em] text-[#087B53] dark:text-[#34D399] font-bold block">
-              IMPACT QUANTIFIÉ &amp; ROI FIRST.
-            </span>
-            <MaskedWordReveal
-              as="h2"
-              text="Des indicateurs tangibles. Zéro discours vague."
-              accentWords={["tangibles"]}
-              className="font-heading font-extrabold text-[clamp(1.9rem,3.8vw,3.1rem)] text-slate-900 dark:text-white tracking-[-0.03em] leading-[1.06]"
-            />
-            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
-              Face aux 120 milliards d&apos;euros annuels d&apos;absentéisme et à la fin de l&apos;écrêtement OETH, chaque mission démontre un double retour sur investissement cognitif et fiscal.
-            </p>
-          </div>
-
-          <FloatingMedallions />
-        </div>
-      </section>
-
-      {/* ═══════════════════════════════════════════════════════════════
-          5. DRAGGABLE 3D CYLINDRICAL CAROUSEL — NOS OFFRES B2B / B2G / SAP
-          ═══════════════════════════════════════════════════════════════ */}
-      <section className="relative py-20 sm:py-28 bg-[var(--bg)] border-b border-[var(--border)] overflow-hidden">
-        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-12 space-y-8">
-          <div className="text-center max-w-2xl mx-auto space-y-3">
-            <span className="font-mono text-xs uppercase tracking-[0.24em] text-[#087B53] dark:text-[#E2BA6E] font-bold block">
-              INTERVENTIONS SUR-MESURE · GLISSEZ OU CLIQUEZ.
-            </span>
-            <MaskedWordReveal
-              as="h2"
-              text="Entreprises, Institutions & Particuliers."
-              accentWords={["Institutions"]}
-              className="font-heading font-extrabold text-[clamp(1.9rem,3.8vw,3.2rem)] text-slate-900 dark:text-white tracking-[-0.03em] leading-[1.06]"
-            />
-            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
-              Faites pivoter le carrousel 3D pour explorer nos 3 niveaux B2B (déductibles OETH 30 %), nos cohortes B2G et le Protocole Life-Reset SAP (−50 % URSSAF).
-            </p>
-          </div>
-
-          <CylindricalCarousel3D />
-        </div>
-      </section>
-
-      {/* ═══════════════════════════════════════════════════════════════
-          6. SIMULATEUR DE DÉDUCTION OETH EN TEMPS RÉEL
-          ═══════════════════════════════════════════════════════════════ */}
-      <section className="relative py-20 sm:py-28 bg-slate-50/80 dark:bg-[#050A18] border-b border-[var(--border)]">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12 space-y-10">
-          <div className="text-center max-w-3xl mx-auto space-y-3">
-            <span className="font-mono text-xs uppercase tracking-[0.24em] text-[#087B53] dark:text-[#34D399] font-bold block">
-              ARTICLE D5212-22 · FIN DE L&apos;ÉCRÊTEMENT OETH.
-            </span>
-            <MaskedWordReveal
-              as="h2"
-              text="Simulez votre déduction OETH en 10 secondes."
-              accentWords={["OETH"]}
-              className="font-heading font-extrabold text-[clamp(1.9rem,3.8vw,3.1rem)] text-slate-900 dark:text-white tracking-[-0.03em] leading-[1.06]"
-            />
-          </div>
-
-          <OethSimulator compact />
-        </div>
-      </section>
-
-      {/* ═══════════════════════════════════════════════════════════════
-          7. LE FONDATEUR — MOUNIR BYAR
-          ═══════════════════════════════════════════════════════════════ */}
-      <section className="relative py-20 sm:py-28 bg-[var(--bg)] border-b border-[var(--border)]">
-        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: "some" }}
-              transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-              className="lg:col-span-5"
-            >
-              <div className="relative aspect-[4/5] max-w-sm mx-auto rounded-3xl overflow-hidden border-2 border-slate-300 dark:border-white/15 shadow-2xl group">
-                <Image
-                  src="/images/mounir-byar-fondateur.jpg"
-                  alt="Mounir BYAR — Fondateur de Briser les Frontières, Consultant TIH"
-                  fill
-                  className="object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
-                  sizes="(max-width: 1024px) 100vw, 400px"
+                <ellipse
+                  cx={ring.w / 2}
+                  cy={ring.h / 2}
+                  rx={ring.w / 2 - 2}
+                  ry={ring.h / 2 - 2}
+                  stroke="url(#hero-orbit-grad)"
+                  strokeWidth="1.2"
                 />
-                <div className="absolute bottom-4 left-4 right-4 p-4 rounded-2xl bg-[#0A1128]/90 backdrop-blur-md border border-white/15 text-white">
-                  <div className="text-xs font-heading font-extrabold">Mounir BYAR</div>
-                  <div className="text-[10.5px] font-mono text-[#34D399]">
-                    Consultant TIH · RQTH à vie · SIREN 513 852 020
-                  </div>
-                </div>
-              </div>
-            </motion.div>
+                <defs>
+                  <linearGradient id="hero-orbit-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stopColor="#34D399" stopOpacity="0.9" />
+                    <stop offset="100%" stopColor="#E2BA6E" stopOpacity="0.7" />
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+          ))}
+        </div>
 
-            <div className="lg:col-span-7 space-y-5">
-              <span className="font-mono text-xs uppercase tracking-[0.22em] text-[#087B53] dark:text-[#E2BA6E] font-bold block">
-                LE FONDATEUR &amp; LA KOSMOS ACADEMY.
-              </span>
-              <MaskedWordReveal
-                as="h2"
-                text="20 ans d'ingénierie. 15 000 foyers audités."
-                accentWords={["15", "000"]}
-                className="font-heading font-extrabold text-[clamp(1.8rem,3.4vw,2.9rem)] text-slate-900 dark:text-white tracking-[-0.03em] leading-[1.08]"
-              />
-              <blockquote className="p-5 rounded-2xl bg-slate-50 dark:bg-white/[0.04] border-l-4 border-[#087B53] text-sm sm:text-base italic text-slate-800 dark:text-slate-200">
-                « La souveraineté cognitive, c&apos;est la capacité à reprendre le contrôle de son attention, de ses décisions et de son énergie mentale — pour soi, et pour son organisation. »
-              </blockquote>
-              <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-                Travailleur Indépendant Handicapé (RQTH à vie) et Organisme de Services à la Personne déclaré NOVA, Mounir BYAR déploie la méthode <strong>C.O.M.E.S.</strong> sur toute la France (B2B / B2G) et le protocole <strong>Life-Reset</strong> sur le Grand Reims, tout en bâtissant la <strong>Kosmos Academy</strong> pour certifier un réseau national d&apos;Ingénieurs de la Souveraineté TIH.
-              </p>
-              <div className="flex flex-wrap gap-3.5 pt-2">
-                <SplitArrowButton href="/a-propos" label="Découvrir le parcours" variant="primary" />
-                <SplitArrowButton href="/audit" label="Test de charge cognitive" variant="glass" />
+        {/* Full-Width Editorial HUD (Bottom-Left Monumental Title + Bottom-Right Controls) */}
+        <div className="relative z-10 w-full h-full px-5 sm:px-8 lg:px-14 pb-10 sm:pb-14 pt-8 flex flex-col justify-between">
+          {/* Top live badge strip */}
+          <div className="flex items-center justify-between gap-4">
+            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/45 backdrop-blur-md border border-white/20 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#34D399]">
+              <span className="w-2 h-2 rounded-full bg-[#34D399] animate-pulse" />
+              {slide.tag}
+            </span>
+            <span className="hidden md:inline-flex px-3.5 py-1.5 rounded-full bg-black/45 backdrop-blur-md border border-white/20 font-mono text-[11px] text-white/85 uppercase tracking-wider">
+              Consultant TIH · RQTH à vie · SIREN 513 852 020
+            </span>
+          </div>
+
+          {/* Bottom Content Row */}
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+            <div className="max-w-4xl space-y-4">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={slide.title}
+                  initial={{ opacity: 0, y: 24 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -16 }}
+                  transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+                  className="space-y-3"
+                >
+                  <h1 className="font-heading font-extrabold text-[clamp(2.4rem,6vw,5.4rem)] leading-[0.98] tracking-[-0.04em] text-white">
+                    {slide.title}
+                  </h1>
+                  <p className="text-sm sm:text-lg text-white/85 font-sans font-medium max-w-2xl">
+                    {slide.sub}
+                  </p>
+                </motion.div>
+              </AnimatePresence>
+
+              <div className="flex flex-wrap items-center gap-3 pt-2">
+                <SplitArrowButton href="/oeth#simulateur" label="Simuler OETH 30 %" variant="white" />
+                <SplitArrowButton href="/rendez-vous" label="Prendre RDV" variant="glass" />
               </div>
+            </div>
+
+            {/* Slide Switcher Pills */}
+            <div className="flex items-center gap-2 self-start lg:self-end bg-black/45 backdrop-blur-md p-1.5 rounded-full border border-white/15">
+              {HERO_SLIDES.map((s, idx) => (
+                <button
+                  key={s.tag}
+                  type="button"
+                  onClick={() => setSlideIdx(idx)}
+                  className={`px-3.5 py-1.5 rounded-full text-[11px] font-mono font-bold transition-all cursor-pointer ${
+                    idx === slideIdx
+                      ? "bg-white text-[#050914]"
+                      : "text-white/70 hover:text-white"
+                  }`}
+                >
+                  0{idx + 1}
+                </button>
+              ))}
             </div>
           </div>
         </div>
       </section>
 
       {/* ═══════════════════════════════════════════════════════════════
-          8. PRISE DE RENDEZ-VOUS IMMÉDIATE
+          2. FULL-WIDTH MANIFESTO + GIANT SCROLL-ZOOMED PHOTO STAGE
           ═══════════════════════════════════════════════════════════════ */}
-      <section className="relative py-20 sm:py-28 bg-slate-50/80 dark:bg-[#050A18]">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12 space-y-10">
-          <div className="text-center max-w-2xl mx-auto space-y-3">
-            <span className="font-mono text-xs uppercase tracking-[0.22em] text-[#087B53] dark:text-[#34D399] font-bold block">
-              PREMIER ÉCHANGE OFFERT.
-            </span>
-            <MaskedWordReveal
-              as="h2"
-              text="Planifiez votre créneau en 3 clics."
-              accentWords={["3", "clics"]}
-              className="font-heading font-extrabold text-[clamp(1.8rem,3.6vw,3rem)] text-slate-900 dark:text-white tracking-[-0.03em] leading-[1.06]"
-            />
+      <section className="w-full px-5 sm:px-8 lg:px-14 py-16 sm:py-24 space-y-12 border-b border-[var(--border)]">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div className="lg:col-span-3 font-mono text-xs uppercase tracking-[0.2em] text-[#087B53] dark:text-[#34D399] font-bold pt-2">
+            L&apos;ESSENTIEL.
           </div>
-          <AgendaDoctolib />
+          <div className="lg:col-span-9">
+            <p className="font-heading font-bold text-[clamp(1.5rem,3.1vw,2.85rem)] leading-[1.18] tracking-[-0.025em] text-slate-900 dark:text-white">
+              Nous bâtissons la{" "}
+              <span className="px-2.5 py-0.5 rounded-lg bg-[#087B53]/12 dark:bg-[#34D399]/20 text-[#087B53] dark:text-[#34D399]">
+                souveraineté cognitive
+              </span>{" "}
+              des entreprises et des particuliers — via la méthode{" "}
+              <span className="px-2.5 py-0.5 rounded-lg bg-amber-500/15 dark:bg-[#E2BA6E]/20 text-amber-800 dark:text-[#E2BA6E]">
+                C.O.M.E.S.
+              </span>{" "}
+              (−30 % OETH) et le protocole{" "}
+              <span className="px-2.5 py-0.5 rounded-lg bg-slate-900/10 dark:bg-white/15">
+                Life-Reset
+              </span>{" "}
+              (−50 % URSSAF).
+            </p>
+          </div>
         </div>
+
+        {/* Giant Full-Width Scroll-Zoomed Photo Stage */}
+        <div
+          ref={bigPhotoRef}
+          className="relative w-full aspect-[16/9] lg:aspect-[21/9] rounded-3xl overflow-hidden border border-slate-200 dark:border-white/10 shadow-2xl"
+        >
+          <motion.div style={{ scale: bigPhotoScale }} className="absolute inset-0">
+            <Image
+              src="/images/blf-sanctuary-light.jpg"
+              alt="Espace de travail optimisé — Ingénierie de la Souveraineté Cognitive"
+              fill
+              sizes="100vw"
+              className="object-cover"
+            />
+          </motion.div>
+          <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/20" />
+          <div className="absolute bottom-5 left-5 right-5 sm:bottom-8 sm:left-8 sm:right-8 flex flex-wrap items-end justify-between gap-4 text-white">
+            <div>
+              <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#34D399] font-bold">
+                NEURO-ERGONOMIE APPLIQUÉE
+              </span>
+              <h2 className="font-heading font-extrabold text-xl sm:text-3xl mt-1">
+                Moins de friction. Plus de lucidité.
+              </h2>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <span className="px-3.5 py-1.5 rounded-full bg-black/55 backdrop-blur-md border border-white/20 font-mono text-xs font-bold">
+                −68 % surcharge
+              </span>
+              <span className="px-3.5 py-1.5 rounded-full bg-black/55 backdrop-blur-md border border-white/20 font-mono text-xs font-bold">
+                Diagnostic 72 h
+              </span>
+              <span className="px-3.5 py-1.5 rounded-full bg-[#087B53] font-mono text-xs font-bold">
+                Art. D5212-22
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ═══════════════════════════════════════════════════════════════
+          3. FULL-WIDTH 3-COLUMN PHOTO CARDS (B2B · B2G · SAP)
+          ═══════════════════════════════════════════════════════════════ */}
+      <section className="w-full px-5 sm:px-8 lg:px-14 py-16 sm:py-22 border-b border-[var(--border)] bg-slate-50/70 dark:bg-[#050A18]">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <MaskedWordReveal
+            as="h2"
+            text="Trois pôles. Zéro détour."
+            accentWords={["pôles"]}
+            accentClass="text-[#087B53] dark:text-[#34D399]"
+            className="font-heading font-extrabold text-3xl sm:text-5xl text-slate-900 dark:text-white tracking-[-0.03em]"
+          />
+          <SplitArrowButton href="/offres" label="Toutes les offres" variant="primary" />
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {THREE_POLES.map((pole) => (
+            <Link
+              key={pole.title}
+              href={pole.href}
+              className="group relative rounded-3xl overflow-hidden bg-white dark:bg-[#0D1B2A] border-2 border-slate-200 dark:border-white/10 hover:border-[#087B53] dark:hover:border-[#34D399] shadow-md hover:shadow-2xl transition-all flex flex-col"
+            >
+              <div className="relative aspect-[16/10] w-full overflow-hidden">
+                <Image
+                  src={pole.img}
+                  alt={pole.title}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                  className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-108"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent" />
+                <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-black/55 backdrop-blur-md text-[11px] font-mono font-bold text-white uppercase tracking-wider border border-white/15">
+                  {pole.tag}
+                </span>
+              </div>
+              <div className="p-6 flex items-center justify-between gap-4">
+                <div>
+                  <h3 className="font-heading font-extrabold text-xl text-slate-900 dark:text-white group-hover:text-[#087B53] dark:group-hover:text-[#34D399] transition-colors">
+                    {pole.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">
+                    {pole.line}
+                  </p>
+                </div>
+                <span className="w-10 h-10 rounded-full shrink-0 border-2 border-slate-300 dark:border-white/20 group-hover:bg-[#087B53] group-hover:border-[#087B53] group-hover:text-white flex items-center justify-center font-bold transition-all">
+                  ↗
+                </span>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* ═══════════════════════════════════════════════════════════════
+          4. FULL-WIDTH KINETIC SPLIT : 3D DRUM + ROUE C.O.M.E.S.
+          ═══════════════════════════════════════════════════════════════ */}
+      <section className="w-full px-5 sm:px-8 lg:px-14 py-16 sm:py-24 border-b border-[var(--border)]">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <div className="lg:col-span-6 space-y-6">
+            <div>
+              <span className="font-mono text-xs uppercase tracking-[0.22em] text-[#087B53] dark:text-[#34D399] font-bold">
+                EN DIRECT DU TERRAIN
+              </span>
+              <h2 className="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900 dark:text-white mt-1 tracking-[-0.03em]">
+                Un levier concret par enjeu.
+              </h2>
+            </div>
+            <PromptDrum3D />
+          </div>
+
+          <div className="lg:col-span-6 space-y-6">
+            <div className="flex items-end justify-between gap-4">
+              <div>
+                <span className="font-mono text-xs uppercase tracking-[0.22em] text-amber-800 dark:text-[#E2BA6E] font-bold">
+                  MÉTHODE PROPRIÉTAIRE INPI
+                </span>
+                <h2 className="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900 dark:text-white mt-1 tracking-[-0.03em]">
+                  Les 5 Piliers C.O.M.E.S.
+                </h2>
+              </div>
+              <Link href="/methode" className="text-xs font-mono font-bold uppercase text-[#087B53] dark:text-[#34D399] hover:underline">
+                Détails ↗
+              </Link>
+            </div>
+            <ComesArcWheel />
+          </div>
+        </div>
+      </section>
+
+      {/* ═══════════════════════════════════════════════════════════════
+          5. FILMSTRIP PHOTO PLEINE LARGEUR + MÉDAILLONS FLOTTANTS
+          ═══════════════════════════════════════════════════════════════ */}
+      <section className="w-full py-16 sm:py-22 bg-slate-50/70 dark:bg-[#050A18] border-b border-[var(--border)] space-y-12">
+        <div className="w-full px-5 sm:px-8 lg:px-14 text-center space-y-2">
+          <span className="font-mono text-xs uppercase tracking-[0.22em] text-[#087B53] dark:text-[#34D399] font-bold">
+            CHIFFRES CLÉS &amp; IMMERSION
+          </span>
+          <h2 className="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900 dark:text-white tracking-[-0.03em]">
+            L&apos;impact en un coup d&apos;œil.
+          </h2>
+        </div>
+
+        <FloatingMedallions />
+        <PhotoFilmstripMarquee />
+      </section>
+
+      {/* ═══════════════════════════════════════════════════════════════
+          6. CARROUSEL CYLINDRIQUE 3D PHOTO (GLISSER / CLIQUER)
+          ═══════════════════════════════════════════════════════════════ */}
+      <section className="w-full px-5 sm:px-8 lg:px-14 py-16 sm:py-22 border-b border-[var(--border)] space-y-6">
+        <div className="text-center space-y-2">
+          <span className="font-mono text-xs uppercase tracking-[0.22em] text-[#087B53] dark:text-[#E2BA6E] font-bold">
+            GLISSEZ POUR EXPLORER EN 3D
+          </span>
+          <h2 className="font-heading font-extrabold text-3xl sm:text-5xl text-slate-900 dark:text-white tracking-[-0.03em]">
+            Tarifs &amp; Formats d&apos;Intervention
+          </h2>
+        </div>
+        <CylindricalCarousel3D />
+      </section>
+
+      {/* ═══════════════════════════════════════════════════════════════
+          7. SIMULATEUR OETH PLEINE LARGEUR
+          ═══════════════════════════════════════════════════════════════ */}
+      <section className="w-full px-5 sm:px-8 lg:px-14 py-16 sm:py-22 bg-slate-50/70 dark:bg-[#050A18] border-b border-[var(--border)] space-y-8">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <span className="font-mono text-xs uppercase tracking-[0.22em] text-[#087B53] dark:text-[#34D399] font-bold">
+              ART. D5212-22 · STATUT TIH
+            </span>
+            <h2 className="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900 dark:text-white mt-1 tracking-[-0.03em]">
+              Calculez votre déduction OETH.
+            </h2>
+          </div>
+          <Link href="/oeth" className="text-xs font-mono font-bold uppercase text-[#087B53] dark:text-[#E2BA6E] hover:underline">
+            Barème &amp; FAQ OETH ↗
+          </Link>
+        </div>
+        <OethSimulator compact />
+      </section>
+
+      {/* ═══════════════════════════════════════════════════════════════
+          8. BANDEAU FONDATEUR MOUNIR BYAR (VISUEL & CONCIS)
+          ═══════════════════════════════════════════════════════════════ */}
+      <section className="w-full px-5 sm:px-8 lg:px-14 py-16 sm:py-22 border-b border-[var(--border)]">
+        <div className="relative rounded-3xl overflow-hidden bg-[#050914] text-white border border-white/15 shadow-2xl grid grid-cols-1 lg:grid-cols-12 items-center">
+          <div className="lg:col-span-5 relative h-[360px] lg:h-[440px]">
+            <Image
+              src="/images/mounir-byar-fondateur.jpg"
+              alt="Mounir BYAR — Fondateur de Briser les Frontières"
+              fill
+              sizes="(max-width: 1024px) 100vw, 45vw"
+              className="object-cover object-top"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-r from-transparent via-transparent to-[#050914]" />
+          </div>
+
+          <div className="lg:col-span-7 p-8 sm:p-12 space-y-6">
+            <span className="font-mono text-xs uppercase tracking-[0.22em] text-[#34D399] font-bold">
+              MOUNIR BYAR · FONDATEUR
+            </span>
+            <h2 className="font-heading font-extrabold text-2xl sm:text-4xl leading-tight">
+              20 ans d&apos;ingénierie. 15 000+ foyers audités. Consultant TIH.
+            </h2>
+            <p className="text-sm sm:text-base text-slate-300 max-w-xl">
+              « Reprendre le contrôle de son attention, de ses décisions et de son énergie mentale — par l&apos;ingénierie du réel. »
+            </p>
+            <div className="flex flex-wrap gap-3 pt-1">
+              <SplitArrowButton href="/a-propos" label="Le parcours & Kosmos Academy" variant="white" />
+              <SplitArrowButton href="/audit" label="Test 2 min" variant="glass" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ═══════════════════════════════════════════════════════════════
+          9. PRISE DE RENDEZ-VOUS 3 CLICS
+          ═══════════════════════════════════════════════════════════════ */}
+      <section className="w-full px-5 sm:px-8 lg:px-14 py-16 sm:py-22 bg-slate-50/70 dark:bg-[#050A18] space-y-8">
+        <div className="text-center space-y-2">
+          <span className="font-mono text-xs uppercase tracking-[0.22em] text-[#087B53] dark:text-[#34D399] font-bold">
+            PREMIER ÉCHANGE OFFERT
+          </span>
+          <h2 className="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900 dark:text-white tracking-[-0.03em]">
+            Réservez votre créneau.
+          </h2>
+        </div>
+        <AgendaDoctolib />
       </section>
     </div>
   );

@@ -2,13 +2,13 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { motion } from "framer-motion";
 
 const EXPO_EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 /* ═══════════════════════════════════════════════════════════════
    1. SPLIT ARROW PILL BUTTON (SIGNATURE TRYPICO)
-   Pill principale + cercle 42x42 avec swap diagonal ↗ au survol
    ═══════════════════════════════════════════════════════════════ */
 export function SplitArrowButton({
   href,
@@ -18,22 +18,22 @@ export function SplitArrowButton({
 }: {
   href: string;
   label: string;
-  variant?: "primary" | "glass" | "dark";
+  variant?: "primary" | "glass" | "white";
   className?: string;
 }) {
   const pillStyles =
-    variant === "primary"
+    variant === "white"
+      ? "bg-white text-[#050914] group-hover:bg-slate-100 shadow-lg"
+      : variant === "primary"
       ? "bg-[#087B53] text-white group-hover:bg-[#065F41] dark:bg-white dark:text-[#050914] dark:group-hover:bg-slate-100 shadow-md"
-      : variant === "dark"
-      ? "bg-[#0A1128] text-white group-hover:bg-[#087B53] dark:bg-white/15 dark:text-white dark:group-hover:bg-white/25 border border-white/15"
-      : "bg-slate-900/8 dark:bg-white/10 text-slate-900 dark:text-white border border-slate-900/15 dark:border-white/15 group-hover:bg-slate-900/14 dark:group-hover:bg-white/20 backdrop-blur-md";
+      : "bg-white/14 text-white border border-white/25 group-hover:bg-white/25 backdrop-blur-md";
 
   const circleStyles =
-    variant === "primary"
-      ? "bg-[#087B53] text-white group-hover:bg-[#065F41] dark:bg-white dark:text-[#050914]"
-      : variant === "dark"
-      ? "bg-[#0A1128] text-white group-hover:bg-[#087B53] dark:bg-white/15 dark:text-white border border-white/15"
-      : "bg-slate-900/8 dark:bg-white/10 text-slate-900 dark:text-white border border-slate-900/15 dark:border-white/15 backdrop-blur-md";
+    variant === "white"
+      ? "bg-white text-[#050914] group-hover:bg-slate-100 shadow-lg"
+      : variant === "primary"
+      ? "bg-[#087B53] text-white group-hover:bg-[#065F41] dark:bg-white dark:text-[#050914] shadow-md"
+      : "bg-white/14 text-white border border-white/25 group-hover:bg-white/25 backdrop-blur-md";
 
   return (
     <Link
@@ -41,7 +41,7 @@ export function SplitArrowButton({
       className={`group inline-flex items-center gap-1.5 select-none active:scale-[0.97] transition-transform duration-200 ${className}`}
     >
       <span
-        className={`h-[44px] px-6 rounded-full inline-flex items-center justify-center text-xs sm:text-[13px] font-heading font-bold tracking-wide transition-colors duration-300 ${pillStyles}`}
+        className={`h-[44px] px-6 rounded-full inline-flex items-center justify-center text-xs sm:text-[13px] font-heading font-bold tracking-wide transition-colors duration-300 whitespace-nowrap ${pillStyles}`}
       >
         {label}
       </span>
@@ -84,20 +84,21 @@ export function SplitArrowButton({
 
 /* ═══════════════════════════════════════════════════════════════
    2. MASKED WORD-BY-WORD REVEAL (SIGNATURE TRYPICO)
-   Chaque mot monte depuis un masque overflow-hidden avec Expo ease
    ═══════════════════════════════════════════════════════════════ */
 export function MaskedWordReveal({
   text,
   accentWords = [],
   className = "",
   as = "h1",
-  delayStart = 0.15,
+  delayStart = 0.12,
+  accentClass = "text-[#34D399]",
 }: {
   text: string;
   accentWords?: string[];
   className?: string;
   as?: "h1" | "h2" | "h3";
   delayStart?: number;
+  accentClass?: string;
 }) {
   const words = text.split(" ");
   const Tag = as;
@@ -110,20 +111,18 @@ export function MaskedWordReveal({
         return (
           <span
             key={`${word}-${i}`}
-            className="inline-block overflow-hidden pb-[0.14em] -mb-[0.14em] mr-[0.26em] last:mr-0 align-bottom"
+            className="inline-block overflow-hidden pb-[0.14em] -mb-[0.14em] mr-[0.25em] last:mr-0 align-bottom"
           >
             <motion.span
-              initial={{ y: "105%", opacity: 0.2 }}
+              initial={{ y: "105%", opacity: 0.15 }}
               whileInView={{ y: "0%", opacity: 1 }}
               viewport={{ once: true, amount: "some" }}
               transition={{
-                duration: 0.95,
+                duration: 0.9,
                 delay: delayStart + i * 0.055,
                 ease: EXPO_EASE,
               }}
-              className={`inline-block ${
-                isAccent ? "text-[#087B53] dark:text-[#34D399]" : ""
-              }`}
+              className={`inline-block ${isAccent ? accentClass : ""}`}
             >
               {word}
             </motion.span>
@@ -135,30 +134,14 @@ export function MaskedWordReveal({
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   3. 3D PROMPT DRUM (SIGNATURE TRYPICO)
-   Tambour vertical glassmorphique 5 scénarios avec scale + blur
+   3. 3D PROMPT DRUM — ULTRA-CONCIS (SIGNATURE TRYPICO)
    ═══════════════════════════════════════════════════════════════ */
 const DRUM_PROMPTS = [
-  {
-    tag: "B2B · DRH / QVCT",
-    text: "« Réduire de 68 % la surcharge cognitive de nos managers en télétravail. »",
-  },
-  {
-    tag: "B2B · DAF / OETH",
-    text: "« Déduire 30 % de la mission de notre contribution OETH (Art. D5212-22). »",
-  },
-  {
-    tag: "B2B · PRÉVENTION RPS",
-    text: "« Éviter un burn-out à 45 000 € grâce à l'exosquelette logistique C.O.M.E.S. »",
-  },
-  {
-    tag: "B2G · FRANCE TRAVAIL",
-    text: "« Lever les freins cognitifs de nos allocataires avant la formation. »",
-  },
-  {
-    tag: "SAP · PARTICULIERS",
-    text: "« Restructurer mes 8 piliers de vie avec −50 % d'Avance Immédiate URSSAF. »",
-  },
+  { tag: "B2B · DRH", text: "−68 % de surcharge cognitive en 90 jours." },
+  { tag: "B2B · DAF", text: "−30 % déduits de votre contribution OETH." },
+  { tag: "RPS", text: "Éviter un burn-out à 45 000 €." },
+  { tag: "B2G", text: "Lever les freins cognitifs avant la formation." },
+  { tag: "SAP", text: "8 piliers Life-Reset · −50 % URSSAF immédiat." },
 ];
 
 export function PromptDrum3D() {
@@ -169,7 +152,7 @@ export function PromptDrum3D() {
     if (paused) return;
     const timer = setInterval(() => {
       setActive((prev) => (prev + 1) % DRUM_PROMPTS.length);
-    }, 3200);
+    }, 2600);
     return () => clearInterval(timer);
   }, [paused]);
 
@@ -177,14 +160,13 @@ export function PromptDrum3D() {
 
   return (
     <div
-      className="relative w-full max-w-3xl mx-auto h-[290px] sm:h-[310px] flex items-center justify-center select-none"
+      className="relative w-full h-[280px] sm:h-[300px] flex items-center justify-center select-none"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
-      {/* Halo lumineux central */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-10 top-1/2 -translate-y-1/2 h-24 rounded-full bg-[#087B53]/18 dark:bg-[#34D399]/18 blur-3xl"
+        className="pointer-events-none absolute inset-x-8 top-1/2 -translate-y-1/2 h-24 rounded-full bg-[#087B53]/20 dark:bg-[#34D399]/20 blur-3xl"
       />
 
       {DRUM_PROMPTS.map((item, idx) => {
@@ -193,9 +175,9 @@ export function PromptDrum3D() {
         if (offset < -len / 2) offset += len;
 
         const abs = Math.abs(offset);
-        const y = offset * 68;
-        const scale = abs === 0 ? 1 : abs === 1 ? 0.86 : 0.7;
-        const opacity = abs === 0 ? 1 : abs === 1 ? 0.48 : 0.16;
+        const y = offset * 62;
+        const scale = abs === 0 ? 1 : abs === 1 ? 0.87 : 0.72;
+        const opacity = abs === 0 ? 1 : abs === 1 ? 0.45 : 0.14;
         const blur = abs === 0 ? 0 : abs === 1 ? 1.5 : 5;
         const zIndex = 20 - abs * 5;
 
@@ -204,28 +186,20 @@ export function PromptDrum3D() {
             key={item.tag}
             type="button"
             onClick={() => setActive(idx)}
-            animate={{
-              y,
-              scale,
-              opacity,
-              filter: `blur(${blur}px)`,
-            }}
-            transition={{
-              duration: 0.9,
-              ease: [0.32, 0.72, 0, 1],
-            }}
+            animate={{ y, scale, opacity, filter: `blur(${blur}px)` }}
+            transition={{ duration: 0.85, ease: [0.32, 0.72, 0, 1] }}
             style={{ zIndex }}
-            className={`absolute w-[94%] sm:w-[88%] px-5 sm:px-7 py-4 sm:py-5 rounded-2xl text-left backdrop-blur-xl transition-colors cursor-pointer ${
+            className={`absolute w-[95%] px-5 sm:px-6 py-4 rounded-2xl text-left backdrop-blur-xl cursor-pointer transition-colors ${
               abs === 0
-                ? "bg-white dark:bg-white/12 border-2 border-[#087B53] dark:border-[#34D399]/60 shadow-[0_12px_40px_rgba(8,123,83,0.22)] dark:shadow-[0_0_45px_rgba(52,211,153,0.22)]"
+                ? "bg-white dark:bg-white/12 border-2 border-[#087B53] dark:border-[#34D399]/70 shadow-[0_14px_40px_rgba(8,123,83,0.22)]"
                 : "bg-slate-100/80 dark:bg-white/[0.05] border border-slate-300/70 dark:border-white/10"
             }`}
           >
-            <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
-              <span className="shrink-0 inline-flex self-start px-2.5 py-1 rounded-full bg-[#087B53]/12 dark:bg-[#34D399]/15 text-[#087B53] dark:text-[#34D399] font-mono text-[10px] font-bold uppercase tracking-wider">
+            <div className="flex items-center gap-3">
+              <span className="shrink-0 px-2.5 py-1 rounded-full bg-[#087B53]/12 dark:bg-[#34D399]/18 text-[#087B53] dark:text-[#34D399] font-mono text-[10px] font-bold uppercase tracking-wider">
                 {item.tag}
               </span>
-              <span className="text-xs sm:text-base font-heading font-bold text-slate-900 dark:text-white leading-snug">
+              <span className="text-xs sm:text-sm font-heading font-extrabold text-slate-900 dark:text-white truncate">
                 {item.text}
               </span>
             </div>
@@ -237,49 +211,14 @@ export function PromptDrum3D() {
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   4. CURVED ARC WHEEL — C · O · M · E · S (SIGNATURE MULTI-AI ARC)
+   4. CURVED ARC WHEEL — C · O · M · E · S (ULTRA-CONCIS)
    ═══════════════════════════════════════════════════════════════ */
 const COMES_WHEEL = [
-  {
-    letter: "C",
-    label: "CLARIFIER",
-    metric: "Sous 72 h",
-    science: "Sweller · Effet Zeigarnik",
-    title: "Cartographie cognitive à 360°",
-    desc: "Identification chirurgicale de la charge cognitive extrinsèque, clôture des boucles ouvertes et assainissement immédiat du poste de travail.",
-  },
-  {
-    letter: "O",
-    label: "ORGANISER",
-    metric: "Art. L1222-9",
-    science: "Ergonomie spatiale & flux",
-    title: "Exosquelette matériel et numérique",
-    desc: "Rationalisation physique du bureau/télétravail, protocoles de réunions efficaces, communication asynchrone et blocs de travail profond.",
-  },
-  {
-    letter: "M",
-    label: "MAÎTRISER",
-    metric: "−28 % erreurs",
-    science: "Baddeley · Kahneman · Gross",
-    title: "Compétences métacognitives",
-    desc: "Formation opérationnelle aux mécanismes cérébraux : détection de la fatigue décisionnelle, gestion des interruptions et hygiène numérique.",
-  },
-  {
-    letter: "E",
-    label: "ÉNERGISER",
-    metric: "−23 % absentéisme",
-    science: "Kaplan ART · Régulation SAR",
-    title: "Restauration de l'attention dirigée",
-    desc: "Sanctuarisation de zones à « fascination douce », rythmes de récupération et prévention mesurable de l'épuisement professionnel.",
-  },
-  {
-    letter: "S",
-    label: "STABILISER",
-    metric: "QAI · 9 mois",
-    science: "Métrologie CO2 / COV & SOP",
-    title: "Gouvernance & autonomie pérenne",
-    desc: "Ancrage comportemental sur 144 h (Niveau 3), tableaux de bord mensuels, référents internes et audits de Qualité de l'Air Intérieur.",
-  },
+  { letter: "C", label: "CLARIFIER", metric: "Sous 72 h", line: "Cartographie cognitive & clôture Zeigarnik." },
+  { letter: "O", label: "ORGANISER", metric: "Art. L1222-9", line: "Poste, télétravail & flux sans friction." },
+  { letter: "M", label: "MAÎTRISER", metric: "−28 % erreurs", line: "Métacognition & hygiène numérique." },
+  { letter: "E", label: "ÉNERGISER", metric: "Kaplan ART", line: "Restauration attentionnelle & prévention RPS." },
+  { letter: "S", label: "STABILISER", metric: "QAI · 9 mois", line: "Ancrage durable & qualité de l'air intérieur." },
 ];
 
 export function ComesArcWheel() {
@@ -288,155 +227,130 @@ export function ComesArcWheel() {
   useEffect(() => {
     const id = setInterval(() => {
       setSelected((s) => (s + 1) % COMES_WHEEL.length);
-    }, 4500);
+    }, 3400);
     return () => clearInterval(id);
   }, []);
 
-  const current = COMES_WHEEL[selected];
-
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-      {/* Roue verticale courbée façon Multi-AI Wheel */}
-      <div className="lg:col-span-5 relative py-4">
-        <div
-          aria-hidden="true"
-          className="hidden sm:block pointer-events-none absolute left-4 top-2 bottom-2 w-12 border-l-2 border-dashed border-[#087B53]/30 dark:border-[#34D399]/30 rounded-l-[100%]"
-        />
-        <div className="space-y-2.5 sm:pl-10">
-          {COMES_WHEEL.map((item, idx) => {
-            const isActive = idx === selected;
-            const dist = Math.abs(idx - selected);
-            return (
-              <button
-                key={item.letter}
-                type="button"
-                onClick={() => setSelected(idx)}
-                style={{
-                  transform: `translateX(${dist === 0 ? 12 : dist === 1 ? 4 : 0}px)`,
-                }}
-                className={`w-full flex items-center justify-between px-5 py-3.5 rounded-2xl border-2 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] cursor-pointer text-left ${
+    <div className="space-y-2.5">
+      {COMES_WHEEL.map((item, idx) => {
+        const isActive = idx === selected;
+        const dist = Math.abs(idx - selected);
+        return (
+          <button
+            key={item.letter}
+            type="button"
+            onClick={() => setSelected(idx)}
+            style={{ transform: `translateX(${dist === 0 ? 10 : dist === 1 ? 4 : 0}px)` }}
+            className={`w-full flex items-center justify-between gap-4 px-5 py-3.5 rounded-2xl border-2 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] cursor-pointer text-left ${
+              isActive
+                ? "bg-[#087B53] text-white border-[#087B53] dark:bg-white dark:text-[#050914] dark:border-white shadow-lg"
+                : "bg-white/80 dark:bg-white/[0.04] text-slate-600 dark:text-white/50 border-slate-200 dark:border-white/10 hover:border-[#087B53]/50"
+            }`}
+          >
+            <div className="flex items-center gap-3.5 min-w-0">
+              <span
+                className={`w-9 h-9 rounded-xl shrink-0 flex items-center justify-center font-heading font-black text-lg ${
                   isActive
-                    ? "bg-[#087B53] text-white border-[#087B53] dark:bg-white dark:text-[#050914] dark:border-white shadow-lg scale-[1.02]"
-                    : "bg-white/70 dark:bg-white/[0.04] text-slate-500 dark:text-white/45 border-slate-200 dark:border-white/10 hover:border-[#087B53]/50 hover:text-slate-900 dark:hover:text-white"
+                    ? "bg-white/20 text-white dark:bg-[#087B53] dark:text-white"
+                    : "bg-slate-200/70 dark:bg-white/10 text-slate-800 dark:text-white/80"
                 }`}
               >
-                <div className="flex items-center gap-3.5">
-                  <span
-                    className={`w-8 h-8 rounded-lg flex items-center justify-center font-heading font-black text-base ${
-                      isActive
-                        ? "bg-white/20 text-white dark:bg-[#087B53] dark:text-white"
-                        : "bg-slate-200/70 dark:bg-white/10 text-slate-700 dark:text-white/70"
-                    }`}
-                  >
-                    {item.letter}
-                  </span>
-                  <span className="font-mono font-bold tracking-[0.18em] text-xs sm:text-sm">
-                    {item.label}
-                  </span>
-                </div>
-                <span
-                  className={`text-[11px] font-mono font-semibold ${
-                    isActive
-                      ? "text-emerald-100 dark:text-[#087B53]"
-                      : "text-slate-400 dark:text-white/30"
+                {item.letter}
+              </span>
+              <div className="min-w-0">
+                <div className="font-mono font-bold tracking-[0.16em] text-xs">{item.label}</div>
+                <div
+                  className={`text-xs truncate mt-0.5 ${
+                    isActive ? "text-emerald-50 dark:text-slate-700 font-medium" : "text-slate-500 dark:text-white/40"
                   }`}
                 >
-                  {item.metric}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-      </div>
+                  {item.line}
+                </div>
+              </div>
+            </div>
+            <span
+              className={`shrink-0 text-[11px] font-mono font-bold ${
+                isActive ? "text-emerald-100 dark:text-[#087B53]" : "text-slate-400 dark:text-white/30"
+              }`}
+            >
+              {item.metric}
+            </span>
+          </button>
+        );
+      })}
+    </div>
+  );
+}
 
-      {/* Console de télémétrie active */}
-      <div className="lg:col-span-7">
-        <motion.div
-          key={current.letter}
-          initial={{ opacity: 0, y: 18, scale: 0.98 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 0.55, ease: EXPO_EASE }}
-          className="relative p-7 sm:p-10 rounded-3xl bg-white dark:bg-[#0D1B2A] border-2 border-slate-300 dark:border-white/15 shadow-2xl overflow-hidden"
-        >
-          {/* Accent radial */}
+/* ═══════════════════════════════════════════════════════════════
+   5. FULL-WIDTH PHOTO FILMSTRIP MARQUEE (FLEXION / TRYPICO MOTION)
+   ═══════════════════════════════════════════════════════════════ */
+const FILMSTRIP_PHOTOS = [
+  { src: "/images/blf-hero-studio.jpg", caption: "Ergonomie Cognitive · Art. L1222-9" },
+  { src: "/images/blf-b2b-strategy.jpg", caption: "Conseil B2B · DRH & DAF" },
+  { src: "/images/blf-sanctuary-light.jpg", caption: "Sanctuaire Télétravail & Life-Reset" },
+  { src: "/images/blf-cognitive-precision.jpg", caption: "Architecture & Clarté Mentale" },
+  { src: "/images/mounir-byar-fondateur.jpg", caption: "Mounir BYAR · Consultant TIH" },
+];
+
+export function PhotoFilmstripMarquee() {
+  const doubled = [...FILMSTRIP_PHOTOS, ...FILMSTRIP_PHOTOS];
+  return (
+    <div className="relative w-full overflow-hidden py-3">
+      <div className="animate-footer-marquee flex items-center gap-5 px-4">
+        {doubled.map((item, idx) => (
           <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -top-20 -right-20 w-64 h-64 rounded-full bg-[#087B53]/15 dark:bg-[#34D399]/15 blur-3xl"
-          />
-
-          <div className="relative z-10 space-y-5">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#087B53]/10 dark:bg-[#34D399]/15 text-[#087B53] dark:text-[#34D399] font-mono text-[11px] font-bold uppercase tracking-wider">
-                PILIER {selected + 1} / 5 · {current.science}
-              </span>
-              <span className="font-mono text-xs font-extrabold text-amber-800 dark:text-[#E2BA6E]">
-                {current.metric}
-              </span>
-            </div>
-
-            <div className="flex items-baseline gap-4">
-              <span className="font-heading font-black text-5xl sm:text-6xl text-[#087B53] dark:text-[#34D399]">
-                {current.letter}
-              </span>
-              <h3 className="font-heading font-extrabold text-2xl sm:text-3xl text-slate-900 dark:text-white">
-                {current.title}
-              </h3>
-            </div>
-
-            <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-              {current.desc}
-            </p>
-
-            <div className="pt-3 flex flex-wrap items-center justify-between gap-4 border-t border-slate-200 dark:border-white/10">
-              <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
-                Propriété Intellectuelle INPI · Standard Operating Procedures (SOP)
-              </span>
-              <SplitArrowButton href="/methode" label="Explorer C.O.M.E.S." variant="primary" />
-            </div>
+            key={`${item.src}-${idx}`}
+            className="group relative w-[320px] sm:w-[440px] lg:w-[520px] aspect-[16/10] rounded-2xl overflow-hidden shrink-0 border border-slate-200 dark:border-white/10 shadow-md"
+          >
+            <Image
+              src={item.src}
+              alt={item.caption}
+              fill
+              sizes="(max-width: 768px) 320px, 520px"
+              className="object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-108"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
+            <span className="absolute bottom-4 left-4 px-3 py-1 rounded-full bg-black/50 backdrop-blur-md border border-white/15 text-[11px] font-mono font-bold text-white uppercase tracking-wider">
+              {item.caption}
+            </span>
           </div>
-        </motion.div>
+        ))}
       </div>
     </div>
   );
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   5. FLOATING GLASS LENS MEDALLIONS (SIGNATURE MADE FOR LISTENING)
-   Médaillons circulaires flottants indépendants + reflets verre
+   6. FLOATING GLASS MEDALLIONS
    ═══════════════════════════════════════════════════════════════ */
 const MEDALLIONS = [
-  { val: "30 %", sub: "Déduction OETH", size: "w-32 h-32 sm:w-36 sm:h-36", dur: "6.4s", delay: "-0.8s", y: "-10px", accent: true },
-  { val: "−68 %", sub: "Charge cognitive", size: "w-28 h-28 sm:w-32 sm:h-32", dur: "7.2s", delay: "-2.1s", y: "-8px" },
-  { val: "45 k€", sub: "Burn-out évité", size: "w-36 h-36 sm:w-44 sm:h-44", dur: "6.0s", delay: "-1.4s", y: "-12px", accent: true },
-  { val: "−50 %", sub: "URSSAF SAP", size: "w-28 h-28 sm:w-32 sm:h-32", dur: "7.6s", delay: "-3.2s", y: "-9px" },
-  { val: "15 000+", sub: "Audits terrain", size: "w-32 h-32 sm:w-36 sm:h-36", dur: "6.8s", delay: "-0.4s", y: "-11px" },
-  { val: "−23 %", sub: "Absentéisme", size: "w-28 h-28 sm:w-32 sm:h-32", dur: "7.0s", delay: "-2.7s", y: "-8px" },
+  { val: "30 %", sub: "OETH HT", size: "w-28 h-28 sm:w-36 sm:h-36", dur: "5.8s", delay: "-0.5s", y: "-10px", accent: true },
+  { val: "−68 %", sub: "Charge", size: "w-24 h-24 sm:w-32 sm:h-32", dur: "6.8s", delay: "-1.9s", y: "-9px" },
+  { val: "45 k€", sub: "Burn-out", size: "w-32 h-32 sm:w-40 sm:h-40", dur: "5.4s", delay: "-1.1s", y: "-12px", accent: true },
+  { val: "−50 %", sub: "URSSAF SAP", size: "w-24 h-24 sm:w-32 sm:h-32", dur: "7.1s", delay: "-2.9s", y: "-8px" },
+  { val: "15 000+", sub: "Audits", size: "w-28 h-28 sm:w-36 sm:h-36", dur: "6.2s", delay: "-0.3s", y: "-11px" },
+  { val: "−23 %", sub: "Absences", size: "w-24 h-24 sm:w-32 sm:h-32", dur: "6.6s", delay: "-2.4s", y: "-9px" },
 ];
 
 export function FloatingMedallions() {
   return (
-    <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 py-4">
+    <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-7">
       {MEDALLIONS.map((m, idx) => (
         <motion.div
           key={m.val}
           initial={{ opacity: 0, scale: 0.7 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true, amount: "some" }}
-          transition={{ duration: 0.75, delay: idx * 0.08, ease: EXPO_EASE }}
-          style={
-            {
-              "--float-dur": m.dur,
-              "--float-delay": m.delay,
-              "--float-y": m.y,
-            } as React.CSSProperties
-          }
-          className={`animate-kinetic-float relative rounded-full flex flex-col items-center justify-center text-center p-3 cursor-default transition-transform duration-300 hover:scale-110 ${m.size} ${
+          transition={{ duration: 0.7, delay: idx * 0.06, ease: EXPO_EASE }}
+          style={{ "--float-dur": m.dur, "--float-delay": m.delay, "--float-y": m.y } as React.CSSProperties}
+          className={`animate-kinetic-float relative rounded-full flex flex-col items-center justify-center text-center p-3 transition-transform duration-300 hover:scale-110 ${m.size} ${
             m.accent
               ? "bg-gradient-to-br from-[#087B53] to-[#054A32] text-white shadow-[0_18px_45px_rgba(8,123,83,0.35)] border border-emerald-300/40"
-              : "bg-white/90 dark:bg-white/[0.07] text-slate-900 dark:text-white border-2 border-slate-200 dark:border-white/15 shadow-xl backdrop-blur-xl"
+              : "bg-white/95 dark:bg-white/[0.08] text-slate-900 dark:text-white border-2 border-slate-200 dark:border-white/15 shadow-xl backdrop-blur-xl"
           }`}
         >
-          {/* Specular glass glare */}
           <span
             aria-hidden="true"
             className="pointer-events-none absolute inset-1.5 rounded-full bg-gradient-to-b from-white/30 via-transparent to-transparent opacity-60"
@@ -444,11 +358,7 @@ export function FloatingMedallions() {
           <span className="relative z-10 font-heading font-black text-xl sm:text-2xl tracking-tight">
             {m.val}
           </span>
-          <span
-            className={`relative z-10 text-[10px] font-mono uppercase tracking-wider mt-1 font-bold ${
-              m.accent ? "text-emerald-100" : "text-slate-500 dark:text-slate-300"
-            }`}
-          >
+          <span className={`relative z-10 text-[10px] font-mono uppercase tracking-wider mt-0.5 font-bold ${m.accent ? "text-emerald-100" : "text-slate-500 dark:text-slate-300"}`}>
             {m.sub}
           </span>
         </motion.div>
@@ -458,59 +368,53 @@ export function FloatingMedallions() {
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   6. DRAGGABLE 3D CYLINDRICAL CAROUSEL (SIGNATURE CONNECT ON YOUR TERMS)
-   Cartes disposées sur un cylindre 3D rotatif (drag + boutons)
+   7. DRAGGABLE 3D PHOTO CYLINDRICAL CAROUSEL (OFFRES B2B/B2G/SAP)
    ═══════════════════════════════════════════════════════════════ */
 const CYLINDER_CARDS = [
   {
     code: "B2B · NIVEAU 1",
     title: "Audit & Quick Wins",
-    duration: "1 mois · Piliers C & O",
-    price: "1 500 € – 3 500 € HT",
-    net: "Déductible OETH −30 %",
-    desc: "Intervention coup de poing sur la charge cognitive extrinsèque et les boucles ouvertes (Zeigarnik).",
+    price: "1 500 – 3 500 € HT",
+    net: "−30 % OETH · 1 mois",
+    line: "Piliers C & O · Résultats sous 72 h.",
+    img: "/images/blf-hero-studio.jpg",
     href: "/services/b2b",
-    icon: "01",
   },
   {
     code: "B2B · NIVEAU 2",
     title: "Exosquelette Logistique",
-    duration: "3 mois · Piliers C, O, M & E",
-    price: "5 000 € – 9 000 € HT",
-    net: "Déductible OETH −30 %",
-    desc: "Protection RPS pour managers & talents clés : routines automatisées, hygiène numérique et Kaplan ART.",
+    price: "5 000 – 9 000 € HT",
+    net: "−30 % OETH · 3 mois",
+    line: "Managers · Piliers C, O, M & E.",
+    img: "/images/blf-b2b-strategy.jpg",
     href: "/services/b2b",
-    icon: "02",
   },
   {
     code: "B2B · NIVEAU 3",
-    title: "Programme Premium QAI",
-    duration: "9 mois · 144 h · Intégral",
-    price: "21 600 € – 36 000 € HT",
-    net: "Déductible OETH −30 %",
-    desc: "Accompagnement C-Level ou retour post-burn-out avec ancrage long terme et métrologie Qualité de l'Air Intérieur.",
+    title: "Programme Premium",
+    price: "21 600 – 36 000 € HT",
+    net: "−30 % OETH · 9 mois / QAI",
+    line: "C-Level & Post-Burn-out · 144 h.",
+    img: "/images/blf-cognitive-precision.jpg",
     href: "/services/b2b",
-    icon: "03",
   },
   {
-    code: "B2G · INSTITUTIONS",
+    code: "B2G · PUBLIC",
     title: "Cohortes Insertion",
-    duration: "Lots · France Travail / RSA",
-    price: "800 € – 1 500 € HT / pers.",
-    net: "Marchés publics & FSE+",
-    desc: "Lever les freins périphériques et le tunnel cognitif des 35 % de demandeurs d'emploi bloqués avant la formation.",
+    price: "800 – 1 500 € HT / pers.",
+    net: "France Travail · RSA · FSE+",
+    line: "Levée des freins cognitifs (35 %).",
+    img: "/images/blf-b2b-strategy.jpg",
     href: "/services/b2g",
-    icon: "B2G",
   },
   {
     code: "SAP · PARTICULIERS",
     title: "Protocole Life-Reset",
-    duration: "8 Piliers · Audit 60 min offert",
     price: "30 € / h net (60 € brut)",
-    net: "Avance Immédiate −50 %",
-    desc: "Restructuration complète de l'habitat, de l'administratif et du quotidien (OSP NOVA · Reims).",
+    net: "−50 % URSSAF · Audit 60 min offert",
+    line: "8 Piliers à domicile · Veille 06h30–01h00.",
+    img: "/images/blf-sanctuary-light.jpg",
     href: "/particuliers",
-    icon: "SAP",
   },
 ];
 
@@ -519,29 +423,23 @@ export function CylindricalCarousel3D() {
   const dragStartX = useRef<number | null>(null);
   const total = CYLINDER_CARDS.length;
 
-  const step = (dir: number) => {
-    setIndex((prev) => (prev + dir + total) % total);
-  };
-
-  const handlePointerDown = (e: React.PointerEvent) => {
-    dragStartX.current = e.clientX;
-  };
-
-  const handlePointerUp = (e: React.PointerEvent) => {
-    if (dragStartX.current === null) return;
-    const dx = e.clientX - dragStartX.current;
-    if (dx < -40) step(1);
-    else if (dx > 40) step(-1);
-    dragStartX.current = null;
-  };
+  const step = (dir: number) => setIndex((prev) => (prev + dir + total) % total);
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-7">
       <div
-        onPointerDown={handlePointerDown}
-        onPointerUp={handlePointerUp}
+        onPointerDown={(e) => {
+          dragStartX.current = e.clientX;
+        }}
+        onPointerUp={(e) => {
+          if (dragStartX.current === null) return;
+          const dx = e.clientX - dragStartX.current;
+          if (dx < -40) step(1);
+          else if (dx > 40) step(-1);
+          dragStartX.current = null;
+        }}
         className="relative h-[430px] sm:h-[460px] w-full flex items-center justify-center overflow-hidden cursor-grab active:cursor-grabbing select-none"
-        style={{ perspective: "1150px" }}
+        style={{ perspective: "1200px" }}
       >
         {CYLINDER_CARDS.map((card, i) => {
           let offset = i - index;
@@ -549,101 +447,76 @@ export function CylindricalCarousel3D() {
           if (offset < -total / 2) offset += total;
           const abs = Math.abs(offset);
 
-          const rotateY = offset * -28;
-          const translateX = offset * 310;
+          const rotateY = offset * -24;
+          const translateX = offset * 340;
           const translateZ = abs === 0 ? 0 : abs === 1 ? -110 : -240;
-          const opacity = abs === 0 ? 1 : abs === 1 ? 0.65 : 0.22;
+          const opacity = abs === 0 ? 1 : abs === 1 ? 0.68 : 0.2;
           const scale = abs === 0 ? 1 : abs === 1 ? 0.9 : 0.78;
 
           return (
             <motion.div
               key={card.title}
               onClick={() => setIndex(i)}
-              animate={{
-                x: translateX,
-                z: translateZ,
-                rotateY,
-                opacity,
-                scale,
-              }}
-              transition={{
-                duration: 0.75,
-                ease: EXPO_EASE,
-              }}
-              style={{
-                transformStyle: "preserve-3d",
-                zIndex: 30 - abs * 10,
-              }}
-              className={`absolute w-[290px] sm:w-[330px] h-[395px] sm:h-[420px] rounded-3xl p-6 sm:p-7 flex flex-col justify-between overflow-hidden transition-shadow ${
+              animate={{ x: translateX, z: translateZ, rotateY, opacity, scale }}
+              transition={{ duration: 0.7, ease: EXPO_EASE }}
+              style={{ transformStyle: "preserve-3d", zIndex: 30 - abs * 10 }}
+              className={`absolute w-[300px] sm:w-[360px] h-[400px] sm:h-[430px] rounded-3xl overflow-hidden flex flex-col justify-between ${
                 abs === 0
-                  ? "bg-white dark:bg-[#0D1B2A] border-2 border-[#087B53] dark:border-[#34D399]/70 shadow-[0_24px_65px_rgba(8,123,83,0.22)] dark:shadow-[0_24px_65px_rgba(0,0,0,0.65)]"
-                  : "bg-slate-50/95 dark:bg-[#111E32]/85 border-2 border-slate-200 dark:border-white/10 shadow-lg"
+                  ? "bg-white dark:bg-[#0D1B2A] border-2 border-[#087B53] dark:border-[#34D399]/75 shadow-[0_24px_70px_rgba(8,123,83,0.25)]"
+                  : "bg-slate-50 dark:bg-[#111E32] border-2 border-slate-200 dark:border-white/10 shadow-lg"
               }`}
             >
-              {/* Concentric ripple rings behind icon badge (PICO Connect style) */}
-              <div className="relative flex items-center justify-between">
-                <span className="text-[10.5px] font-mono font-bold uppercase tracking-wider text-[#087B53] dark:text-[#34D399]">
+              {/* Photo top band */}
+              <div className="relative h-44 w-full shrink-0 overflow-hidden">
+                <Image src={card.img} alt={card.title} fill sizes="360px" className="object-cover" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
+                <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/55 backdrop-blur-md text-[10px] font-mono font-bold uppercase text-white tracking-wider border border-white/15">
                   {card.code}
                 </span>
-                <div className="relative w-12 h-12 flex items-center justify-center">
-                  {abs === 0 && (
-                    <span
-                      aria-hidden="true"
-                      className="animate-connect-ripple absolute inset-0 rounded-full border border-[#087B53]/50 dark:border-[#34D399]/50"
-                    />
-                  )}
-                  <span className="relative z-10 w-11 h-11 rounded-full bg-[#087B53]/12 dark:bg-white/10 border border-[#087B53]/30 dark:border-white/20 flex items-center justify-center font-mono font-extrabold text-xs text-[#087B53] dark:text-[#E2BA6E]">
-                    {card.icon}
-                  </span>
-                </div>
-              </div>
-
-              <div className="space-y-3 my-auto">
-                <h3 className="font-heading font-extrabold text-2xl text-slate-900 dark:text-white leading-tight">
+                <span className="absolute bottom-3 left-3 font-heading font-extrabold text-xl text-white">
                   {card.title}
-                </h3>
-                <p className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
-                  {card.duration}
-                </p>
-                <p className="text-xs sm:text-[13px] text-slate-600 dark:text-slate-300 leading-relaxed">
-                  {card.desc}
-                </p>
+                </span>
               </div>
 
-              <div className="space-y-3 pt-4 border-t border-slate-200 dark:border-white/10">
-                <div>
-                  <div className="font-heading font-extrabold text-lg text-slate-900 dark:text-white">
-                    {card.price}
+              {/* Ultra-concise content */}
+              <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between">
+                <p className="text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300">
+                  {card.line}
+                </p>
+
+                <div className="space-y-3 pt-3 border-t border-slate-200 dark:border-white/10">
+                  <div>
+                    <div className="font-heading font-extrabold text-xl text-slate-900 dark:text-white">
+                      {card.price}
+                    </div>
+                    <div className="text-xs font-mono font-bold text-[#087B53] dark:text-[#34D399]">
+                      {card.net}
+                    </div>
                   </div>
-                  <div className="text-[11px] font-mono font-bold text-[#087B53] dark:text-[#34D399]">
-                    {card.net}
-                  </div>
+                  <Link
+                    href={card.href}
+                    onClick={(e) => e.stopPropagation()}
+                    className="inline-flex items-center gap-1.5 text-xs font-heading font-bold uppercase tracking-wider text-[#087B53] dark:text-[#E2BA6E] hover:underline"
+                  >
+                    <span>Voir l&apos;offre</span>
+                    <span>↗</span>
+                  </Link>
                 </div>
-                <Link
-                  href={card.href}
-                  onClick={(e) => e.stopPropagation()}
-                  className="inline-flex items-center gap-1.5 text-xs font-heading font-bold uppercase tracking-wider text-[#087B53] dark:text-[#E2BA6E] hover:underline"
-                >
-                  <span>Découvrir le détail</span>
-                  <span>↗</span>
-                </Link>
               </div>
             </motion.div>
           );
         })}
       </div>
 
-      {/* Contrôles tactiles & indicateurs */}
       <div className="flex items-center justify-center gap-4">
         <button
           type="button"
           onClick={() => step(-1)}
           aria-label="Offre précédente"
-          className="w-11 h-11 rounded-full border-2 border-slate-300 dark:border-white/20 bg-white dark:bg-white/5 hover:border-[#087B53] text-slate-900 dark:text-white flex items-center justify-center font-bold cursor-pointer transition-colors"
+          className="w-11 h-11 rounded-full border-2 border-slate-300 dark:border-white/20 bg-white dark:bg-white/5 hover:border-[#087B53] text-slate-900 dark:text-white flex items-center justify-center font-bold cursor-pointer"
         >
           ←
         </button>
-
         <div className="flex items-center gap-2">
           {CYLINDER_CARDS.map((c, idx) => (
             <button
@@ -652,19 +525,16 @@ export function CylindricalCarousel3D() {
               onClick={() => setIndex(idx)}
               aria-label={c.title}
               className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
-                idx === index
-                  ? "w-8 bg-[#087B53] dark:bg-[#34D399]"
-                  : "w-2 bg-slate-300 dark:bg-white/25"
+                idx === index ? "w-8 bg-[#087B53] dark:bg-[#34D399]" : "w-2 bg-slate-300 dark:bg-white/25"
               }`}
             />
           ))}
         </div>
-
         <button
           type="button"
           onClick={() => step(1)}
           aria-label="Offre suivante"
-          className="w-11 h-11 rounded-full border-2 border-slate-300 dark:border-white/20 bg-white dark:bg-white/5 hover:border-[#087B53] text-slate-900 dark:text-white flex items-center justify-center font-bold cursor-pointer transition-colors"
+          className="w-11 h-11 rounded-full border-2 border-slate-300 dark:border-white/20 bg-white dark:bg-white/5 hover:border-[#087B53] text-slate-900 dark:text-white flex items-center justify-center font-bold cursor-pointer"
         >
           →
         </button>

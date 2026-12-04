@@ -26,8 +26,8 @@ export default function Header() {
   }
 
   return (
-    <header className="sticky top-0 z-[80] w-full bg-[var(--bg)]/95 backdrop-blur-xl border-b border-[var(--border)] shadow-[0_4px_20px_rgba(10,17,40,0.04)] transition-colors duration-280">
-      <div className="max-w-[1440px] mx-auto px-3.5 sm:px-6 lg:px-10 h-[72px] sm:h-[76px] flex items-center justify-between gap-3 sm:gap-6">
+    <header className="sticky top-0 z-[80] w-full bg-[var(--bg)]/90 backdrop-blur-xl border-b border-[var(--border)] shadow-[0_4px_20px_rgba(10,17,40,0.04)] transition-colors duration-280">
+      <div className="w-full px-4 sm:px-8 lg:px-14 h-[72px] sm:h-[76px] flex items-center justify-between gap-3 sm:gap-6">
         
         {/* GAUCHE : Logo Médaillon + Baseline Officielle */}
         <Link

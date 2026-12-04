@@ -52,7 +52,7 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="relative z-10 max-w-[1400px] mx-auto px-6 lg:px-12 pt-14 pb-10">
+      <div className="relative z-10 w-full px-6 lg:px-14 pt-14 pb-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 items-start">
           
           {/* Colonne 1 - Marque & Statut Officiel */}
