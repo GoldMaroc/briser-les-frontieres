@@ -6,7 +6,7 @@ import { testimonials } from "@/lib/testimonials";
 import ArrowIcon from "@/components/ui/ArrowIcon";
 
 export default function TemoignagesPage() {
-  const [filter, setFilter] = useState<"tous" | "b2b" | "b2g" | "sap">("tous");
+  const [filter, setFilter] = useState<"tous" | "b2b" | "b2g" | "individuel">("tous");
 
   const filtered =
     filter === "tous" ? testimonials : testimonials.filter((t) => t.category === filter);
@@ -30,12 +30,12 @@ export default function TemoignagesPage() {
               { id: "tous", label: "Tous les retours" },
               { id: "b2b", label: "Entreprises (B2B)" },
               { id: "b2g", label: "Institutions (B2G)" },
-              { id: "sap", label: "Particuliers (SAP)" },
+              { id: "individuel", label: "Particuliers (Life-Reset)" },
             ].map((tab) => (
               <button
                 key={tab.id}
                 type="button"
-                onClick={() => setFilter(tab.id as "tous" | "b2b" | "b2g" | "sap")}
+                onClick={() => setFilter(tab.id as "tous" | "b2b" | "b2g" | "individuel")}
                 className={`px-4 py-2 rounded-full text-xs font-heading font-bold uppercase tracking-wider border-2 transition-all cursor-pointer ${
                   filter === tab.id
                     ? "bg-[#087B53] text-white border-[#087B53]"
@@ -88,7 +88,7 @@ export default function TemoignagesPage() {
             href="/rendez-vous"
             className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#087B53] hover:bg-[#065F41] text-white text-xs font-heading font-bold uppercase tracking-wider shadow-md"
           >
-            <span>Planifier un échange gratuit</span>
+            <span>Réserver mon audit (100 % déductible)</span>
             <ArrowIcon className="w-3.5 h-3.5" />
           </Link>
         </div>

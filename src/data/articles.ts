@@ -1,6 +1,6 @@
 export interface Article {
   slug: string;
-  category: "OETH & Fiscalité" | "Neuro-Ergonomie" | "Méthode C.O.M.E.S." | "Insertion B2G" | "Life-Reset SAP";
+  category: "OETH & Fiscalité" | "Neuro-Ergonomie" | "Méthode C.O.M.E.S." | "Insertion B2G" | "Protocole Life-Reset";
   readTime: string;
   title: string;
   description: string;
@@ -102,19 +102,19 @@ export const articles: Article[] = [
     `,
   },
   {
-    slug: "protocole-life-reset-sar-avance-immediate-urssaf",
-    category: "Life-Reset SAP",
+    slug: "protocole-life-reset-sar-souverainete-individuelle",
+    category: "Protocole Life-Reset",
     readTime: "6 min",
-    title: "Protocole Life-Reset : réguler son cerveau (SAR) et diviser sa facture par 2 via l'URSSAF",
+    title: "Protocole Life-Reset : réguler son cerveau (SAR) et restaurer son autonomie sur 8 piliers",
     description:
-      "Comment l'accompagnement holistique des 8 piliers et l'Avance Immédiate de crédit d'impôt (-50 %) permettent aux particuliers de sortir durablement de l'enlisement.",
+      "Comment l'accompagnement holistique des 8 piliers et la méthode C.O.M.E.S. permettent aux particuliers de sortir durablement de l'enlisement logistique et mental.",
     publishedAt: "2026-05-01T09:00:00Z",
     content: `
       <h2>Sortir de l'enlisement logistique et mental</h2>
       <p>Lors d'une rupture de vie (burn-out, deuil, invalidité temporaire, surcharge familiale), les tâches administratives, le désordre de l'habitat et la perte des routines s'auto-alimentent. Le <strong>Protocole Life-Reset</strong> agit sur 8 piliers indissociables (administration, habitat, nutrition, vitalité, hygiène, dynamique sociale, coaching mental et veille stratégique 06h30–01h00) pour rééduquer le Système d'Activation Réticulaire (SAR) et restaurer l'autonomie.</p>
       
-      <h2>-50 % immédiats grâce à l'Avance Immédiate URSSAF</h2>
-      <p>En tant qu'Organisme de Services à la Personne (OSP) déclaré sur la plateforme NOVA (SIREN 513 852 020), Briser les Frontières active pour vous l'Avance Immédiate URSSAF : vous ne réglez que <strong>50 % du tarif</strong> en temps réel (soit 30 €/h net au lieu de 60 €/h brut en horaires standards), après un Audit Stratégique d'Immersion de 60 minutes entièrement offert.</p>
+      <h2>Un Audit d'Immersion initial 100 % déduit en cas de poursuite C.O.M.E.S.</h2>
+      <p>Chaque accompagnement débute par un <strong>Audit Stratégique d'Immersion de 60 minutes (60 €)</strong> destiné à cartographier vos 8 piliers et bâtir un plan d'action chiffré. Si vous décidez de poursuivre l'accompagnement avec la méthode C.O.M.E.S., le montant de cet audit initial est <strong>intégralement déduit (100 %)</strong> de votre programme. Tarification directe transparente à partir de 60 €/h, sans frais cachés.</p>
     `,
   },
 ];

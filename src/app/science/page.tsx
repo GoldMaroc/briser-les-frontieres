@@ -67,10 +67,10 @@ export default function SciencePage() {
             <ArrowIcon className="w-3.5 h-3.5" />
           </Link>
           <Link
-            href="/audit"
+            href="/rendez-vous"
             className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border-2 border-slate-300 dark:border-white/20 text-slate-900 dark:text-white text-xs font-heading font-bold uppercase tracking-wider"
           >
-            <span>Faire le diagnostic cognitif gratuit</span>
+            <span>Réserver mon audit (déductible C.O.M.E.S.)</span>
           </Link>
         </div>
       </div>

@@ -75,7 +75,7 @@ export default async function ArticlePage({ params }: Props) {
             Évaluez votre impact cognitif &amp; votre déduction OETH
           </h3>
           <p className="text-xs sm:text-sm text-slate-300">
-            Calculez instantanément votre économie OETH (30 % HT via Art. D5212-22) ou planifiez un premier échange offert avec Mounir BYAR.
+            Calculez instantanément votre économie OETH (30 % HT via Art. D5212-22) ou réservez votre audit initial (payant, 100 % déduit en cas de poursuite avec la méthode C.O.M.E.S.).
           </p>
           <div className="flex flex-wrap gap-3 pt-1">
             <Link

@@ -35,7 +35,7 @@ export default function PolitiqueConfidentialite() {
           <ul className="list-disc pl-5 space-y-1.5">
             <li><strong>Demandes de devis B2B / B2G &amp; Rendez-vous :</strong> nom, fonction, organisation, coordonnées de contact et éléments de cadrage de la mission.</li>
             <li><strong>Rapports collectifs DRH :</strong> l&apos;ensemble des questionnaires individuels C.O.M.E.S. sont strictement anonymisés avant toute restitution agrégée à la direction.</li>
-            <li><strong>Clients Particuliers (SAP) :</strong> les informations nécessaires à l&apos;activation de l&apos;Avance Immédiate URSSAF et au suivi des 8 piliers Life-Reset sont isolées et protégées.</li>
+            <li><strong>Clients Particuliers (Protocole Life-Reset) :</strong> les informations nécessaires à l&apos;audit initial et au suivi des 8 piliers Life-Reset sont isolées, confidentielles et protégées.</li>
           </ul>
         </section>
 

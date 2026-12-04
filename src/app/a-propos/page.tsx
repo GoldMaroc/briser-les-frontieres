@@ -28,7 +28,7 @@ const TIMELINE = [
   {
     period: "Statut TIH · RQTH à vie",
     title: "Double Levier Cognitif & Fiscal (Art. D5212-22)",
-    desc: "En tant que Travailleur Indépendant Handicapé (RQTH à vie) et Organisme de Services à la Personne déclaré NOVA (SIREN 513 852 020), Mounir BYAR ouvre aux entreprises la déduction OETH de 30 % et aux particuliers l'Avance Immédiate URSSAF de 50 %.",
+    desc: "En tant que Travailleur Indépendant Handicapé (RQTH à vie · SIREN 513 852 020), Mounir BYAR permet aux entreprises assujetties à l'OETH de déduire 30 % du montant HT de la mission de leur contribution AGEFIPH.",
   },
   {
     period: "Déploiement National",
@@ -48,7 +48,7 @@ export default function AProposPage() {
           <div className="lg:col-span-5">
             <div className="relative aspect-[4/5] max-w-sm mx-auto rounded-3xl overflow-hidden border-2 border-slate-300 dark:border-white/15 shadow-2xl">
               <Image
-                src="/images/mounir-byar-fondateur.jpg"
+                src="/images/mounir-byar-studio.jpg"
                 alt="Portrait de Mounir BYAR, fondateur de Briser les Frontières"
                 fill
                 priority
@@ -70,7 +70,7 @@ export default function AProposPage() {
                 Fondateur de Briser les Frontières
               </span>
               <span className="inline-flex px-3 py-1 rounded-full bg-amber-500/10 border border-amber-600/30 text-amber-800 dark:text-[#E2BA6E] font-mono text-[11px] font-bold uppercase tracking-wider">
-                SIREN 513 852 020 · OSP NOVA
+                SIREN 513 852 020 · Consultant TIH
               </span>
             </div>
 
@@ -86,7 +86,7 @@ export default function AProposPage() {
             </blockquote>
 
             <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-              Basé à <strong>Reims (1 Rue Charles Marq, 51100)</strong> et intervenant sur toute la France, Mounir BYAR accompagne les <strong>entreprises (B2B)</strong> dans la prévention des RPS et l&apos;optimisation OETH, les <strong>institutions publiques (B2G)</strong> dans la levée des freins cognitifs à l&apos;emploi, ainsi que les <strong>particuliers (SAP)</strong> via le Protocole Life-Reset.
+              Basé à <strong>Reims (1 Rue Charles Marq, 51100)</strong> et intervenant sur toute la France, Mounir BYAR accompagne les <strong>entreprises (B2B)</strong> dans la prévention des RPS et l&apos;optimisation OETH, les <strong>institutions publiques (B2G)</strong> dans la levée des freins cognitifs à l&apos;emploi, ainsi que les <strong>particuliers</strong> via le Protocole Life-Reset.
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 text-xs font-mono">
@@ -122,6 +122,13 @@ export default function AProposPage() {
               >
                 <span>Simuler la déduction OETH</span>
               </Link>
+              <a
+                href="/downloads/Briser-les-Frontieres-Brochure-2026-2027.pdf"
+                download
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-slate-900 dark:bg-white/10 hover:bg-[#087B53] text-white text-xs font-heading font-bold uppercase tracking-wider shadow-sm transition-colors"
+              >
+                <span>↓ Brochure 2026–2027 (33 p. PDF)</span>
+              </a>
             </div>
           </div>
         </div>

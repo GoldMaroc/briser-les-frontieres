@@ -5,7 +5,7 @@ import { articles } from "@/data/articles";
 export const metadata: Metadata = {
   title: "Ressources & Études — Neuro-Ergonomie, C.O.M.E.S. & OETH",
   description:
-    "Analyses scientifiques et guides pratiques : fin de l'écrêtement OETH (Art. D5212-22), théorie de la charge cognitive (Sweller), Kaplan ART, insertion B2G et Protocole Life-Reset SAP.",
+    "Analyses scientifiques et guides pratiques : fin de l'écrêtement OETH (Art. D5212-22), théorie de la charge cognitive (Sweller), Kaplan ART, insertion B2G et Protocole Life-Reset.",
 };
 
 export default function ArticlesPage() {

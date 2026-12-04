@@ -140,7 +140,7 @@ export default function MethodePage() {
                 href="/rendez-vous"
                 className="w-full py-3 rounded-full border border-white/25 hover:bg-white/10 text-white text-center text-xs font-heading font-bold uppercase tracking-wider"
               >
-                Démarrer un diagnostic gratuit
+                Réserver un audit (déductible)
               </Link>
             </div>
           </div>

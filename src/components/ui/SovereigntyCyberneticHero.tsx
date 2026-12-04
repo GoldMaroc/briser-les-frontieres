@@ -21,7 +21,7 @@ const HERO_SLIDES = [
     src: "/images/blf-hero-studio.jpg",
     tag: "01 · INGÉNIERIE COGNITIVE",
     title: "Libérez le potentiel cognitif.",
-    sub: "Méthode C.O.M.E.S. · Déduction OETH 30 % · Life-Reset SAP −50 %.",
+    sub: "Méthode C.O.M.E.S. · Déduction OETH 30 % · Protocole Life-Reset.",
   },
   {
     src: "/images/blf-b2b-strategy.jpg",
@@ -31,9 +31,9 @@ const HERO_SLIDES = [
   },
   {
     src: "/images/blf-sanctuary-light.jpg",
-    tag: "03 · LIFE-RESET SAP",
+    tag: "03 · ACCOMPAGNEMENT INDIVIDUEL",
     title: "Clarté mentale. Autonomie durable.",
-    sub: "8 Piliers à domicile · Avance Immédiate URSSAF −50 %.",
+    sub: "Protocole Life-Reset 8 Piliers · Audit déduit si poursuite C.O.M.E.S.",
   },
 ];
 
@@ -53,9 +53,9 @@ const THREE_POLES = [
     href: "/services/b2g",
   },
   {
-    tag: "SAP · −50 % URSSAF",
-    title: "Particuliers Life-Reset",
-    line: "8 Piliers · Audit 60 min offert · Dès 30 €/h net.",
+    tag: "PARTICULIERS · 8 PILIERS",
+    title: "Protocole Life-Reset",
+    line: "Accompagnement individuel · Audit payant déduit si poursuite C.O.M.E.S.",
     img: "/images/blf-sanctuary-light.jpg",
     href: "/particuliers",
   },
@@ -268,7 +268,7 @@ export default function SovereigntyCyberneticHero() {
               <span className="px-2.5 py-0.5 rounded-lg bg-slate-900/10 dark:bg-white/15">
                 Life-Reset
               </span>{" "}
-              (−50 % URSSAF).
+              (8 piliers · audit déduit en cas de poursuite).
             </p>
           </div>
         </div>
@@ -447,7 +447,7 @@ export default function SovereigntyCyberneticHero() {
         <div className="relative rounded-3xl overflow-hidden bg-[#050914] text-white border border-white/15 shadow-2xl grid grid-cols-1 lg:grid-cols-12 items-center">
           <div className="lg:col-span-5 relative h-[360px] lg:h-[440px]">
             <Image
-              src="/images/mounir-byar-fondateur.jpg"
+              src="/images/mounir-byar-studio.jpg"
               alt="Mounir BYAR — Fondateur de Briser les Frontières"
               fill
               sizes="(max-width: 1024px) 100vw, 45vw"
@@ -458,7 +458,7 @@ export default function SovereigntyCyberneticHero() {
 
           <div className="lg:col-span-7 p-8 sm:p-12 space-y-6">
             <span className="font-mono text-xs uppercase tracking-[0.22em] text-[#34D399] font-bold">
-              MOUNIR BYAR · FONDATEUR
+              MOUNIR BYAR · FONDATEUR · ÉDITION 2026–2027
             </span>
             <h2 className="font-heading font-extrabold text-2xl sm:text-4xl leading-tight">
               20 ans d&apos;ingénierie. 15 000+ foyers audités. Consultant TIH.
@@ -468,7 +468,20 @@ export default function SovereigntyCyberneticHero() {
             </p>
             <div className="flex flex-wrap gap-3 pt-1">
               <SplitArrowButton href="/a-propos" label="Le parcours & Kosmos Academy" variant="white" />
-              <SplitArrowButton href="/audit" label="Test 2 min" variant="glass" />
+              <a
+                href="/downloads/Briser-les-Frontieres-Brochure-2026-2027.pdf"
+                download
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#087B53] hover:bg-[#065F41] text-white text-xs font-heading font-bold uppercase tracking-wider shadow-md transition-colors"
+              >
+                <span>↓ Brochure Entreprise 2026–2027 (33 p.)</span>
+              </a>
+              <a
+                href="/downloads/Briser-les-Frontieres-Plaquette-3-Volets-2026-2027.pdf"
+                download
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-white/25 bg-white/10 hover:bg-white/20 text-white text-xs font-heading font-bold uppercase tracking-wider transition-colors"
+              >
+                <span>↓ Plaquette 3 Volets (PDF)</span>
+              </a>
             </div>
           </div>
         </div>
@@ -480,7 +493,7 @@ export default function SovereigntyCyberneticHero() {
       <section className="w-full px-5 sm:px-8 lg:px-14 py-16 sm:py-22 bg-slate-50/70 dark:bg-[#050A18] space-y-8">
         <div className="text-center space-y-2">
           <span className="font-mono text-xs uppercase tracking-[0.22em] text-[#087B53] dark:text-[#34D399] font-bold">
-            PREMIER ÉCHANGE OFFERT
+            AUDIT PAYANT · 100 % DÉDUIT SI POURSUITE C.O.M.E.S.
           </span>
           <h2 className="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900 dark:text-white tracking-[-0.03em]">
             Réservez votre créneau.

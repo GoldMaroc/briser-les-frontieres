@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Mentions Légales & Conditions Générales — Briser les Frontières",
   description:
-    "Mentions légales, SIREN 513 852 020, déclaration NOVA (SAP), statut TIH (Art. D5212-22), propriété intellectuelle INPI C.O.M.E.S. et conditions générales de prestation.",
+    "Mentions légales, SIREN 513 852 020, statut TIH (Art. D5212-22), propriété intellectuelle INPI C.O.M.E.S. et conditions générales de prestation.",
 };
 
 export default function ConditionsGenerales() {
@@ -30,7 +30,7 @@ export default function ConditionsGenerales() {
             <li><strong>Siège social :</strong> 1 Rue Charles Marq, 51100 Reims, France</li>
             <li><strong>Téléphone :</strong> 06 15 17 77 02</li>
             <li><strong>Email :</strong> contact@briserlesfrontieres.fr</li>
-            <li><strong>Statuts spécifiques :</strong> Consultant Travailleur Indépendant Handicapé (TIH · RQTH à vie — Art. D5212-22 du Code du travail) et Organisme de Services à la Personne (OSP déclaré NOVA, dispense de CAE conformément au décret n° 2024-851).</li>
+            <li><strong>Statut spécifique :</strong> Consultant Travailleur Indépendant Handicapé (TIH · RQTH à vie — Art. D5212-22 du Code du travail).</li>
           </ul>
         </section>
 
@@ -54,10 +54,10 @@ export default function ConditionsGenerales() {
 
         <section className="space-y-3">
           <h2 className="font-heading font-extrabold text-xl text-slate-900 dark:text-white">
-            4. Prestations Particuliers (Services à la Personne — SAP)
+            4. Audit Initial Payant &amp; Prestations Particuliers (Protocole Life-Reset)
           </h2>
           <p>
-            Les interventions auprès des particuliers dans le cadre du Protocole Life-Reset ouvrent droit au crédit d&apos;impôt de 50 % (Article 199 sexdecies du CGI) avec activation possible de l&apos;Avance Immédiate URSSAF dans la limite des plafonds annuels en vigueur (12 000 €/an par foyer fiscal, plafonds spécifiques applicables). Chaque mission est précédée d&apos;un Audit Stratégique d&apos;Immersion de 60 minutes offert avec clause de désengagement libre.
+            Tout accompagnement (B2B, B2G ou Particulier) débute par un audit initial payant (60 € pour un Audit d&apos;Immersion individuel de 60 minutes, ou chiffrage sur devis pour les organisations). Le montant de cet audit est <strong>intégralement déduit (100 %)</strong> de votre facture si la démarche se poursuit avec la méthode C.O.M.E.S. Les interventions auprès des particuliers dans le cadre du Protocole Life-Reset font l&apos;objet d&apos;une facturation directe transparente (hors dispositif Services à la Personne, l&apos;habilitation SAP n&apos;étant pas activée à ce jour).
           </p>
         </section>
       </div>

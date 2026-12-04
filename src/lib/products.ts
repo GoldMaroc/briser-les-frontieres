@@ -1,6 +1,6 @@
 export interface ProductCatalogItem {
   id: string;
-  category: "b2b" | "b2g" | "sap";
+  category: "b2b" | "b2g" | "individuel";
   title: string;
   subtitle: string;
   badge: string;
@@ -74,23 +74,23 @@ export const PRODUCTS_CATALOG: Record<string, ProductCatalogItem> = {
       "Attestation OETH 30 % (jusqu'à 10 800 € déduits de la contribution)",
     ],
   },
-  "sap-life-reset": {
-    id: "sap-life-reset",
-    category: "sap",
-    title: "Protocole Life-Reset — Particuliers (SAP)",
-    subtitle: "Audit 8 Piliers & Avance Immédiate URSSAF (-50 %)",
-    badge: "Crédit d'Impôt -50 %",
+  "individuel-life-reset": {
+    id: "individuel-life-reset",
+    category: "individuel",
+    title: "Protocole Life-Reset — Particuliers",
+    subtitle: "Audit 8 Piliers (60 € déductibles) & Accompagnement C.O.M.E.S.",
+    badge: "Audit 100 % Déductible",
     description:
-      "Restructuration complète de votre environnement domestique, administratif et cognitif sur les 8 piliers Life-Reset. Audit stratégique d'immersion 60 min offert sans engagement.",
+      "Restructuration complète de votre environnement domestique, administratif et cognitif sur les 8 piliers Life-Reset. Audit stratégique d'immersion 60 min (60 €), intégralement déduit en cas de poursuite avec la méthode C.O.M.E.S.",
     totalCents: 6000,
-    priceDisplay: "30 € / h net (60 € brut)",
+    priceDisplay: "60 € / h (Audit 60 € déduit)",
     allowedInstallments: [1],
     durationLabel: "Sur-mesure · 06h30 – 01h00",
     features: [
-      "Audit Stratégique d'Immersion de 60 minutes offert",
+      "Audit Stratégique d'Immersion 60 min (60 €), 100 % déduit si poursuite C.O.M.E.S.",
       "Intervention systémique sur les 8 Piliers Life-Reset",
-      "Avance Immédiate URSSAF : vous ne réglez que 50 % immédiatement",
-      "Organisme de Services à la Personne déclaré NOVA (SIREN 513 852 020)",
+      "Tarification horaire directe transparente (60 €/h à 150 €/h selon créneau)",
+      "Facturation directe sans frais cachés (SIREN 513 852 020)",
       "Confidentialité absolue, Mandat de confiance et cadre RGPD",
     ],
   },

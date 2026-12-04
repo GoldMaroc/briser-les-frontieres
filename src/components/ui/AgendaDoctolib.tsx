@@ -38,7 +38,7 @@ const MONTHS_DATA = [
 
 const SLOTS = ["09:00", "10:30", "12:00", "14:00", "15:30", "17:00"];
 
-type FormatType = "b2b" | "b2g" | "sap";
+type FormatType = "b2b" | "b2g" | "individuel";
 
 const FORMAT_DETAILS: Record<
   FormatType,
@@ -52,31 +52,31 @@ const FORMAT_DETAILS: Record<
   }
 > = {
   b2b: {
-    title: "Échange Stratégique B2B & Simulation OETH",
+    title: "Audit & Cadrage Stratégique B2B / OETH",
     badge: "Entreprises · DRH / DAF",
-    duration: "30 min",
-    priceLabel: "Offert (sans engagement)",
+    duration: "45 min",
+    priceLabel: "Payant — 100 % déduit si poursuite C.O.M.E.S.",
     location: "Visioconférence / Téléphone",
     description:
-      "Cadrage de votre besoin QVCT / prévention RPS, présentation de la méthode C.O.M.E.S. et chiffrage exact de votre déduction OETH de 30 % (Art. D5212-22).",
+      "Diagnostic initial de votre charge cognitive collective, cadrage C.O.M.E.S. et chiffrage exact de votre déduction OETH de 30 % (Art. D5212-22).",
   },
   b2g: {
-    title: "Partenariat Institutionnel & Marchés Publics (B2G)",
+    title: "Cadrage Partenariat Institutionnel (B2G)",
     badge: "France Travail / Collectivités",
-    duration: "30 min",
-    priceLabel: "Offert (sans engagement)",
+    duration: "45 min",
+    priceLabel: "Sur devis — déduit du déploiement cohorte",
     location: "Visioconférence / Téléphone",
     description:
-      "Étude de déploiement en cohortes Niveau 1 (Clarifier & Organiser) pour lever les freins cognitifs et périphériques à l'emploi de vos bénéficiaires.",
+      "Étude de déploiement en cohortes Niveau 1 (Clarifier & Organiser) pour lever les freins cognitifs et périphériques à l'emploi.",
   },
-  sap: {
-    title: "Audit Stratégique d'Immersion — Life-Reset (Particuliers)",
-    badge: "Particuliers · SAP -50 % URSSAF",
+  individuel: {
+    title: "Audit Stratégique d'Immersion — Particulier & Dirigeant",
+    badge: "Individuel · 8 Piliers",
     duration: "60 min",
-    priceLabel: "Offert (Clause de désengagement libre)",
+    priceLabel: "Payant (60 €) — 100 % déduit si poursuite C.O.M.E.S.",
     location: "Domicile (Grand Reims) ou Visioconférence",
     description:
-      "Cartographie de vos 8 Piliers Life-Reset, feuille de route personnalisée et configuration de l'Avance Immédiate URSSAF (-50 % en temps réel).",
+      "Cartographie complète de vos 8 Piliers Life-Reset et feuille de route opérationnelle. Montant intégralement déduit si vous poursuivez avec la méthode C.O.M.E.S.",
   },
 };
 
@@ -137,7 +137,7 @@ export default function AgendaDoctolib() {
           email,
           telephone,
           adresse: organisation || "Non précisé",
-          format: format === "sap" ? "presentiel" : "tel",
+          format: format === "individuel" ? "presentiel" : "tel",
           date: selectedDayFormatted,
           creneau: selectedSlot,
           motif: `${details.title}${organisation ? ` — ${organisation}` : ""}`,
@@ -194,12 +194,12 @@ export default function AgendaDoctolib() {
             </div>
 
             <div className="hidden sm:inline-flex text-[11px] font-mono text-[#087B53] dark:text-[#34D399] bg-[#087B53]/10 px-3.5 py-1.5 rounded-full font-bold border border-[#087B53]/30">
-              ✓ Premier échange offert
+              ✓ Audit déduit si poursuite C.O.M.E.S.
             </div>
           </div>
 
           <div className="space-y-3.5">
-            {(["b2b", "b2g", "sap"] as FormatType[]).map((key) => {
+            {(["b2b", "b2g", "individuel"] as FormatType[]).map((key) => {
               const item = FORMAT_DETAILS[key];
               return (
                 <button
@@ -448,7 +448,7 @@ export default function AgendaDoctolib() {
                   />
                 </div>
 
-                {format !== "sap" && (
+                {format !== "individuel" && (
                   <div>
                     <label className="block text-xs font-heading font-bold text-slate-900 dark:text-slate-100 mb-1.5">
                       Entreprise / Institution &amp; Fonction *

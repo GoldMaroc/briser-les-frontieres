@@ -14,7 +14,7 @@ const footerServices = [
   { href: "/services/b2b", label: "Entreprises (B2B)" },
   { href: "/services/b2g", label: "Institutions (B2G)" },
   { href: "/oeth", label: "Simulateur OETH (30 %)" },
-  { href: "/particuliers", label: "Particuliers (Life-Reset SAP)" },
+  { href: "/particuliers", label: "Particuliers (Life-Reset)" },
   { href: "/prix", label: "Tarifs & Modélisation" },
   { href: "/temoignages", label: "Retours & Impact" },
 ];
@@ -40,7 +40,7 @@ export default function Footer() {
           <span className="text-[#E2BA6E]/60">·</span>
           <span>DÉDUCTION OETH 30 %</span>
           <span className="text-[#34D399]/60">·</span>
-          <span>LIFE-RESET SAP −50 %</span>
+          <span>PROTOCOLE LIFE-RESET</span>
           <span className="text-[#E2BA6E]/60">·</span>
           <span>BRISER LES FRONTIÈRES</span>
           <span className="text-[#34D399]/60">·</span>
@@ -48,7 +48,7 @@ export default function Footer() {
           <span className="text-[#E2BA6E]/60">·</span>
           <span>DÉDUCTION OETH 30 %</span>
           <span className="text-[#34D399]/60">·</span>
-          <span>LIFE-RESET SAP −50 %</span>
+          <span>PROTOCOLE LIFE-RESET</span>
         </div>
       </div>
 
@@ -159,6 +159,20 @@ export default function Footer() {
               >
                 <span>Prendre Rendez-vous</span>
               </Link>
+              <a
+                href="/downloads/Briser-les-Frontieres-Brochure-2026-2027.pdf"
+                download
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full border border-[#E2BA6E]/40 bg-[#E2BA6E]/10 hover:bg-[#E2BA6E]/20 text-[#E2BA6E] text-xs font-heading font-bold uppercase tracking-wider transition-all"
+              >
+                <span>↓ Brochure 2026–2027 (33 p.)</span>
+              </a>
+              <a
+                href="/downloads/Briser-les-Frontieres-Plaquette-3-Volets-2026-2027.pdf"
+                download
+                className="inline-flex items-center justify-center gap-2 px-5 py-2 rounded-full border border-white/15 hover:bg-white/10 text-slate-200 text-[11px] font-mono font-semibold uppercase tracking-wider transition-all"
+              >
+                <span>↓ Plaquette 3 Volets (PDF)</span>
+              </a>
             </div>
           </div>
         </div>
@@ -173,7 +187,7 @@ export default function Footer() {
         {/* Bas de page légal */}
         <div className="mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] font-mono text-slate-400">
           <div>
-            © {new Date().getFullYear()} Briser les Frontières (Mounir BYAR) — SIREN 513 852 020 · OSP NOVA · Tous droits réservés.
+            © {new Date().getFullYear()} Briser les Frontières (Mounir BYAR) — SIREN 513 852 020 · Consultant TIH · Tous droits réservés.
           </div>
           <div className="flex flex-wrap items-center gap-5">
             <Link href="/conditions-generales" className="hover:text-white transition-colors">

@@ -2,11 +2,11 @@ export interface Testimonial {
   id: string;
   name: string;
   role: string;
-  category: "b2b" | "b2g" | "sap";
+  category: "b2b" | "b2g" | "individuel";
   text: string;
   rating: number;
   score?: number;
-  period: "Niveau 1 — Audit & Quick Wins" | "Niveau 2 — Exosquelette Logistique" | "Niveau 3 — Programme Premium" | "Dispositif B2G Insertion" | "Protocole Life-Reset (SAP)";
+  period: "Niveau 1 — Audit & Quick Wins" | "Niveau 2 — Exosquelette Logistique" | "Niveau 3 — Programme Premium" | "Dispositif B2G Insertion" | "Protocole Life-Reset";
   location?: string;
 }
 
@@ -34,14 +34,14 @@ export const testimonials: Testimonial[] = [
     location: "Paris (75)",
   },
   {
-    id: "sap-1",
+    id: "ind-1",
     name: "Sophie L.",
     role: "Cadre en reprise post-épuisement",
-    category: "sap",
-    text: "Entre les retards administratifs, l'encombrement de mon appartement et la fatigue chronique, j'étais totalement paralysée. L'audit d'immersion des 8 piliers Life-Reset m'a libéré l'esprit en quelques semaines. L'Avance Immédiate URSSAF divise la facture par deux en temps réel, sans rien avancer.",
+    category: "individuel",
+    text: "Entre les retards administratifs, l'encombrement de mon appartement et la fatigue chronique, j'étais totalement paralysée. L'audit d'immersion des 8 piliers Life-Reset m'a libéré l'esprit en quelques semaines — et son montant a été intégralement déduit lorsque j'ai poursuivi avec la méthode C.O.M.E.S.",
     rating: 5,
     score: 89,
-    period: "Protocole Life-Reset (SAP)",
+    period: "Protocole Life-Reset",
     location: "Reims (51)",
   },
   {
@@ -78,14 +78,14 @@ export const testimonials: Testimonial[] = [
     location: "Lyon (69)",
   },
   {
-    id: "sap-2",
+    id: "ind-2",
     name: "Marc D.",
     role: "Senior & Indépendant",
-    category: "sap",
+    category: "individuel",
     text: "Une rigueur rare, une discrétion totale et un vrai cadre de dignité. Mounir a remis de l'ordre dans 5 ans d'archives administratives et réaménagé mon espace de vie. Je dors mieux et j'ai retrouvé mon autonomie.",
     rating: 5,
     score: 90,
-    period: "Protocole Life-Reset (SAP)",
+    period: "Protocole Life-Reset",
     location: "Tinqueux (51)",
   },
   {

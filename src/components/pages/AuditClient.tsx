@@ -133,7 +133,7 @@ export default function AuditClient() {
           color: "text-[#C2410C] dark:text-orange-400",
           summary:
             "Votre mémoire de travail subit une charge extrinsèque élevée (entropie, boucles ouvertes Zeigarnik, hyperconnexion). Le risque d'épuisement professionnel ou de blocage opérationnel est élevé.",
-          reco: "Déploiement recommandé : Niveau 1 (Audit & Quick Wins) immédiat ou Protocole Life-Reset (−50 % URSSAF pour particuliers).",
+          reco: "Déploiement recommandé : Niveau 1 (Audit & Quick Wins) immédiat ou Protocole Life-Reset individuel (audit initial 100 % déduit en cas de poursuite C.O.M.E.S.).",
         }
       : totalScore < 75
       ? {
@@ -178,7 +178,7 @@ export default function AuditClient() {
                   onClick={() => setStep("quiz")}
                   className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-[#087B53] hover:bg-[#065F41] text-white text-xs font-heading font-bold uppercase tracking-wider shadow-md cursor-pointer"
                 >
-                  <span>Démarrer le diagnostic gratuit</span>
+                  <span>Démarrer l&apos;auto-évaluation</span>
                   <ArrowIcon className="w-4 h-4" />
                 </button>
               </div>
@@ -262,7 +262,7 @@ export default function AuditClient() {
                   href="/rendez-vous"
                   className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#087B53] hover:bg-[#065F41] text-white text-xs font-heading font-bold uppercase tracking-wider shadow-md"
                 >
-                  <span>Débriefer gratuitement avec Mounir BYAR</span>
+                  <span>Réserver mon audit (100 % déductible)</span>
                   <ArrowIcon className="w-3.5 h-3.5" />
                 </Link>
                 <Link

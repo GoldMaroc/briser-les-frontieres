@@ -45,7 +45,7 @@ export const metadata: Metadata = {
     template: "%s | Briser les Frontières",
   },
   description:
-    "Ingénierie de la Souveraineté Cognitive par Mounir BYAR (Consultant TIH · RQTH à vie). Méthode C.O.M.E.S. B2B/B2G, prévention RPS, déduction OETH jusqu'à 30 % (Art. D5212-22) et Protocole Life-Reset SAP (-50 % URSSAF).",
+    "Ingénierie de la Souveraineté Cognitive par Mounir BYAR (Consultant TIH · RQTH à vie). Méthode C.O.M.E.S. B2B/B2G, prévention RPS, déduction OETH jusqu'à 30 % (Art. D5212-22) et Protocole Life-Reset Individuel.",
   keywords: [
     "ingénierie de la souveraineté cognitive",
     "méthode COMES",
@@ -60,7 +60,7 @@ export const metadata: Metadata = {
     "QVCT",
     "France Travail B2G",
     "protocole Life-Reset",
-    "services à la personne Reims",
+    "accompagnement individuel Reims",
     "Mounir BYAR",
   ],
   authors: [{ name: "Mounir BYAR" }],
@@ -125,7 +125,7 @@ export default function RootLayout({
                 "jobTitle": "Consultant TIH en Ingénierie de la Souveraineté Cognitive",
               },
               "description":
-                "Cabinet d'Ingénierie de la Souveraineté Cognitive (B2B, B2G, SAP). Méthode C.O.M.E.S., prévention des RPS, déduction OETH 30 % (Art. D5212-22) et Protocole Life-Reset.",
+                "Cabinet d'Ingénierie de la Souveraineté Cognitive (B2B, B2G, Particuliers). Méthode C.O.M.E.S., prévention des RPS, déduction OETH 30 % (Art. D5212-22) et Protocole Life-Reset.",
             }),
           }}
         />

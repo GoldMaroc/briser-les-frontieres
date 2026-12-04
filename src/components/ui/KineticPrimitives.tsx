@@ -141,7 +141,7 @@ const DRUM_PROMPTS = [
   { tag: "B2B · DAF", text: "−30 % déduits de votre contribution OETH." },
   { tag: "RPS", text: "Éviter un burn-out à 45 000 €." },
   { tag: "B2G", text: "Lever les freins cognitifs avant la formation." },
-  { tag: "SAP", text: "8 piliers Life-Reset · −50 % URSSAF immédiat." },
+  { tag: "INDIVIDUEL", text: "Audit payant 100 % déduit si poursuite C.O.M.E.S." },
 ];
 
 export function PromptDrum3D() {
@@ -329,7 +329,7 @@ const MEDALLIONS = [
   { val: "30 %", sub: "OETH HT", size: "w-28 h-28 sm:w-36 sm:h-36", dur: "5.8s", delay: "-0.5s", y: "-10px", accent: true },
   { val: "−68 %", sub: "Charge", size: "w-24 h-24 sm:w-32 sm:h-32", dur: "6.8s", delay: "-1.9s", y: "-9px" },
   { val: "45 k€", sub: "Burn-out", size: "w-32 h-32 sm:w-40 sm:h-40", dur: "5.4s", delay: "-1.1s", y: "-12px", accent: true },
-  { val: "−50 %", sub: "URSSAF SAP", size: "w-24 h-24 sm:w-32 sm:h-32", dur: "7.1s", delay: "-2.9s", y: "-8px" },
+  { val: "100 %", sub: "Audit déduit", size: "w-24 h-24 sm:w-32 sm:h-32", dur: "7.1s", delay: "-2.9s", y: "-8px" },
   { val: "15 000+", sub: "Audits", size: "w-28 h-28 sm:w-36 sm:h-36", dur: "6.2s", delay: "-0.3s", y: "-11px" },
   { val: "−23 %", sub: "Absences", size: "w-24 h-24 sm:w-32 sm:h-32", dur: "6.6s", delay: "-2.4s", y: "-9px" },
 ];
@@ -408,10 +408,10 @@ const CYLINDER_CARDS = [
     href: "/services/b2g",
   },
   {
-    code: "SAP · PARTICULIERS",
+    code: "PARTICULIERS · 8 PILIERS",
     title: "Protocole Life-Reset",
-    price: "30 € / h net (60 € brut)",
-    net: "−50 % URSSAF · Audit 60 min offert",
+    price: "60 € / h (Tarif standard)",
+    net: "Audit payant déduit si poursuite C.O.M.E.S.",
     line: "8 Piliers à domicile · Veille 06h30–01h00.",
     img: "/images/blf-sanctuary-light.jpg",
     href: "/particuliers",

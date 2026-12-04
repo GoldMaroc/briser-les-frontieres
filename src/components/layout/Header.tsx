@@ -13,7 +13,7 @@ const navSteps = [
   { href: "/services/b2b", label: "Entreprises" },
   { href: "/services/b2g", label: "Institutions" },
   { href: "/oeth", label: "Déduction OETH" },
-  { href: "/particuliers", label: "Particuliers SAP" },
+  { href: "/particuliers", label: "Particuliers" },
   { href: "/a-propos", label: "À propos" },
 ];
 
@@ -176,7 +176,7 @@ export default function Header() {
                 onClick={() => setMobileMenuOpen(false)}
                 className="py-2.5 px-3.5 rounded-xl text-[var(--text-secondary)] hover:bg-[var(--surface)] hover:text-[var(--text-primary)] font-semibold"
               >
-                Diagnostic Cognitif Gratuit
+                Auto-Évaluation Cognitive
               </Link>
               <Link
                 href="/articles"
