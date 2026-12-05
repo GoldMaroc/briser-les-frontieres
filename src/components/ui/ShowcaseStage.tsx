@@ -53,15 +53,15 @@ const SHOWCASE_STAGES: ShowcaseStageItem[] = [
   {
     letter: "E",
     src: "/images/blf-cognitive-precision.jpg",
-    alt: "Pilier E — Énergiser : restauration de l'attention Kaplan ART",
-    tag: "04 // ÉNERGISER · KAPLAN ART & SAR",
+    alt: "Pilier E — Énergiser : poste neuro-ergonomique et restauration de l'attention Kaplan ART",
+    tag: "04 // ÉNERGISER · KAPLAN ART & NEURO-ERGONOMIE",
     metric: "−23 % absentéisme",
     title: "Énergiser.",
     sub: "Régénérer le capital cérébral et prévenir l'épuisement (RPS).",
   },
   {
     letter: "S",
-    src: "/images/mounir-byar-fondateur.jpg",
+    src: "/images/blf-hero-studio.jpg",
     alt: "Pilier S — Stabiliser : gouvernance durable et métrologie QAI",
     tag: "05 // STABILISER · NIVEAU 3 & MÉTROLOGIE QAI",
     metric: "Autonomie 9 mois",
@@ -182,7 +182,7 @@ export default function ShowcaseStage() {
             <img
               src={stage.src}
               alt={stage.alt}
-              className="w-full h-full object-cover object-center"
+              className="w-full h-full object-cover object-[50%_24%]"
               loading={i === 0 ? "eager" : "lazy"}
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#050914]/92 via-[#050914]/35 to-[#050914]/55" />

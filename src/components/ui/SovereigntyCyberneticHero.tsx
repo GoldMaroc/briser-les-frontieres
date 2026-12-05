@@ -83,7 +83,7 @@ export default function SovereigntyCyberneticHero() {
     target: bigPhotoRef,
     offset: ["start end", "end start"],
   });
-  const bigPhotoScale = useTransform(bigPhotoProgress, [0, 0.5, 1], [1.14, 1.02, 1.0]);
+  const bigPhotoScale = useTransform(bigPhotoProgress, [0, 0.5, 1], [1.04, 1.0, 1.0]);
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     const el = heroStageRef.current;
@@ -128,7 +128,7 @@ export default function SovereigntyCyberneticHero() {
               fill
               priority
               sizes="100vw"
-              className="object-cover object-center"
+              className="object-cover object-[50%_28%]"
             />
           </motion.div>
         </AnimatePresence>
@@ -273,18 +273,18 @@ export default function SovereigntyCyberneticHero() {
           </div>
         </div>
 
-        {/* Giant Full-Width Scroll-Zoomed Photo Stage */}
+        {/* Giant Full-Width Scroll-Zoomed Photo Stage (Native 16:9 ratio — zero harsh crop) */}
         <div
           ref={bigPhotoRef}
-          className="relative w-full aspect-[16/9] lg:aspect-[21/9] rounded-3xl overflow-hidden border border-slate-200 dark:border-white/10 shadow-2xl"
+          className="relative w-full aspect-[16/9] max-h-[760px] rounded-3xl overflow-hidden border border-slate-200 dark:border-white/10 shadow-2xl"
         >
           <motion.div style={{ scale: bigPhotoScale }} className="absolute inset-0">
             <Image
-              src="/images/blf-sanctuary-light.jpg"
-              alt="Espace de travail optimisé — Ingénierie de la Souveraineté Cognitive"
+              src="/images/blf-cognitive-precision.jpg"
+              alt="Poste de travail neuro-ergonomique — Ingénierie de la Souveraineté Cognitive"
               fill
               sizes="100vw"
-              className="object-cover"
+              className="object-cover object-[50%_25%]"
             />
           </motion.div>
           <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/20" />
@@ -334,13 +334,13 @@ export default function SovereigntyCyberneticHero() {
               href={pole.href}
               className="group relative rounded-3xl overflow-hidden bg-white dark:bg-[#0D1B2A] border-2 border-slate-200 dark:border-white/10 hover:border-[#087B53] dark:hover:border-[#34D399] shadow-md hover:shadow-2xl transition-all flex flex-col"
             >
-              <div className="relative aspect-[16/10] w-full overflow-hidden">
+              <div className="relative aspect-[16/9] w-full overflow-hidden">
                 <Image
                   src={pole.img}
                   alt={pole.title}
                   fill
                   sizes="(max-width: 768px) 100vw, 33vw"
-                  className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-108"
+                  className="object-cover object-[50%_22%] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent" />
                 <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-black/55 backdrop-blur-md text-[11px] font-mono font-bold text-white uppercase tracking-wider border border-white/15">
@@ -444,19 +444,20 @@ export default function SovereigntyCyberneticHero() {
           8. BANDEAU FONDATEUR MOUNIR BYAR (VISUEL & CONCIS)
           ═══════════════════════════════════════════════════════════════ */}
       <section className="w-full px-5 sm:px-8 lg:px-14 py-16 sm:py-22 border-b border-[var(--border)]">
-        <div className="relative rounded-3xl overflow-hidden bg-[#050914] text-white border border-white/15 shadow-2xl grid grid-cols-1 lg:grid-cols-12 items-center">
-          <div className="lg:col-span-5 relative h-[360px] lg:h-[440px]">
-            <Image
-              src="/images/mounir-byar-studio.jpg"
-              alt="Mounir BYAR — Fondateur de Briser les Frontières"
-              fill
-              sizes="(max-width: 1024px) 100vw, 45vw"
-              className="object-cover object-top"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-r from-transparent via-transparent to-[#050914]" />
+        <div className="relative rounded-3xl overflow-hidden bg-[#050914] text-white border border-white/15 shadow-2xl grid grid-cols-1 lg:grid-cols-12 items-center p-6 sm:p-10 lg:p-12 gap-8 lg:gap-12">
+          <div className="lg:col-span-4 flex justify-center">
+            <div className="relative w-full max-w-[300px] aspect-[3/4] rounded-2xl overflow-hidden border-2 border-[#E2BA6E]/50 shadow-2xl bg-[#0D1B2A]">
+              <Image
+                src="/images/mounir-byar-studio.jpg"
+                alt="Mounir BYAR — Fondateur de Briser les Frontières"
+                fill
+                sizes="(max-width: 1024px) 300px, 320px"
+                className="object-cover object-[50%_15%]"
+              />
+            </div>
           </div>
 
-          <div className="lg:col-span-7 p-8 sm:p-12 space-y-6">
+          <div className="lg:col-span-8 space-y-6">
             <span className="font-mono text-xs uppercase tracking-[0.22em] text-[#34D399] font-bold">
               MOUNIR BYAR · FONDATEUR · ÉDITION 2026–2027
             </span>

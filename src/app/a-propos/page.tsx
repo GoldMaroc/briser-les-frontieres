@@ -46,16 +46,18 @@ export default function AProposPage() {
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           
           <div className="lg:col-span-5">
-            <div className="relative aspect-[4/5] max-w-sm mx-auto rounded-3xl overflow-hidden border-2 border-slate-300 dark:border-white/15 shadow-2xl">
-              <Image
-                src="/images/mounir-byar-studio.jpg"
-                alt="Portrait de Mounir BYAR, fondateur de Briser les Frontières"
-                fill
-                priority
-                className="object-cover object-top"
-                sizes="(max-width: 1024px) 100vw, 420px"
-              />
-              <div className="absolute bottom-4 left-4 right-4 p-4 rounded-2xl bg-[#0A1128]/90 backdrop-blur-md border border-white/15 text-white">
+            <div className="max-w-sm mx-auto rounded-3xl overflow-hidden border-2 border-slate-300 dark:border-white/15 shadow-2xl bg-[#0A1128]">
+              <div className="relative aspect-[3/4] w-full">
+                <Image
+                  src="/images/mounir-byar-studio.jpg"
+                  alt="Portrait de Mounir BYAR, fondateur de Briser les Frontières"
+                  fill
+                  priority
+                  className="object-cover object-[50%_15%]"
+                  sizes="(max-width: 1024px) 100vw, 420px"
+                />
+              </div>
+              <div className="p-4 bg-[#0A1128] border-t border-white/15 text-white">
                 <div className="font-heading font-extrabold text-sm">Mounir BYAR</div>
                 <div className="text-[11px] font-mono text-[#34D399]">
                   Consultant TIH · RQTH à vie · Reims (51)

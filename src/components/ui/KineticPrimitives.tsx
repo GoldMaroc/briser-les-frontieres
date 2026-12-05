@@ -287,11 +287,10 @@ export function ComesArcWheel() {
    5. FULL-WIDTH PHOTO FILMSTRIP MARQUEE (FLEXION / TRYPICO MOTION)
    ═══════════════════════════════════════════════════════════════ */
 const FILMSTRIP_PHOTOS = [
+  { src: "/images/blf-cognitive-precision.jpg", caption: "Neuro-Ergonomie · Poste & Posture" },
   { src: "/images/blf-hero-studio.jpg", caption: "Ergonomie Cognitive · Art. L1222-9" },
   { src: "/images/blf-b2b-strategy.jpg", caption: "Conseil B2B · DRH & DAF" },
   { src: "/images/blf-sanctuary-light.jpg", caption: "Sanctuaire Télétravail & Life-Reset" },
-  { src: "/images/blf-cognitive-precision.jpg", caption: "Architecture & Clarté Mentale" },
-  { src: "/images/mounir-byar-fondateur.jpg", caption: "Mounir BYAR · Consultant TIH" },
 ];
 
 export function PhotoFilmstripMarquee() {
@@ -302,14 +301,14 @@ export function PhotoFilmstripMarquee() {
         {doubled.map((item, idx) => (
           <div
             key={`${item.src}-${idx}`}
-            className="group relative w-[320px] sm:w-[440px] lg:w-[520px] aspect-[16/10] rounded-2xl overflow-hidden shrink-0 border border-slate-200 dark:border-white/10 shadow-md"
+            className="group relative w-[320px] sm:w-[440px] lg:w-[520px] aspect-[16/9] rounded-2xl overflow-hidden shrink-0 border border-slate-200 dark:border-white/10 shadow-md"
           >
             <Image
               src={item.src}
               alt={item.caption}
               fill
               sizes="(max-width: 768px) 320px, 520px"
-              className="object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-108"
+              className="object-cover object-[50%_22%] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
             <span className="absolute bottom-4 left-4 px-3 py-1 rounded-full bg-black/50 backdrop-blur-md border border-white/15 text-[11px] font-mono font-bold text-white uppercase tracking-wider">
@@ -466,9 +465,9 @@ export function CylindricalCarousel3D() {
                   : "bg-slate-50 dark:bg-[#111E32] border-2 border-slate-200 dark:border-white/10 shadow-lg"
               }`}
             >
-              {/* Photo top band */}
-              <div className="relative h-44 w-full shrink-0 overflow-hidden">
-                <Image src={card.img} alt={card.title} fill sizes="360px" className="object-cover" />
+              {/* Photo top band (16:9 ratio matching native editorial photos) */}
+              <div className="relative aspect-[16/9] w-full shrink-0 overflow-hidden">
+                <Image src={card.img} alt={card.title} fill sizes="360px" className="object-cover object-[50%_22%]" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
                 <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/55 backdrop-blur-md text-[10px] font-mono font-bold uppercase text-white tracking-wider border border-white/15">
                   {card.code}
