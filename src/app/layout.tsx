@@ -40,6 +40,10 @@ const dmMono = localFont({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://briserlesfrontieres.fr"),
+  alternates: {
+    canonical: "/",
+  },
   title: {
     default: "Briser les Frontières — L'Ingénierie de la Souveraineté Cognitive | Mounir BYAR",
     template: "%s | Briser les Frontières",
@@ -67,10 +71,26 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "fr_FR",
+    url: "https://briserlesfrontieres.fr",
     siteName: "Briser les Frontières",
     title: "Briser les Frontières — L'Ingénierie de la Souveraineté Cognitive",
     description:
-      "La méthode C.O.M.E.S. réduit la surcharge cognitive, prévient l'épuisement professionnel et transforme votre obligation OETH en levier financier (jusqu'à 30 % déductibles).",
+      "La méthode C.O.M.E.S.® réduit la surcharge cognitive, prévient l'épuisement professionnel et transforme votre obligation OETH en levier financier (30 % HT déductibles).",
+    images: [
+      {
+        url: "/og-briser-les-frontieres.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Briser les Frontières — L'Ingénierie de la Souveraineté Cognitive",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Briser les Frontières — L'Ingénierie de la Souveraineté Cognitive",
+    description:
+      "Méthode C.O.M.E.S.® · Prévention RPS · Déduction OETH 30 % (TIH) · Protocole Life-Reset.",
+    images: ["/og-briser-les-frontieres.jpg"],
   },
   icons: {
     icon: [
@@ -106,9 +126,9 @@ export default function RootLayout({
               "@context": "https://schema.org",
               "@type": "ProfessionalService",
               "name": "Briser les Frontières",
-              "image": "https://www.briserlesfrontieres.fr/logo_blf.png",
-              "@id": "https://www.briserlesfrontieres.fr/#organization",
-              "url": "https://www.briserlesfrontieres.fr",
+              "image": "https://briserlesfrontieres.fr/og-briser-les-frontieres.jpg",
+              "@id": "https://briserlesfrontieres.fr/#organization",
+              "url": "https://briserlesfrontieres.fr",
               "telephone": "+33615177702",
               "email": "contact@briserlesfrontieres.fr",
               "taxID": "513852020",

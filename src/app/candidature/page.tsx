@@ -1,5 +1,5 @@
-import { redirect } from "next/navigation";
+﻿import { permanentRedirect } from "next/navigation";
 
-export default function CandidatureRedirect() {
-  redirect("/rendez-vous");
+export default function LegacyPermanentRedirect() {
+  permanentRedirect("/rendez-vous");
 }

@@ -1,8 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  outputFileTracingIncludes: {
-    '/api/download': ['./protected_books/**/*'],
+  images: {
+    formats: ["image/avif", "image/webp"],
   },
 };
 

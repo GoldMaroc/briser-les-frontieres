@@ -2,11 +2,12 @@ import { MetadataRoute } from "next";
 import { articles } from "@/data/articles";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://www.briserlesfrontieres.fr";
+  const baseUrl = "https://briserlesfrontieres.fr";
 
   const staticRoutes = [
     "",
     "/methode",
+    "/science",
     "/services/b2b",
     "/services/b2g",
     "/oeth",
