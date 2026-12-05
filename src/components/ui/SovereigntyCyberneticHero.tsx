@@ -19,19 +19,19 @@ import AgendaDoctolib from "@/components/ui/AgendaDoctolib";
 const HERO_SLIDES = [
   {
     src: "/images/blf-hero-studio.jpg",
-    tag: "01 · INGÉNIERIE COGNITIVE",
+    tag: "Ingénierie Cognitive",
     title: "Libérez le potentiel cognitif.",
     sub: "Méthode C.O.M.E.S. · Déduction OETH 30 % · Protocole Life-Reset.",
   },
   {
     src: "/images/blf-b2b-strategy.jpg",
-    tag: "02 · ENTREPRISES & OETH",
+    tag: "Entreprises & OETH",
     title: "Prévention RPS. Levier OETH 30 %.",
     sub: "Consultant TIH (RQTH à vie) · Art. D5212-22 & L1222-9.",
   },
   {
     src: "/images/blf-sanctuary-light.jpg",
-    tag: "03 · ACCOMPAGNEMENT INDIVIDUEL",
+    tag: "Accompagnement Individuel",
     title: "Clarté mentale. Autonomie durable.",
     sub: "Protocole Life-Reset 8 Piliers · Audit déduit si poursuite C.O.M.E.S.",
   },
@@ -133,14 +133,10 @@ export default function SovereigntyCyberneticHero() {
           </motion.div>
         </AnimatePresence>
 
-        {/* Cinematic Dark Scrim for High Legibility */}
+        {/* Subtle bottom-only dark scrim so hero photos remain luminous & crisp */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-[#050914]/92 via-[#050914]/38 to-[#050914]/45"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#050914]/75 via-transparent to-transparent"
+          className="absolute inset-0 bg-gradient-to-t from-[#050914]/85 via-[#050914]/15 to-transparent"
         />
 
         {/* Mouse-Reactive Breathing Orbital Rings (Trypico) */}
@@ -187,14 +183,11 @@ export default function SovereigntyCyberneticHero() {
 
         {/* Full-Width Editorial HUD (Bottom-Left Monumental Title + Bottom-Right Controls) */}
         <div className="relative z-10 w-full h-full px-5 sm:px-8 lg:px-14 pb-10 sm:pb-14 pt-8 flex flex-col justify-between">
-          {/* Top live badge strip */}
+          {/* Top subtle badge */}
           <div className="flex items-center justify-between gap-4">
-            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/45 backdrop-blur-md border border-white/20 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#34D399]">
-              <span className="w-2 h-2 rounded-full bg-[#34D399] animate-pulse" />
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-black/45 backdrop-blur-md border border-white/20 font-heading text-xs font-bold tracking-wide text-white">
+              <span className="w-2 h-2 rounded-full bg-[#34D399]" />
               {slide.tag}
-            </span>
-            <span className="hidden md:inline-flex px-3.5 py-1.5 rounded-full bg-black/45 backdrop-blur-md border border-white/20 font-mono text-[11px] text-white/85 uppercase tracking-wider">
-              Consultant TIH · RQTH à vie · SIREN 513 852 020
             </span>
           </div>
 
@@ -247,65 +240,52 @@ export default function SovereigntyCyberneticHero() {
       </section>
 
       {/* ═══════════════════════════════════════════════════════════════
-          2. FULL-WIDTH MANIFESTO + GIANT SCROLL-ZOOMED PHOTO STAGE
+          2. MANIFESTO ÉPURÉ + GRANDE PHOTO NEURO-ERGONOMIE 100 % PURE
           ═══════════════════════════════════════════════════════════════ */}
-      <section className="w-full px-5 sm:px-8 lg:px-14 py-16 sm:py-24 space-y-12 border-b border-[var(--border)]">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <div className="lg:col-span-3 font-mono text-xs uppercase tracking-[0.2em] text-[#087B53] dark:text-[#34D399] font-bold pt-2">
-            L&apos;ESSENTIEL.
-          </div>
-          <div className="lg:col-span-9">
-            <p className="font-heading font-bold text-[clamp(1.5rem,3.1vw,2.85rem)] leading-[1.18] tracking-[-0.025em] text-slate-900 dark:text-white">
-              Nous bâtissons la{" "}
-              <span className="px-2.5 py-0.5 rounded-lg bg-[#087B53]/12 dark:bg-[#34D399]/20 text-[#087B53] dark:text-[#34D399]">
-                souveraineté cognitive
-              </span>{" "}
-              des entreprises et des particuliers — via la méthode{" "}
-              <span className="px-2.5 py-0.5 rounded-lg bg-amber-500/15 dark:bg-[#E2BA6E]/20 text-amber-800 dark:text-[#E2BA6E]">
-                C.O.M.E.S.
-              </span>{" "}
-              (−30 % OETH) et le protocole{" "}
-              <span className="px-2.5 py-0.5 rounded-lg bg-slate-900/10 dark:bg-white/15">
-                Life-Reset
-              </span>{" "}
-              (8 piliers · audit déduit en cas de poursuite).
-            </p>
-          </div>
+      <section className="w-full px-5 sm:px-8 lg:px-14 py-16 sm:py-24 space-y-10 border-b border-[var(--border)]">
+        <div className="max-w-4xl">
+          <h2 className="font-heading font-extrabold text-[clamp(1.75rem,3.6vw,3.1rem)] leading-[1.12] tracking-[-0.025em] text-slate-900 dark:text-white">
+            Souveraineté cognitive pour les entreprises et les particuliers — via la méthode{" "}
+            <span className="text-[#087B53] dark:text-[#34D399]">C.O.M.E.S.</span> et le protocole{" "}
+            <span className="text-amber-700 dark:text-[#E2BA6E]">Life-Reset</span>.
+          </h2>
         </div>
 
-        {/* Giant Full-Width Scroll-Zoomed Photo Stage (Native 16:9 ratio — zero harsh crop) */}
-        <div
-          ref={bigPhotoRef}
-          className="relative w-full aspect-[16/9] max-h-[760px] rounded-3xl overflow-hidden border border-slate-200 dark:border-white/10 shadow-2xl"
-        >
-          <motion.div style={{ scale: bigPhotoScale }} className="absolute inset-0">
-            <Image
-              src="/images/blf-cognitive-precision.jpg"
-              alt="Poste de travail neuro-ergonomique — Ingénierie de la Souveraineté Cognitive"
-              fill
-              sizes="100vw"
-              className="object-cover object-[50%_25%]"
-            />
-          </motion.div>
-          <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/20" />
-          <div className="absolute bottom-5 left-5 right-5 sm:bottom-8 sm:left-8 sm:right-8 flex flex-wrap items-end justify-between gap-4 text-white">
+        {/* Grande Photo HD 100 % dégagée (zéro texte superposé sur l'image) + Barre de mise en valeur dessous */}
+        <div className="rounded-3xl overflow-hidden border border-slate-200 dark:border-white/15 shadow-2xl bg-[#0A1128]">
+          <div
+            ref={bigPhotoRef}
+            className="relative w-full aspect-[16/9] max-h-[720px] overflow-hidden"
+          >
+            <motion.div style={{ scale: bigPhotoScale }} className="absolute inset-0">
+              <Image
+                src="/images/blf-cognitive-precision.jpg"
+                alt="Poste de travail neuro-ergonomique — Ingénierie de la Souveraineté Cognitive"
+                fill
+                sizes="100vw"
+                className="object-cover object-[50%_25%]"
+              />
+            </motion.div>
+          </div>
+
+          <div className="px-6 py-5 sm:px-10 sm:py-7 bg-[#0A1128] text-white flex flex-col md:flex-row md:items-center justify-between gap-5">
             <div>
-              <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#34D399] font-bold">
-                NEURO-ERGONOMIE APPLIQUÉE
-              </span>
-              <h2 className="font-heading font-extrabold text-xl sm:text-3xl mt-1">
+              <h3 className="font-heading font-extrabold text-xl sm:text-2xl text-white">
                 Moins de friction. Plus de lucidité.
-              </h2>
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-300 mt-1">
+                Neuro-ergonomie appliquée · Audit initial payant, 100 % déduit si poursuite C.O.M.E.S.
+              </p>
             </div>
-            <div className="flex flex-wrap gap-2">
-              <span className="px-3.5 py-1.5 rounded-full bg-black/55 backdrop-blur-md border border-white/20 font-mono text-xs font-bold">
+            <div className="flex flex-wrap gap-2.5">
+              <span className="px-4 py-2 rounded-full bg-white/10 border border-white/15 font-heading text-xs font-bold text-white">
                 −68 % surcharge
               </span>
-              <span className="px-3.5 py-1.5 rounded-full bg-black/55 backdrop-blur-md border border-white/20 font-mono text-xs font-bold">
+              <span className="px-4 py-2 rounded-full bg-white/10 border border-white/15 font-heading text-xs font-bold text-white">
                 Diagnostic 72 h
               </span>
-              <span className="px-3.5 py-1.5 rounded-full bg-[#087B53] font-mono text-xs font-bold">
-                Art. D5212-22
+              <span className="px-4 py-2 rounded-full bg-[#087B53] font-heading text-xs font-bold text-white">
+                −30 % OETH
               </span>
             </div>
           </div>
@@ -313,7 +293,7 @@ export default function SovereigntyCyberneticHero() {
       </section>
 
       {/* ═══════════════════════════════════════════════════════════════
-          3. FULL-WIDTH 3-COLUMN PHOTO CARDS (B2B · B2G · SAP)
+          3. 3 PÔLES — PHOTOS 100 % DÉGAGÉES & CARTES ÉLÉGANTES
           ═══════════════════════════════════════════════════════════════ */}
       <section className="w-full px-5 sm:px-8 lg:px-14 py-16 sm:py-22 border-b border-[var(--border)] bg-slate-50/70 dark:bg-[#050A18]">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
@@ -327,13 +307,14 @@ export default function SovereigntyCyberneticHero() {
           <SplitArrowButton href="/offres" label="Toutes les offres" variant="primary" />
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
           {THREE_POLES.map((pole) => (
             <Link
               key={pole.title}
               href={pole.href}
-              className="group relative rounded-3xl overflow-hidden bg-white dark:bg-[#0D1B2A] border-2 border-slate-200 dark:border-white/10 hover:border-[#087B53] dark:hover:border-[#34D399] shadow-md hover:shadow-2xl transition-all flex flex-col"
+              className="group relative rounded-3xl overflow-hidden bg-white dark:bg-[#0D1B2A] border border-slate-200 dark:border-white/12 hover:border-[#087B53] dark:hover:border-[#34D399] shadow-md hover:shadow-2xl transition-all flex flex-col"
             >
+              {/* Photo 100 % pure sans texte ni badge par-dessus */}
               <div className="relative aspect-[16/9] w-full overflow-hidden">
                 <Image
                   src={pole.img}
@@ -342,17 +323,16 @@ export default function SovereigntyCyberneticHero() {
                   sizes="(max-width: 768px) 100vw, 33vw"
                   className="object-cover object-[50%_22%] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent" />
-                <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-black/55 backdrop-blur-md text-[11px] font-mono font-bold text-white uppercase tracking-wider border border-white/15">
-                  {pole.tag}
-                </span>
               </div>
-              <div className="p-6 flex items-center justify-between gap-4">
-                <div>
+              <div className="p-6 flex items-center justify-between gap-4 flex-1">
+                <div className="space-y-1.5">
+                  <span className="inline-block text-[11px] font-heading font-bold uppercase tracking-wider text-[#087B53] dark:text-[#34D399]">
+                    {pole.tag}
+                  </span>
                   <h3 className="font-heading font-extrabold text-xl text-slate-900 dark:text-white group-hover:text-[#087B53] dark:group-hover:text-[#34D399] transition-colors">
                     {pole.title}
                   </h3>
-                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">
+                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
                     {pole.line}
                   </p>
                 </div>
@@ -370,20 +350,16 @@ export default function SovereigntyCyberneticHero() {
 
       {/* ═══════════════════════════════════════════════════════════════
           4. SCÈNE MONUMENTALE PLEIN ÉCRAN PINNÉE — C · O · M · E · S
-          (SCROLL SUR PLACE AVEC WIPE PHOTO DROITE -> GAUCHE)
           ═══════════════════════════════════════════════════════════════ */}
       <ShowcaseStage />
 
       {/* ═══════════════════════════════════════════════════════════════
-          4B. TAMBOUR 3D INTERACTIF EN DIRECT DU TERRAIN
+          4B. ENJEUX & IMPACT CHIFFRÉ (MISE EN VALEUR HAUT CONTRASTE)
           ═══════════════════════════════════════════════════════════════ */}
       <section className="w-full px-5 sm:px-8 lg:px-14 py-16 sm:py-22 border-b border-[var(--border)]">
-        <div className="max-w-4xl mx-auto text-center space-y-6">
-          <div>
-            <span className="font-mono text-xs uppercase tracking-[0.22em] text-[#087B53] dark:text-[#34D399] font-bold">
-              EN DIRECT DU TERRAIN
-            </span>
-            <h2 className="font-heading font-extrabold text-3xl sm:text-5xl text-slate-900 dark:text-white mt-1 tracking-[-0.03em]">
+        <div className="max-w-5xl mx-auto space-y-8">
+          <div className="text-center">
+            <h2 className="font-heading font-extrabold text-3xl sm:text-5xl text-slate-900 dark:text-white tracking-[-0.03em]">
               Un levier concret par enjeu.
             </h2>
           </div>
@@ -392,13 +368,10 @@ export default function SovereigntyCyberneticHero() {
       </section>
 
       {/* ═══════════════════════════════════════════════════════════════
-          5. FILMSTRIP PHOTO PLEINE LARGEUR + MÉDAILLONS FLOTTANTS
+          5. CHIFFRES CLÉS & GALERIE PHOTO PLEINE LARGEUR
           ═══════════════════════════════════════════════════════════════ */}
       <section className="w-full py-16 sm:py-22 bg-slate-50/70 dark:bg-[#050A18] border-b border-[var(--border)] space-y-12">
-        <div className="w-full px-5 sm:px-8 lg:px-14 text-center space-y-2">
-          <span className="font-mono text-xs uppercase tracking-[0.22em] text-[#087B53] dark:text-[#34D399] font-bold">
-            CHIFFRES CLÉS &amp; IMMERSION
-          </span>
+        <div className="w-full px-5 sm:px-8 lg:px-14 text-center">
           <h2 className="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900 dark:text-white tracking-[-0.03em]">
             L&apos;impact en un coup d&apos;œil.
           </h2>
@@ -412,10 +385,7 @@ export default function SovereigntyCyberneticHero() {
           6. CARROUSEL CYLINDRIQUE 3D PHOTO (GLISSER / CLIQUER)
           ═══════════════════════════════════════════════════════════════ */}
       <section className="w-full px-5 sm:px-8 lg:px-14 py-16 sm:py-22 border-b border-[var(--border)] space-y-6">
-        <div className="text-center space-y-2">
-          <span className="font-mono text-xs uppercase tracking-[0.22em] text-[#087B53] dark:text-[#E2BA6E] font-bold">
-            GLISSEZ POUR EXPLORER EN 3D
-          </span>
+        <div className="text-center">
           <h2 className="font-heading font-extrabold text-3xl sm:text-5xl text-slate-900 dark:text-white tracking-[-0.03em]">
             Tarifs &amp; Formats d&apos;Intervention
           </h2>
@@ -428,15 +398,10 @@ export default function SovereigntyCyberneticHero() {
           ═══════════════════════════════════════════════════════════════ */}
       <section className="w-full px-5 sm:px-8 lg:px-14 py-16 sm:py-22 bg-slate-50/70 dark:bg-[#050A18] border-b border-[var(--border)] space-y-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div>
-            <span className="font-mono text-xs uppercase tracking-[0.22em] text-[#087B53] dark:text-[#34D399] font-bold">
-              ART. D5212-22 · STATUT TIH
-            </span>
-            <h2 className="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900 dark:text-white mt-1 tracking-[-0.03em]">
-              Calculez votre déduction OETH.
-            </h2>
-          </div>
-          <Link href="/oeth" className="inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase text-[#087B53] dark:text-[#E2BA6E] hover:underline">
+          <h2 className="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900 dark:text-white tracking-[-0.03em]">
+            Calculez votre déduction OETH.
+          </h2>
+          <Link href="/oeth" className="inline-flex items-center gap-1.5 text-xs font-heading font-bold uppercase tracking-wider text-[#087B53] dark:text-[#E2BA6E] hover:underline">
             <span>Barème &amp; FAQ OETH</span>
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M7 17 17 7" />

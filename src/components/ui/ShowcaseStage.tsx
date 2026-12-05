@@ -185,20 +185,19 @@ export default function ShowcaseStage() {
               className="w-full h-full object-cover object-[50%_24%]"
               loading={i === 0 ? "eager" : "lazy"}
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#050914]/92 via-[#050914]/35 to-[#050914]/55" />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#050914]/80 via-[#050914]/25 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#050914]/88 via-[#050914]/15 to-transparent" />
           </figure>
         ))}
       </div>
 
       {/* BARRE HAUTE : MÉTHODE C.O.M.E.S. + MÉTRIQUE EN DIRECT */}
       <div className="pointer-events-none absolute top-20 sm:top-24 inset-x-0 z-30 px-5 sm:px-8 lg:px-14 flex items-center justify-between gap-4">
-        <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-black/55 backdrop-blur-md border border-white/20 text-white font-mono text-[11px] font-bold uppercase tracking-[0.18em]">
-          <span className="w-2 h-2 rounded-full bg-[#34D399] animate-pulse" />
-          <span>Méthode C.O.M.E.S. · Scrollez</span>
+        <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-black/50 backdrop-blur-md border border-white/20 text-white font-heading text-xs font-bold uppercase tracking-wider">
+          <span className="w-2 h-2 rounded-full bg-[#34D399]" />
+          <span>Méthode C.O.M.E.S.</span>
         </div>
 
-        <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-[#087B53]/90 backdrop-blur-md border border-emerald-300/35 text-white font-mono text-xs font-extrabold tracking-wider shadow-lg">
+        <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-[#087B53] text-white font-heading text-xs font-bold tracking-wide shadow-lg">
           <span>{current.metric}</span>
         </div>
       </div>
@@ -206,16 +205,12 @@ export default function ShowcaseStage() {
       {/* HUD BAS PLEINE LARGEUR : LETTRE MONUMENTALE + TITRE + SÉLECTEUR C O M E S */}
       <div className="absolute bottom-8 sm:bottom-12 inset-x-0 z-30 px-5 sm:px-8 lg:px-14 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
         
-        {/* Gauche : Lettre monumentale & texte ultra-court */}
+        {/* Gauche : Lettre monumentale & texte ultra-court (sans texte vert 01 //) */}
         <div
           className={`max-w-3xl transition-all duration-300 ${
             captionBlur ? "opacity-40 blur-[4px] translate-y-2" : "opacity-100 blur-0 translate-y-0"
           }`}
         >
-          <span className="block font-mono text-[11px] sm:text-xs font-bold uppercase tracking-[0.22em] text-[#34D399] mb-2">
-            {current.tag}
-          </span>
-
           <div className="flex items-center gap-4 sm:gap-6">
             <span className="inline-block shrink-0 px-2.5 py-1.5 font-heading font-black text-[clamp(4.5rem,10.5vw,9rem)] leading-[1.05] tracking-normal text-transparent bg-clip-text bg-gradient-to-b from-[#34D399] to-[#E2BA6E] drop-shadow-[0_12px_32px_rgba(0,0,0,0.65)]">
               {current.letter}
@@ -224,7 +219,7 @@ export default function ShowcaseStage() {
               <h2 className="font-heading font-extrabold text-[clamp(2.2rem,5.5vw,4.8rem)] leading-[1.04] tracking-[-0.025em] text-white">
                 {current.title}
               </h2>
-              <p className="mt-2 sm:mt-3 text-sm sm:text-lg text-white/85 font-sans font-medium max-w-xl">
+              <p className="mt-2 sm:mt-3 text-sm sm:text-lg text-white/90 font-sans font-medium max-w-xl">
                 {current.sub}
               </p>
             </div>

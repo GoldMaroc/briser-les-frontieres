@@ -37,8 +37,10 @@ export default function ServicesB2GPage() {
           <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-600/90 text-white text-[11px] font-mono font-bold uppercase tracking-wider">
             Secteur Public B2G · France Travail, RSA &amp; Missions Locales
           </span>
-          <h1 className="font-heading font-extrabold text-3xl sm:text-5xl lg:text-6xl tracking-tight max-w-4xl leading-[1.03]">
-            Lever le <span className="text-[#34D399]">verrou cognitif</span> avant l&apos;emploi.
+          <h1 className="font-heading font-extrabold text-3xl sm:text-5xl lg:text-6xl tracking-[-0.015em] max-w-4xl leading-[1.08]">
+            Lever le{" "}
+            <span className="text-[#34D399] inline-block pr-1.5">verrou cognitif</span>{" "}
+            avant l&apos;emploi.
           </h1>
           <p className="text-sm sm:text-base text-white/85 max-w-2xl">
             35 % des demandeurs d&apos;emploi bloqués par des freins périphériques · Cohortes Niveau 1 (800 – 1 500 € HT/pers.).

@@ -134,14 +134,44 @@ export function MaskedWordReveal({
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   3. 3D PROMPT DRUM — ULTRA-CONCIS (SIGNATURE TRYPICO)
+   3. HIGH-CONTRAST EXECUTIVE SPOTLIGHT SHOWCASE (ZERO BLUR, ZERO TRUNCATE)
    ═══════════════════════════════════════════════════════════════ */
 const DRUM_PROMPTS = [
-  { tag: "B2B · DRH", text: "−68 % de surcharge cognitive en 90 jours." },
-  { tag: "B2B · DAF", text: "−30 % déduits de votre contribution OETH." },
-  { tag: "RPS", text: "Éviter un burn-out à 45 000 €." },
-  { tag: "B2G", text: "Lever les freins cognitifs avant la formation." },
-  { tag: "INDIVIDUEL", text: "Audit payant 100 % déduit si poursuite C.O.M.E.S." },
+  {
+    tag: "B2B · DRH",
+    metric: "−68 %",
+    title: "Réduction de la surcharge cognitive en 90 jours",
+    sub: "Méthode C.O.M.E.S.® · Postes de travail & télétravail Art. L1222-9.",
+    href: "/services/b2b",
+  },
+  {
+    tag: "B2B · DAF",
+    metric: "−30 %",
+    title: "Déduits directement de votre contribution OETH",
+    sub: "Consultant TIH (Art. D5212-22) · Déclaration nette en DSN d'avril (5 ou 15 mai).",
+    href: "/oeth",
+  },
+  {
+    tag: "Prévention RPS",
+    metric: "45 000 €",
+    title: "Coût moyen d'un seul burn-out évité en entreprise",
+    sub: "Un arrêt longue durée prévenu finance plusieurs accompagnements C.O.M.E.S.",
+    href: "/services/b2b",
+  },
+  {
+    tag: "B2G · Insertion",
+    metric: "35 %",
+    title: "Lever les freins cognitifs avant la formation",
+    sub: "Cohortes France Travail, RSA & Missions Locales — Piliers Clarifier & Organiser.",
+    href: "/services/b2g",
+  },
+  {
+    tag: "Particuliers",
+    metric: "100 %",
+    title: "Audit initial déduit si vous poursuivez avec C.O.M.E.S.",
+    sub: "Protocole Life-Reset sur 8 piliers · Tarification transparente dès 60 €/h.",
+    href: "/particuliers",
+  },
 ];
 
 export function PromptDrum3D() {
@@ -152,60 +182,77 @@ export function PromptDrum3D() {
     if (paused) return;
     const timer = setInterval(() => {
       setActive((prev) => (prev + 1) % DRUM_PROMPTS.length);
-    }, 2600);
+    }, 4200);
     return () => clearInterval(timer);
   }, [paused]);
 
-  const len = DRUM_PROMPTS.length;
+  const current = DRUM_PROMPTS[active];
 
   return (
     <div
-      className="relative w-full h-[280px] sm:h-[300px] flex items-center justify-center select-none"
+      className="w-full space-y-5"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-8 top-1/2 -translate-y-1/2 h-24 rounded-full bg-[#087B53]/20 dark:bg-[#34D399]/20 blur-3xl"
-      />
+      {/* Sélecteur de profils net & lisible */}
+      <div className="flex flex-wrap items-center justify-center gap-2">
+        {DRUM_PROMPTS.map((item, idx) => {
+          const isActive = idx === active;
+          return (
+            <button
+              key={item.tag}
+              type="button"
+              onClick={() => setActive(idx)}
+              className={`px-4 py-2 rounded-full text-xs font-heading font-bold tracking-wide transition-all cursor-pointer ${
+                isActive
+                  ? "bg-[#0A1128] text-white dark:bg-white dark:text-[#050914] shadow-md"
+                  : "bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-white/20"
+              }`}
+            >
+              {item.tag}
+            </button>
+          );
+        })}
+      </div>
 
-      {DRUM_PROMPTS.map((item, idx) => {
-        let offset = idx - active;
-        if (offset > len / 2) offset -= len;
-        if (offset < -len / 2) offset += len;
+      {/* Carte vedette haute visibilité (zéro texte flouté, zéro coupure ...) */}
+      <motion.div
+        key={current.tag}
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.45, ease: EXPO_EASE }}
+        className="rounded-3xl bg-[#0A1128] text-white border border-white/15 shadow-2xl p-7 sm:p-10 grid grid-cols-1 md:grid-cols-12 gap-6 items-center text-left"
+      >
+        <div className="md:col-span-4 md:border-r border-white/15 md:pr-6">
+          <span className="inline-block px-3 py-1 rounded-full bg-[#087B53]/30 border border-[#34D399]/40 text-[#34D399] font-heading text-xs font-bold uppercase tracking-wider">
+            {current.tag}
+          </span>
+          <div className="font-heading font-black text-4xl sm:text-6xl tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-[#34D399] to-[#E2BA6E] mt-3 leading-none">
+            {current.metric}
+          </div>
+        </div>
 
-        const abs = Math.abs(offset);
-        const y = offset * 62;
-        const scale = abs === 0 ? 1 : abs === 1 ? 0.87 : 0.72;
-        const opacity = abs === 0 ? 1 : abs === 1 ? 0.45 : 0.14;
-        const blur = abs === 0 ? 0 : abs === 1 ? 1.5 : 5;
-        const zIndex = 20 - abs * 5;
-
-        return (
-          <motion.button
-            key={item.tag}
-            type="button"
-            onClick={() => setActive(idx)}
-            animate={{ y, scale, opacity, filter: `blur(${blur}px)` }}
-            transition={{ duration: 0.85, ease: [0.32, 0.72, 0, 1] }}
-            style={{ zIndex }}
-            className={`absolute w-[95%] px-5 sm:px-6 py-4 rounded-2xl text-left backdrop-blur-xl cursor-pointer transition-colors ${
-              abs === 0
-                ? "bg-white dark:bg-white/12 border-2 border-[#087B53] dark:border-[#34D399]/70 shadow-[0_14px_40px_rgba(8,123,83,0.22)]"
-                : "bg-slate-100/80 dark:bg-white/[0.05] border border-slate-300/70 dark:border-white/10"
-            }`}
-          >
-            <div className="flex items-center gap-3">
-              <span className="shrink-0 px-2.5 py-1 rounded-full bg-[#087B53]/12 dark:bg-[#34D399]/18 text-[#087B53] dark:text-[#34D399] font-mono text-[10px] font-bold uppercase tracking-wider">
-                {item.tag}
-              </span>
-              <span className="text-xs sm:text-sm font-heading font-extrabold text-slate-900 dark:text-white truncate">
-                {item.text}
-              </span>
-            </div>
-          </motion.button>
-        );
-      })}
+        <div className="md:col-span-8 space-y-3">
+          <h3 className="font-heading font-extrabold text-xl sm:text-3xl text-white leading-snug">
+            {current.title}
+          </h3>
+          <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
+            {current.sub}
+          </p>
+          <div className="pt-1">
+            <Link
+              href={current.href}
+              className="inline-flex items-center gap-2 text-xs font-heading font-bold uppercase tracking-wider text-[#E2BA6E] hover:text-white transition-colors"
+            >
+              <span>Découvrir ce dispositif</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7" />
+                <path d="M7 7h10v10" />
+              </svg>
+            </Link>
+          </div>
+        </div>
+      </motion.div>
     </div>
   );
 }
@@ -301,19 +348,20 @@ export function PhotoFilmstripMarquee() {
         {doubled.map((item, idx) => (
           <div
             key={`${item.src}-${idx}`}
-            className="group relative w-[320px] sm:w-[440px] lg:w-[520px] aspect-[16/9] rounded-2xl overflow-hidden shrink-0 border border-slate-200 dark:border-white/10 shadow-md"
+            className="group w-[320px] sm:w-[440px] lg:w-[520px] rounded-2xl overflow-hidden shrink-0 border border-slate-200 dark:border-white/12 bg-white dark:bg-[#0D1B2A] shadow-md"
           >
-            <Image
-              src={item.src}
-              alt={item.caption}
-              fill
-              sizes="(max-width: 768px) 320px, 520px"
-              className="object-cover object-[50%_22%] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
-            <span className="absolute bottom-4 left-4 px-3 py-1 rounded-full bg-black/50 backdrop-blur-md border border-white/15 text-[11px] font-mono font-bold text-white uppercase tracking-wider">
+            <div className="relative w-full aspect-[16/9] overflow-hidden">
+              <Image
+                src={item.src}
+                alt={item.caption}
+                fill
+                sizes="(max-width: 768px) 320px, 520px"
+                className="object-cover object-[50%_22%] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
+              />
+            </div>
+            <div className="px-4 py-3 text-xs font-heading font-bold text-slate-800 dark:text-slate-200 tracking-wide">
               {item.caption}
-            </span>
+            </div>
           </div>
         ))}
       </div>
@@ -437,7 +485,7 @@ export function CylindricalCarousel3D() {
           else if (dx > 40) step(-1);
           dragStartX.current = null;
         }}
-        className="relative h-[430px] sm:h-[460px] w-full flex items-center justify-center overflow-hidden cursor-grab active:cursor-grabbing select-none"
+        className="relative h-[490px] sm:h-[520px] w-full flex items-center justify-center overflow-hidden cursor-grab active:cursor-grabbing select-none"
         style={{ perspective: "1200px" }}
       >
         {CYLINDER_CARDS.map((card, i) => {
@@ -459,29 +507,30 @@ export function CylindricalCarousel3D() {
               animate={{ x: translateX, z: translateZ, rotateY, opacity, scale }}
               transition={{ duration: 0.7, ease: EXPO_EASE }}
               style={{ transformStyle: "preserve-3d", zIndex: 30 - abs * 10 }}
-              className={`absolute w-[300px] sm:w-[360px] h-[400px] sm:h-[430px] rounded-3xl overflow-hidden flex flex-col justify-between ${
+              className={`absolute w-[300px] sm:w-[360px] h-[460px] sm:h-[490px] rounded-3xl overflow-hidden flex flex-col justify-between ${
                 abs === 0
                   ? "bg-white dark:bg-[#0D1B2A] border-2 border-[#087B53] dark:border-[#34D399]/75 shadow-[0_24px_70px_rgba(8,123,83,0.25)]"
                   : "bg-slate-50 dark:bg-[#111E32] border-2 border-slate-200 dark:border-white/10 shadow-lg"
               }`}
             >
-              {/* Photo top band (16:9 ratio matching native editorial photos) */}
+              {/* Photo 100 % pure sans texte superposé */}
               <div className="relative aspect-[16/9] w-full shrink-0 overflow-hidden">
                 <Image src={card.img} alt={card.title} fill sizes="360px" className="object-cover object-[50%_22%]" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
-                <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/55 backdrop-blur-md text-[10px] font-mono font-bold uppercase text-white tracking-wider border border-white/15">
-                  {card.code}
-                </span>
-                <span className="absolute bottom-3 left-3 font-heading font-extrabold text-xl text-white">
-                  {card.title}
-                </span>
               </div>
 
-              {/* Ultra-concise content */}
+              {/* Contenu net & structuré sous la photo */}
               <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between">
-                <p className="text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300">
-                  {card.line}
-                </p>
+                <div className="space-y-1">
+                  <span className="text-[10.5px] font-heading font-bold uppercase tracking-wider text-[#087B53] dark:text-[#34D399]">
+                    {card.code}
+                  </span>
+                  <h3 className="font-heading font-extrabold text-xl text-slate-900 dark:text-white leading-tight">
+                    {card.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 pt-0.5">
+                    {card.line}
+                  </p>
+                </div>
 
                 <div className="space-y-3 pt-3 border-t border-slate-200 dark:border-white/10">
                   <div>

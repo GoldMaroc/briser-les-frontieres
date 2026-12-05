@@ -49,8 +49,9 @@ export default function Header() {
             <span className="font-heading font-extrabold text-[11.5px] sm:text-[13.5px] tracking-[0.10em] sm:tracking-[0.14em] uppercase text-[var(--text-primary)] group-hover:text-[#087B53] dark:group-hover:text-[#E2BA6E] transition-colors leading-none truncate">
               BRISER LES FRONTIÈRES
             </span>
-            <span className="text-[8.5px] sm:text-[10px] font-mono tracking-[0.10em] sm:tracking-[0.14em] uppercase text-[#087B53] dark:text-[#E2BA6E] font-bold leading-none mt-1 sm:mt-1.5 truncate">
-              Ingénierie de la Souveraineté Cognitive
+            <span className="text-[8.5px] sm:text-[10px] font-mono tracking-[0.08em] sm:tracking-[0.14em] uppercase text-[#087B53] dark:text-[#E2BA6E] font-bold leading-none mt-1 sm:mt-1.5">
+              <span className="sm:hidden">Souveraineté Cognitive</span>
+              <span className="hidden sm:inline">Ingénierie de la Souveraineté Cognitive</span>
             </span>
           </div>
         </Link>
