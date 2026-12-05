@@ -216,12 +216,12 @@ export default function ShowcaseStage() {
             {current.tag}
           </span>
 
-          <div className="flex items-baseline gap-4 sm:gap-6">
-            <span className="font-heading font-black text-[clamp(4.5rem,11vw,9.5rem)] leading-[0.82] tracking-[-0.05em] text-transparent bg-clip-text bg-gradient-to-b from-[#34D399] to-[#E2BA6E] drop-shadow-[0_12px_32px_rgba(0,0,0,0.65)]">
+          <div className="flex items-center gap-4 sm:gap-6">
+            <span className="inline-block shrink-0 px-2.5 py-1.5 font-heading font-black text-[clamp(4.5rem,10.5vw,9rem)] leading-[1.05] tracking-normal text-transparent bg-clip-text bg-gradient-to-b from-[#34D399] to-[#E2BA6E] drop-shadow-[0_12px_32px_rgba(0,0,0,0.65)]">
               {current.letter}
             </span>
             <div>
-              <h2 className="font-heading font-extrabold text-[clamp(2.2rem,5.5vw,4.8rem)] leading-[0.95] tracking-[-0.035em] text-white">
+              <h2 className="font-heading font-extrabold text-[clamp(2.2rem,5.5vw,4.8rem)] leading-[1.04] tracking-[-0.025em] text-white">
                 {current.title}
               </h2>
               <p className="mt-2 sm:mt-3 text-sm sm:text-lg text-white/85 font-sans font-medium max-w-xl">
@@ -261,9 +261,13 @@ export default function ShowcaseStage() {
 
           <Link
             href="/methode"
-            className="px-5 py-3 rounded-full bg-white/12 hover:bg-white hover:text-[#050914] backdrop-blur-md border border-white/25 text-white text-xs font-heading font-bold uppercase tracking-wider transition-all whitespace-nowrap"
+            className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white/12 hover:bg-white hover:text-[#050914] backdrop-blur-md border border-white/25 text-white text-xs font-heading font-bold uppercase tracking-wider transition-all whitespace-nowrap"
           >
-            Protocole complet ↗
+            <span>Protocole complet</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M7 17 17 7" />
+              <path d="M7 7h10v10" />
+            </svg>
           </Link>
         </div>
       </div>

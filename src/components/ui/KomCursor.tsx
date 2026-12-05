@@ -37,7 +37,7 @@ export default function KomCursor() {
       if (cursorTarget) {
         const type = cursorTarget.getAttribute("data-cursor") as "view" | "book" | "pointer";
         setCursorType(type || "pointer");
-        setCursorText(cursorTarget.getAttribute("data-cursor-text") || (type === "view" ? "VOIR ↗" : type === "book" ? "RÉSERVER 📅" : ""));
+        setCursorText(cursorTarget.getAttribute("data-cursor-text") || (type === "view" ? "VOIR" : type === "book" ? "RÉSERVER" : ""));
       } else if (isClickable) {
         setCursorType("pointer");
         setCursorText("");

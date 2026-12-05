@@ -11,20 +11,20 @@ export const metadata: Metadata = {
 
 const OETH_FAQ = [
   {
-    q: "Qu'est-ce qui change avec la fin de l'écrêtement OETH ?",
-    r: "Entre 2020 et 2024, le dispositif transitoire d'écrêtement amortissait la hausse des contributions OETH suite à la réforme de la loi de 2018. Sa fin définitive au 1er janvier 2025 expose désormais les entreprises de 20 salariés et plus au montant intégral de leur contribution (jusqu'à 7 128 € par unité bénéficiaire manquante) lors de la DSN annuelle.",
+    q: "Qu'est-ce qui change concrètement depuis la fin de l'écrêtement OETH ?",
+    r: "Le dispositif transitoire d'écrêtement (qui limitait les hausses d'une année sur l'autre entre 2020 et 2024) a pris fin au 1er janvier 2025. Il ne s'applique donc plus depuis la déclaration DOETH relative à l'année 2025 (déclarée au printemps 2026 via la DSN d'avril, échéances des 5 ou 15 mai). Les entreprises d'au moins 20 ETP qui n'atteignent pas le seuil légal de 6 % paient désormais une contribution calculée directement sur l'écart réel au taux légal, sans plafonnement ni lissage transitoire.",
   },
   {
-    q: "Comment fonctionne la déduction de 30 % avec un consultant TIH ?",
-    r: "L'Article D5212-22 du Code du travail autorise tout employeur assujetti à déduire directement de sa contribution OETH 30 % du coût hors taxes de la main-d'œuvre facturée par un Travailleur Indépendant Handicapé (TIH). Les prestations intellectuelles d'ingénierie cognitive étant composées presque intégralement de main-d'œuvre qualifiée, l'assiette déductible est maximisée.",
+    q: "Quels sont les 3 leviers légaux pour réduire la contribution OETH ?",
+    r: "Les employeurs peuvent activer trois leviers cumulables : (1) l'embauche et le maintien dans l'emploi de bénéficiaires (RQTH, etc.), (2) la sous-traitance et les achats inclusifs auprès d'Entreprises Adaptées (EA), d'ESAT ou de Travailleurs Indépendants Handicapés (TIH — Art. D5212-22 : 30 % du coût HT main-d'œuvre), et (3) les dépenses déductibles autorisées (diagnostics/travaux d'accessibilité, actions de sensibilisation ou de formation, prestations d'accompagnement).",
   },
   {
-    q: "Quels sont les plafonds légaux de déduction (50 % ou 75 %) ?",
+    q: "Quels sont les plafonds légaux de déduction TIH (50 % ou 75 %) ?",
     r: "Selon l'Article D5212-22, la déduction issue des contrats TIH / EA / ESAT est plafonnée à 50 % du montant total de votre contribution OETH si votre taux d'emploi direct de travailleurs handicapés est inférieur à 3 %, et portée à 75 % dès que ce taux atteint ou dépasse 3 %.",
   },
   {
-    q: "Comment déclarer la mission dans notre DSN annuelle ?",
-    r: "Briser les Frontières vous fournit automatiquement une facture ventilée isolant le coût HT de la main-d'œuvre TIH, le justificatif RQTH à vie de Mounir BYAR et l'attestation de déductibilité OETH formatée pour vos logiciels de paie (DOETH / DSN).",
+    q: "Quand et comment déclarer la mission dans notre DSN annuelle ?",
+    r: "La déclaration annuelle DOETH s'effectue en N+1 dans la DSN d'avril (échéances des 5 ou 15 mai) et porte sur le montant net de contribution après déductions autorisées. Briser les Frontières vous fournit automatiquement la facture ventilée isolant le coût HT main-d'œuvre TIH, le justificatif RQTH à vie de Mounir BYAR et l'attestation de déductibilité formatée pour votre service paie.",
   },
   {
     q: "Les interventions au domicile du salarié en télétravail sont-elles sécurisées URSSAF ?",
@@ -47,9 +47,8 @@ export default function OethPage() {
             <span className="text-[#34D399]">investissement cognitif rentable.</span>
           </h1>
           <p className="text-sm sm:text-base text-slate-300 max-w-3xl leading-relaxed">
-            Avec la fin de l&apos;écrêtement OETH, votre contribution URSSAF / AGEFIPH atteint jusqu&apos;à{" "}
-            <strong className="text-white">7 128 € par unité manquante</strong>. En confiant une mission C.O.M.E.S. à Mounir BYAR (Consultant TIH · RQTH à vie), vous déduisez{" "}
-            <strong className="text-[#E2BA6E]">30 % du montant HT</strong> directement de votre pénalité.
+            Le dispositif transitoire d&apos;écrêtement OETH (2020–2024) a pris fin au <strong className="text-white">1er janvier 2025</strong> et ne s&apos;applique plus depuis la DOETH 2025 (déclarée au printemps 2026 via la DSN d&apos;avril, échéances des 5 ou 15 mai). Calcul désormais <strong className="text-white">sans amortisseur ni lissage</strong> : en confiant une mission C.O.M.E.S. à Mounir BYAR (Consultant TIH · RQTH à vie), vous déduisez{" "}
+            <strong className="text-[#E2BA6E]">30 % du montant HT main-d&apos;œuvre</strong> directement de votre contribution nette en DSN.
           </p>
           <div className="flex flex-wrap gap-3 pt-2">
             <a
@@ -85,30 +84,30 @@ export default function OethPage() {
             <div className="p-7 rounded-2xl bg-white dark:bg-[#0D1B2A] border-2 border-slate-200 dark:border-white/10 space-y-3">
               <span className="text-3xl font-heading font-black text-[#087B53] dark:text-[#E2BA6E]">01</span>
               <h3 className="font-heading font-extrabold text-lg text-slate-900 dark:text-white">
-                Votre assiette OETH (≥ 20 ETP)
+                Calcul sans amortisseur (≥ 20 ETP)
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                Toute entreprise de 20 salariés ou plus doit employer 6 % de travailleurs handicapés, ou verser une contribution calculée sur un coefficient de 400, 500 ou 600 × SMIC horaire par unité manquante.
+                Sans l&apos;écrêtement transitoire (terminé le 1er janvier 2025, effectif dès la DOETH 2025 / DSN d&apos;avril 2026), l&apos;écart au seuil légal de 6 % est facturé au tarif plein (400, 500 ou 600 × SMIC horaire par unité manquante).
               </p>
             </div>
 
             <div className="p-7 rounded-2xl bg-white dark:bg-[#0D1B2A] border-2 border-slate-200 dark:border-white/10 space-y-3">
               <span className="text-3xl font-heading font-black text-[#087B53] dark:text-[#E2BA6E]">02</span>
               <h3 className="font-heading font-extrabold text-lg text-slate-900 dark:text-white">
-                Sous-traitance TIH (Art. D5212-22)
+                Les 3 leviers de réduction légaux
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                En déployant une mission d&apos;ergonomie cognitive C.O.M.E.S. avec Mounir BYAR (Consultant TIH · RQTH à vie), vous déduisez <strong>30 % du prix HT</strong> de la main-d&apos;œuvre.
+                Embauche &amp; maintien RQTH, dépenses déductibles autorisées (formation, sensibilisation, accompagnement) et <strong>sous-traitance TIH / EA / ESAT</strong> (Art. D5212-22 : <strong>30 % du coût HT main-d&apos;œuvre</strong> avec Mounir BYAR).
               </p>
             </div>
 
             <div className="p-7 rounded-2xl bg-white dark:bg-[#0D1B2A] border-2 border-slate-200 dark:border-white/10 space-y-3">
               <span className="text-3xl font-heading font-black text-[#087B53] dark:text-[#E2BA6E]">03</span>
               <h3 className="font-heading font-extrabold text-lg text-slate-900 dark:text-white">
-                Imputation DSN jusqu&apos;à 50 % ou 75 %
+                Déclaration nette en DSN d&apos;avril
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                Votre déduction s&apos;impute jusqu&apos;à 50 % de votre contribution OETH (taux direct &lt; 3 %) ou <strong>75 %</strong> (taux direct ≥ 3 %). Attestation réglementaire livrée prête pour la DSN.
+                Imputation jusqu&apos;à 50 % (taux direct &lt; 3 %) ou <strong>75 %</strong> (taux direct ≥ 3 %) lors de la DSN d&apos;avril N+1 (échéances des <strong>5 ou 15 mai</strong>). Facture ventilée et attestation DSN fournies.
               </p>
             </div>
           </div>

@@ -15,17 +15,26 @@ export const articles: Article[] = [
     readTime: "6 min",
     title: "Fin de l'écrêtement OETH : comment déduire 30 % via un consultant TIH (Art. D5212-22)",
     description:
-      "Depuis la fin définitive du mécanisme d'écrêtement OETH au 1er janvier 2025, la contribution AGEFIPH des entreprises assujetties augmente mécaniquement. Voici comment la convertir en investissement QVCT.",
+      "Le dispositif transitoire d'écrêtement OETH (2020–2024) a pris fin au 1er janvier 2025 et ne s'applique plus depuis la DOETH 2025 (déclarée au printemps 2026 via la DSN d'avril). Voici les 3 leviers concrets pour réduire votre contribution.",
     publishedAt: "2026-04-10T09:00:00Z",
     content: `
-      <h2>Un choc fiscal immédiat pour les entreprises de 20 salariés et plus</h2>
-      <p>Toute entreprise employant 20 salariés ou plus en ETP est soumise à l'Obligation d'Emploi des Travailleurs Handicapés (OETH) à hauteur de 6 % de son effectif. Entre 2020 et 2024, le mécanisme transitoire d'écrêtement amortissait la hausse des contributions versées à l'URSSAF/AGEFIPH. Avec sa disparition définitive au 1er janvier 2025, les déclarations DSN révèlent le coût réel des unités bénéficiaires manquantes : jusqu'à <strong>7 128 € par unité manquante</strong> selon la tranche d'effectif.</p>
+      <h2>Fin de l'écrêtement au 1er janvier 2025 : ce qui change depuis la DOETH 2025 (printemps 2026)</h2>
+      <p>Le dispositif transitoire d'écrêtement de la contribution OETH — qui limitait les hausses d'une année sur l'autre entre 2020 et 2024 — a pris fin au <strong>1er janvier 2025</strong>. Il ne s'applique plus depuis la déclaration DOETH relative à l'année 2025 (effectuée au printemps 2026 dans la <strong>DSN d'avril, échéances des 5 ou 15 mai</strong>).</p>
+      <ul>
+        <li><strong>Calcul sans amortisseur :</strong> les entreprises d'au moins 20 ETP sous le seuil légal de 6 % paient désormais directement sur l'écart réel au taux légal, sans plafonnement ni lissage transitoire (jusqu'à 7 128 € par unité manquante).</li>
+        <li><strong>Hausse notable possible :</strong> les employeurs qui bénéficiaient d'une modulation transitoire constatent une hausse directe de leur contribution URSSAF / AGEFIPH.</li>
+        <li><strong>Déclaration nette en DSN :</strong> la déclaration annuelle effectuée en N+1 dans la DSN d'avril (5 ou 15 mai) porte directement sur le montant net après déductions autorisées.</li>
+      </ul>
       
-      <h2>Le levier légal de l'Article D5212-22 du Code du travail</h2>
-      <p>Le législateur autorise les entreprises à déduire directement de leur contribution OETH annuelle <strong>30 % du coût hors taxes de la main-d'œuvre</strong> facturée par un Travailleur Indépendant Handicapé (TIH), une Entreprise Adaptée (EA) ou un ESAT. Contrairement aux fournitures matérielles, une prestation intellectuelle d'ingénierie cognitive est composée presque intégralement de main-d'œuvre qualifiée, maximisant l'assiette déductible.</p>
+      <h2>Les 3 leviers légaux pour réduire votre contribution OETH</h2>
+      <ul>
+        <li><strong>1. Embauche et maintien dans l'emploi :</strong> recruter des bénéficiaires de l'obligation d'emploi (RQTH, etc.) ou sécuriser durablement le maintien en poste.</li>
+        <li><strong>2. Sous-traitance et achats inclusifs (Art. D5212-22) :</strong> contracter avec des Entreprises Adaptées (EA), des ESAT ou un <strong>Travailleur Indépendant Handicapé (TIH)</strong> pour déduire <strong>30 % du coût HT de la main-d'œuvre</strong> (assiette maximisée sur les prestations intellectuelles d'ingénierie cognitive).</li>
+        <li><strong>3. Dépenses déductibles autorisées :</strong> mobiliser les dépenses réglementaires (diagnostics/travaux d'accessibilité, actions de sensibilisation ou de formation, prestations d'accompagnement).</li>
+      </ul>
       
-      <h2>Plafonds de déduction : 50 % ou 75 % de votre contribution</h2>
-      <p>La déduction liée à la sous-traitance TIH peut effacer jusqu'à <strong>50 %</strong> de votre contribution OETH si votre taux d'emploi direct est inférieur à 3 %, et jusqu'à <strong>75 %</strong> dès lors que ce taux atteint ou dépasse 3 %. Briser les Frontières fournit systématiquement la facture ventilée et l'attestation de déductibilité conforme aux rubriques DSN.</p>
+      <h2>Plafonds de déduction TIH : 50 % ou 75 % de votre contribution</h2>
+      <p>La déduction issue de la sous-traitance TIH peut effacer jusqu'à <strong>50 %</strong> de votre contribution OETH si votre taux d'emploi direct est inférieur à 3 %, et jusqu'à <strong>75 %</strong> dès lors que ce taux atteint ou dépasse 3 %. Briser les Frontières fournit systématiquement la facture ventilée et l'attestation de déductibilité prêtes pour votre DSN d'avril (5 ou 15 mai).</p>
     `,
   },
   {

@@ -356,8 +356,11 @@ export default function SovereigntyCyberneticHero() {
                     {pole.line}
                   </p>
                 </div>
-                <span className="w-10 h-10 rounded-full shrink-0 border-2 border-slate-300 dark:border-white/20 group-hover:bg-[#087B53] group-hover:border-[#087B53] group-hover:text-white flex items-center justify-center font-bold transition-all">
-                  ↗
+                <span className="w-10 h-10 rounded-full shrink-0 border-2 border-slate-300 dark:border-white/20 text-slate-800 dark:text-white group-hover:bg-[#087B53] group-hover:border-[#087B53] group-hover:text-white flex items-center justify-center transition-all">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7" />
+                    <path d="M7 7h10v10" />
+                  </svg>
                 </span>
               </div>
             </Link>
@@ -433,8 +436,12 @@ export default function SovereigntyCyberneticHero() {
               Calculez votre déduction OETH.
             </h2>
           </div>
-          <Link href="/oeth" className="text-xs font-mono font-bold uppercase text-[#087B53] dark:text-[#E2BA6E] hover:underline">
-            Barème &amp; FAQ OETH ↗
+          <Link href="/oeth" className="inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase text-[#087B53] dark:text-[#E2BA6E] hover:underline">
+            <span>Barème &amp; FAQ OETH</span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M7 17 17 7" />
+              <path d="M7 7h10v10" />
+            </svg>
           </Link>
         </div>
         <OethSimulator compact />

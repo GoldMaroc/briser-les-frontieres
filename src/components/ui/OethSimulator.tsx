@@ -251,7 +251,7 @@ export default function OethSimulator({ compact = false }: { compact?: boolean }
       </div>
 
       <div className="px-6 py-3 bg-slate-100/80 dark:bg-white/[0.03] border-t border-slate-200 dark:border-white/10 text-[11px] font-mono text-slate-600 dark:text-slate-400">
-        Simulation indicative basée sur l&apos;Art. D5212-22 du Code du travail (SMIC horaire {SMIC_HORAIRE.toFixed(2).replace(".", ",")} € · fin de l&apos;écrêtement OETH). Facture ventilée &amp; justificatif RQTH fournis pour votre DSN annuelle.
+        Simulation indicative basée sur l&apos;Art. D5212-22 du Code du travail (SMIC horaire {SMIC_HORAIRE.toFixed(2).replace(".", ",")} € · fin de l&apos;écrêtement OETH au 1er janvier 2025, calcul sans amortisseur depuis la DOETH 2025 / DSN d&apos;avril, échéances des 5 ou 15 mai). Facture ventilée &amp; justificatif RQTH fournis pour votre déclaration nette en DSN.
       </div>
     </div>
   );
