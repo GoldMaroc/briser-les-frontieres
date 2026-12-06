@@ -50,7 +50,7 @@ export default async function ArticlePage({ params }: Props) {
               {article.category}
             </span>
             <span className="text-slate-500">Lecture : {article.readTime}</span>
-            <span className="text-slate-500">Par Mounir BYAR (Consultant TIH)</span>
+            <span className="text-slate-500">Par Mounir BYAR (Briser les Frontières)</span>
           </div>
 
           <h1 className="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900 dark:text-white tracking-tight leading-tight">

@@ -13,7 +13,7 @@ export const articles: Article[] = [
     slug: "fin-ecretement-oeth-deduction-tih-article-d5212-22",
     category: "OETH & Fiscalité",
     readTime: "6 min",
-    title: "Fin de l'écrêtement OETH : comment déduire 30 % via un consultant TIH (Art. D5212-22)",
+    title: "Fin de l'écrêtement OETH : comprendre les 3 leviers de réduction pour les entreprises (2025–2027)",
     description:
       "Le dispositif transitoire d'écrêtement OETH (2020–2024) a pris fin au 1er janvier 2025 et ne s'applique plus depuis la DOETH 2025 (déclarée au printemps 2026 via la DSN d'avril). Voici les 3 leviers concrets pour réduire votre contribution.",
     publishedAt: "2026-04-10T09:00:00Z",
@@ -28,13 +28,13 @@ export const articles: Article[] = [
       
       <h2>Les 3 leviers légaux pour réduire votre contribution OETH</h2>
       <ul>
-        <li><strong>1. Embauche et maintien dans l'emploi :</strong> recruter des bénéficiaires de l'obligation d'emploi (RQTH, etc.) ou sécuriser durablement le maintien en poste.</li>
-        <li><strong>2. Sous-traitance et achats inclusifs (Art. D5212-22) :</strong> contracter avec des Entreprises Adaptées (EA), des ESAT ou un <strong>Travailleur Indépendant Handicapé (TIH)</strong> pour déduire <strong>30 % du coût HT de la main-d'œuvre</strong> (assiette maximisée sur les prestations intellectuelles d'ingénierie cognitive).</li>
+        <li><strong>1. Embauche et maintien dans l'emploi :</strong> recruter des bénéficiaires de l'obligation d'emploi ou sécuriser durablement le maintien en poste face aux risques d'épuisement cognitif.</li>
+        <li><strong>2. Sous-traitance et achats inclusifs (Art. D5212-22) :</strong> contracter avec des Entreprises Adaptées (EA), des ESAT ou des prestataires éligibles selon les règles de déductibilité en vigueur (jusqu'à <strong>30 % du coût HT main-d'œuvre</strong>).</li>
         <li><strong>3. Dépenses déductibles autorisées :</strong> mobiliser les dépenses réglementaires (diagnostics/travaux d'accessibilité, actions de sensibilisation ou de formation, prestations d'accompagnement).</li>
       </ul>
       
-      <h2>Plafonds de déduction TIH : 50 % ou 75 % de votre contribution</h2>
-      <p>La déduction issue de la sous-traitance TIH peut effacer jusqu'à <strong>50 %</strong> de votre contribution OETH si votre taux d'emploi direct est inférieur à 3 %, et jusqu'à <strong>75 %</strong> dès lors que ce taux atteint ou dépasse 3 %. Briser les Frontières fournit systématiquement la facture ventilée et l'attestation de déductibilité prêtes pour votre DSN d'avril (5 ou 15 mai).</p>
+      <h2>Plafonds de déduction : 50 % ou 75 % de votre contribution</h2>
+      <p>La déduction issue des contrats du secteur adapté/protégé peut effacer jusqu'à <strong>50 %</strong> de votre contribution OETH si votre taux d'emploi direct est inférieur à 3 %, et jusqu'à <strong>75 %</strong> dès lors que ce taux atteint ou dépasse 3 %. Briser les Frontières intègre l'ensemble de ces enjeux OETH dans le cadrage des entreprises pouvant en bénéficier avant la DSN d'avril (5 ou 15 mai).</p>
     `,
   },
   {

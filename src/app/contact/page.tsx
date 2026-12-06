@@ -92,7 +92,7 @@ export default function ContactPage() {
               </a>
             </div>
             <div className="pt-2 border-t border-slate-200 dark:border-white/10 text-[11px] font-mono text-slate-500">
-              BRISER LES FRONTIÈRES · Mounir BYAR · SIREN 513 852 020 · Consultant TIH (RQTH à vie)
+              BRISER LES FRONTIÈRES · Mounir BYAR · SIREN 513 852 020 · Méthode C.O.M.E.S.® (INPI)
             </div>
           </div>
 
@@ -215,7 +215,7 @@ export default function ContactPage() {
                   <option value="b2b_oeth">Entreprise B2B — Devis C.O.M.E.S. &amp; Déduction OETH (30 %)</option>
                   <option value="b2g_partenariat">Institution B2G — Partenariat / Appel à Projets</option>
                   <option value="individuel_life_reset">Particulier — Protocole Life-Reset &amp; Audit déductible</option>
-                  <option value="kosmos_tih">Kosmos Academy — Rejoindre le réseau TIH</option>
+                  <option value="kosmos_academy">Kosmos Academy — Formation &amp; Certification C.O.M.E.S.</option>
                   <option value="autre">Autre demande</option>
                 </select>
               </div>

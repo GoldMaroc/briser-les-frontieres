@@ -49,13 +49,12 @@ export const metadata: Metadata = {
     template: "%s | Briser les Frontières",
   },
   description:
-    "Ingénierie de la Souveraineté Cognitive par Mounir BYAR (Consultant TIH · RQTH à vie). Méthode C.O.M.E.S. B2B/B2G, prévention RPS, déduction OETH jusqu'à 30 % (Art. D5212-22) et Protocole Life-Reset Individuel.",
+    "Ingénierie de la Souveraineté Cognitive par Mounir BYAR. Méthode C.O.M.E.S.® B2B/B2G, prévention RPS, prise en compte des enjeux OETH pour les entreprises (Art. D5212-22) et Protocole Life-Reset Individuel.",
   keywords: [
     "ingénierie de la souveraineté cognitive",
     "méthode COMES",
     "déduction OETH",
-    "consultant TIH",
-    "RQTH",
+    "DOETH DSN",
     "article D5212-22",
     "prévention RPS",
     "charge cognitive",
@@ -89,7 +88,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Briser les Frontières — L'Ingénierie de la Souveraineté Cognitive",
     description:
-      "Méthode C.O.M.E.S.® · Prévention RPS · Déduction OETH 30 % (TIH) · Protocole Life-Reset.",
+      "Méthode C.O.M.E.S.® · Prévention RPS · Accompagnement OETH Entreprises · Protocole Life-Reset.",
     images: ["/og-briser-les-frontieres.jpg"],
   },
   icons: {
@@ -142,7 +141,7 @@ export default function RootLayout({
               "founder": {
                 "@type": "Person",
                 "name": "Mounir BYAR",
-                "jobTitle": "Consultant TIH en Ingénierie de la Souveraineté Cognitive",
+                "jobTitle": "Fondateur & Consultant en Ingénierie de la Souveraineté Cognitive",
               },
               "description":
                 "Cabinet d'Ingénierie de la Souveraineté Cognitive (B2B, B2G, Particuliers). Méthode C.O.M.E.S., prévention des RPS, déduction OETH 30 % (Art. D5212-22) et Protocole Life-Reset.",

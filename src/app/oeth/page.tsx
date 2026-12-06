@@ -4,9 +4,9 @@ import OethSimulator from "@/components/ui/OethSimulator";
 import ArrowIcon from "@/components/ui/ArrowIcon";
 
 export const metadata: Metadata = {
-  title: "Déduction OETH 30 % & Simulateur en Ligne (Art. D5212-22)",
+  title: "Déduction OETH & Simulateur en Ligne pour Entreprises (Art. D5212-22)",
   description:
-    "Simulez votre déduction OETH en confiant une mission à Mounir BYAR, consultant TIH (RQTH à vie). Jusqu'à 30 % du montant HT déductibles de votre contribution AGEFIPH / URSSAF.",
+    "Simulez votre contribution OETH après la fin de l'écrêtement (1er janvier 2025) et découvrez les leviers légaux mobilisables par les entreprises (maintien en emploi, dépenses déductibles, achats inclusifs jusqu'à 30 % HT).",
 };
 
 const OETH_FAQ = [
@@ -16,15 +16,15 @@ const OETH_FAQ = [
   },
   {
     q: "Quels sont les 3 leviers légaux pour réduire la contribution OETH ?",
-    r: "Les employeurs peuvent activer trois leviers cumulables : (1) l'embauche et le maintien dans l'emploi de bénéficiaires (RQTH, etc.), (2) la sous-traitance et les achats inclusifs auprès d'Entreprises Adaptées (EA), d'ESAT ou de Travailleurs Indépendants Handicapés (TIH — Art. D5212-22 : 30 % du coût HT main-d'œuvre), et (3) les dépenses déductibles autorisées (diagnostics/travaux d'accessibilité, actions de sensibilisation ou de formation, prestations d'accompagnement).",
+    r: "Les employeurs peuvent activer trois leviers cumulables : (1) l'embauche et le maintien dans l'emploi de bénéficiaires (RQTH, etc.), (2) la sous-traitance et les achats inclusifs selon les règles de déductibilité en vigueur (Art. D5212-22 : jusqu'à 30 % du coût HT main-d'œuvre auprès d'Entreprises Adaptées, d'ESAT ou de prestataires éligibles), et (3) les dépenses déductibles autorisées (diagnostics/travaux d'accessibilité, actions de sensibilisation ou de formation, prestations d'accompagnement).",
   },
   {
-    q: "Quels sont les plafonds légaux de déduction TIH (50 % ou 75 %) ?",
-    r: "Selon l'Article D5212-22, la déduction issue des contrats TIH / EA / ESAT est plafonnée à 50 % du montant total de votre contribution OETH si votre taux d'emploi direct de travailleurs handicapés est inférieur à 3 %, et portée à 75 % dès que ce taux atteint ou dépasse 3 %.",
+    q: "Quels sont les plafonds légaux de déduction (50 % ou 75 %) ?",
+    r: "Selon l'Article D5212-22, la déduction issue des contrats éligibles du secteur adapté/protégé est plafonnée à 50 % du montant total de votre contribution OETH si votre taux d'emploi direct de travailleurs handicapés est inférieur à 3 %, et portée à 75 % dès que ce taux atteint ou dépasse 3 %.",
   },
   {
-    q: "Quand et comment déclarer la mission dans notre DSN annuelle ?",
-    r: "La déclaration annuelle DOETH s'effectue en N+1 dans la DSN d'avril (échéances des 5 ou 15 mai) et porte sur le montant net de contribution après déductions autorisées. Briser les Frontières vous fournit automatiquement la facture ventilée isolant le coût HT main-d'œuvre TIH, le justificatif RQTH à vie de Mounir BYAR et l'attestation de déductibilité formatée pour votre service paie.",
+    q: "Quand et comment s'effectue la déclaration nette en DSN ?",
+    r: "La déclaration annuelle DOETH s'effectue en N+1 dans la DSN d'avril (échéances des 5 ou 15 mai) et porte sur le montant net de contribution après déductions autorisées. Briser les Frontières intègre ces enjeux OETH dès le cadrage de votre entreprise afin d'articuler au mieux prévention RPS, maintien dans l'emploi et dispositifs déductibles auxquels vous pouvez prétendre.",
   },
   {
     q: "Les interventions au domicile du salarié en télétravail sont-elles sécurisées URSSAF ?",
@@ -47,8 +47,8 @@ export default function OethPage() {
             <span className="text-[#34D399]">investissement cognitif rentable.</span>
           </h1>
           <p className="text-sm sm:text-base text-slate-300 max-w-3xl leading-relaxed">
-            Le dispositif transitoire d&apos;écrêtement OETH (2020–2024) a pris fin au <strong className="text-white">1er janvier 2025</strong> et ne s&apos;applique plus depuis la DOETH 2025 (déclarée au printemps 2026 via la DSN d&apos;avril, échéances des 5 ou 15 mai). Calcul désormais <strong className="text-white">sans amortisseur ni lissage</strong> : en confiant une mission C.O.M.E.S. à Mounir BYAR (Consultant TIH · RQTH à vie), vous déduisez{" "}
-            <strong className="text-[#E2BA6E]">30 % du montant HT main-d&apos;œuvre</strong> directement de votre contribution nette en DSN.
+            Le dispositif transitoire d&apos;écrêtement OETH (2020–2024) a pris fin au <strong className="text-white">1er janvier 2025</strong> et ne s&apos;applique plus depuis la DOETH 2025 (déclarée au printemps 2026 via la DSN d&apos;avril, échéances des 5 ou 15 mai). Calcul désormais <strong className="text-white">sans amortisseur ni lissage</strong> : Briser les Frontières intègre pleinement ces enjeux OETH dans son accompagnement des entreprises pouvant mobiliser les dispositifs de déduction légaux (maintien en emploi, dépenses déductibles et achats inclusifs jusqu&apos;à{" "}
+            <strong className="text-[#E2BA6E]">30 % du montant HT</strong>).
           </p>
           <div className="flex flex-wrap gap-3 pt-2">
             <a
@@ -97,7 +97,7 @@ export default function OethPage() {
                 Les 3 leviers de réduction légaux
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                Embauche &amp; maintien RQTH, dépenses déductibles autorisées (formation, sensibilisation, accompagnement) et <strong>sous-traitance TIH / EA / ESAT</strong> (Art. D5212-22 : <strong>30 % du coût HT main-d&apos;œuvre</strong> avec Mounir BYAR).
+                Embauche &amp; maintien dans l&apos;emploi, dépenses déductibles autorisées (formation, sensibilisation, accompagnement) et <strong>sous-traitance inclusive (EA / ESAT / prestataires éligibles)</strong> permettant aux entreprises d&apos;activer jusqu&apos;à <strong>30 % de déduction HT</strong> (Art. D5212-22).
               </p>
             </div>
 

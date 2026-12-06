@@ -148,7 +148,7 @@ const DRUM_PROMPTS = [
     tag: "B2B · DAF",
     metric: "−30 %",
     title: "Déduits directement de votre contribution OETH",
-    sub: "Consultant TIH (Art. D5212-22) · Déclaration nette en DSN d'avril (5 ou 15 mai).",
+    sub: "Prise en compte des leviers OETH pour les entreprises éligibles · Déclaration nette en DSN d'avril (5 ou 15 mai).",
     href: "/oeth",
   },
   {

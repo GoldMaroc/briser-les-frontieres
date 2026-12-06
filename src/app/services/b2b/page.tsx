@@ -225,7 +225,7 @@ export default function ServicesB2BPage() {
               <span className="text-[11px] font-mono uppercase font-bold text-amber-800 dark:text-[#E2BA6E]">Mission Handicap &amp; RSE</span>
               <h3 className="font-heading font-extrabold text-xl text-slate-900 dark:text-white">Achats inclusifs &amp; SROI (DPEF)</h3>
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                Recours à une prestation intellectuelle de haut niveau portée par un Travailleur Indépendant Handicapé (TIH), valorisable directement dans votre Déclaration de Performance Extra-Financière.
+                Intégration des enjeux OETH, maintien dans l&apos;emploi et prévention des RPS directement valorisables dans votre DUERP et votre Déclaration de Performance Extra-Financière (CSRD).
               </p>
             </div>
           </div>

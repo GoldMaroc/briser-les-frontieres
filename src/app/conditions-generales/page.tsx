@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Mentions Légales & Conditions Générales — Briser les Frontières",
   description:
-    "Mentions légales, SIREN 513 852 020, statut TIH (Art. D5212-22), propriété intellectuelle INPI C.O.M.E.S. et conditions générales de prestation.",
+    "Mentions légales, SIREN 513 852 020, propriété intellectuelle INPI C.O.M.E.S.® et conditions générales de prestation.",
 };
 
 export default function ConditionsGenerales() {
@@ -30,7 +30,7 @@ export default function ConditionsGenerales() {
             <li><strong>Siège social :</strong> 1 Rue Charles Marq, 51100 Reims, France</li>
             <li><strong>Téléphone :</strong> 06 15 17 77 02</li>
             <li><strong>Email :</strong> contact@briserlesfrontieres.fr</li>
-            <li><strong>Statut spécifique :</strong> Consultant Travailleur Indépendant Handicapé (TIH · RQTH à vie — Art. D5212-22 du Code du travail).</li>
+            <li><strong>Activité :</strong> Conseil en ingénierie cognitive, neuro-ergonomie, prévention des RPS et accompagnement organisationnel (Méthode C.O.M.E.S.® déposée INPI).</li>
           </ul>
         </section>
 
@@ -48,7 +48,7 @@ export default function ConditionsGenerales() {
             3. Prestations B2B / OETH &amp; Sécurité URSSAF
           </h2>
           <p>
-            Les missions réalisées pour les entreprises assujetties à l&apos;OETH donnent lieu à l&apos;émission de factures ventilées isolant la part main-d&apos;œuvre HT et d&apos;une attestation de déductibilité conforme à l&apos;Article D5212-22 du Code du travail. Les interventions ergonomiques au domicile des télétravailleurs s&apos;inscrivent dans le cadre légal de l&apos;Article L1222-9 du Code du travail ou du CESU préfinancé.
+            Les missions réalisées pour les entreprises tiennent compte des enjeux réglementaires liés à l&apos;OETH (et des dispositifs de déduction auxquels les entreprises peuvent prétendre selon leur situation). Les interventions ergonomiques au domicile des télétravailleurs s&apos;inscrivent dans le cadre légal de l&apos;Article L1222-9 du Code du travail ou du CESU préfinancé.
           </p>
         </section>
 

@@ -16,7 +16,7 @@ export const testimonials: Testimonial[] = [
     name: "Claire V.",
     role: "DRH — ETI Industrielle (420 salariés)",
     category: "b2b",
-    text: "Nos managers en télétravail hybride accumulaient les arrêts de longue durée. Le déploiement de la méthode C.O.M.E.S. sur deux équipes pilotes a fait chuter la surcharge ressentie dès le deuxième mois. Et grâce au statut TIH de Mounir BYAR, nous avons déduit 30 % de la mission de notre contribution OETH.",
+    text: "Nos managers en télétravail hybride accumulaient les arrêts de longue durée. Le déploiement de la méthode C.O.M.E.S. sur deux équipes pilotes a fait chuter la surcharge ressentie dès le deuxième mois, tout en sécurisant notre maintien en emploi et notre feuille de route OETH.",
     rating: 5,
     score: 94,
     period: "Niveau 2 — Exosquelette Logistique",

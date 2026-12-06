@@ -47,7 +47,7 @@ export default function OethSimulator({ compact = false }: { compact?: boolean }
     const plafondTaux = tauxDirect >= 3 ? 0.75 : 0.5;
     const plafondDeduction = contributionBrute * plafondTaux;
 
-    // Déduction = 30% du coût de main-d'œuvre HT TIH (prestation intellectuelle = 100% main-d'œuvre)
+    // Déduction = 30% du coût de main-d'œuvre HT éligible (sous-traitance inclusive / dispositifs OETH)
     const deductionTheorique = safeMontant * 0.3;
     const deductionEffective = assujetti ? Math.min(deductionTheorique, plafondDeduction) : 0;
 
@@ -85,7 +85,7 @@ export default function OethSimulator({ compact = false }: { compact?: boolean }
               Calculez votre déduction OETH
             </h3>
             <p className="text-xs text-slate-600 dark:text-slate-300 mt-1 font-sans">
-              Déduisez <strong>30 % du montant HT</strong> de nos missions TIH directement de votre contribution URSSAF / AGEFIPH.
+              Estimez jusqu&apos;à <strong>30 % de déduction HT</strong> mobilisable pour les entreprises éligibles sur leur contribution URSSAF / AGEFIPH.
             </p>
           </div>
 
@@ -222,7 +222,7 @@ export default function OethSimulator({ compact = false }: { compact?: boolean }
 
                 <div className="p-3.5 rounded-xl bg-white dark:bg-[#0D1B2A] border border-slate-200 dark:border-white/10">
                   <span className="text-[10.5px] font-mono uppercase text-slate-500 dark:text-slate-400 block">
-                    Plafond déductible TIH
+                    Plafond déductible OETH
                   </span>
                   <strong className="text-base font-heading font-extrabold text-[#087B53] dark:text-[#34D399] mt-0.5 block">
                     {formatEuros(result.plafondDeduction)}
@@ -251,7 +251,7 @@ export default function OethSimulator({ compact = false }: { compact?: boolean }
       </div>
 
       <div className="px-6 py-3 bg-slate-100/80 dark:bg-white/[0.03] border-t border-slate-200 dark:border-white/10 text-[11px] font-mono text-slate-600 dark:text-slate-400">
-        Simulation indicative basée sur l&apos;Art. D5212-22 du Code du travail (SMIC horaire {SMIC_HORAIRE.toFixed(2).replace(".", ",")} € · fin de l&apos;écrêtement OETH au 1er janvier 2025, calcul sans amortisseur depuis la DOETH 2025 / DSN d&apos;avril, échéances des 5 ou 15 mai). Facture ventilée &amp; justificatif RQTH fournis pour votre déclaration nette en DSN.
+        Simulation indicative basée sur les règles OETH en vigueur (SMIC horaire {SMIC_HORAIRE.toFixed(2).replace(".", ",")} € · fin de l&apos;écrêtement OETH au 1er janvier 2025, calcul sans amortisseur depuis la DOETH 2025 / DSN d&apos;avril, échéances des 5 ou 15 mai). Briser les Frontières intègre ces leviers OETH dans le cadrage des entreprises éligibles.
       </div>
     </div>
   );

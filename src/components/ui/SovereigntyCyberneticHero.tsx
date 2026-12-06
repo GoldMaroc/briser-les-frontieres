@@ -25,7 +25,7 @@ const HERO_SLIDES = [
     src: "/images/blf-b2b-strategy.jpg",
     tag: "Entreprises & OETH",
     title: "Prévention RPS. Levier OETH 30 %.",
-    sub: "Consultant TIH (RQTH à vie) · Art. D5212-22 & L1222-9.",
+    sub: "Méthode C.O.M.E.S.® · Prise en compte OETH & télétravail Art. L1222-9.",
   },
   {
     src: "/images/blf-sanctuary-light.jpg",
@@ -36,9 +36,9 @@ const HERO_SLIDES = [
 ];
 
 const TRUST_SIGNALS = [
-  { label: "Consultant TIH", detail: "RQTH à vie · Art. D5212-22" },
-  { label: "Déduction OETH 30 %", detail: "Déclaration nette DSN d'avril" },
   { label: "Méthode C.O.M.E.S.®", detail: "Propriété intellectuelle INPI" },
+  { label: "Prise en compte OETH", detail: "Optimisation DOETH & DSN d'avril" },
+  { label: "Télétravail & RPS", detail: "Conformité Art. L1222-9 & DUERP" },
   { label: "Audit 100 % déduit", detail: "En cas de poursuite C.O.M.E.S." },
 ];
 
@@ -570,7 +570,7 @@ export default function SovereigntyCyberneticHero() {
 
           <div className="lg:col-span-8 space-y-6">
             <span className="font-heading text-xs uppercase tracking-[0.18em] text-[#E2BA6E] font-bold">
-              Mounir BYAR · Fondateur &amp; Consultant TIH
+              Mounir BYAR · Fondateur &amp; Consultant en Ingénierie Cognitive
             </span>
             <h2 className="font-heading font-extrabold text-2xl sm:text-4xl leading-tight">
               20 ans d&apos;ingénierie. 15 000+ foyers audités. Cap sur 2027.

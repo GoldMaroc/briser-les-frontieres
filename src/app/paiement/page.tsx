@@ -29,7 +29,7 @@ export default function PaiementPage() {
             <span className="text-xs font-mono font-bold text-[#087B53] dark:text-[#34D399] uppercase">B2B · Entreprises</span>
             <h2 className="font-heading font-extrabold text-lg text-slate-900 dark:text-white">Facture &amp; Attestation OETH</h2>
             <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-              Virement bancaire sur devis / bon de commande, accompagné de la facture ventilée main-d&apos;œuvre TIH et de l&apos;attestation DSN pour la déduction OETH de 30 % (Art. D5212-22).
+              Virement bancaire sur devis / bon de commande, avec cadrage intégrant les dispositifs OETH et dépenses déductibles auxquels votre entreprise peut prétendre en DSN d&apos;avril.
             </p>
           </div>
 

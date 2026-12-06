@@ -76,7 +76,7 @@ export default function Footer() {
 
             <div className="flex flex-wrap gap-2 pt-1">
               <span className="text-[10px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#087B53]/25 border border-[#34D399]/30 text-[#34D399] font-semibold">
-                Consultant TIH · RQTH à vie
+                Méthode C.O.M.E.S.® · INPI
               </span>
               <span className="text-[10px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/5 border border-white/15 text-slate-300">
                 SIREN 513 852 020
@@ -187,7 +187,7 @@ export default function Footer() {
         {/* Bas de page légal */}
         <div className="mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] font-mono text-slate-400">
           <div>
-            © {new Date().getFullYear()} Briser les Frontières (Mounir BYAR) — SIREN 513 852 020 · Consultant TIH · Tous droits réservés.
+            © {new Date().getFullYear()} Briser les Frontières (Mounir BYAR) — SIREN 513 852 020 · Méthode C.O.M.E.S.® INPI · Tous droits réservés.
           </div>
           <div className="flex flex-wrap items-center gap-5">
             <Link href="/conditions-generales" className="hover:text-white transition-colors">

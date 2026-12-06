@@ -4,9 +4,9 @@ import Link from "next/link";
 import ArrowIcon from "@/components/ui/ArrowIcon";
 
 export const metadata: Metadata = {
-  title: "À propos — Mounir BYAR, Consultant TIH & Fondateur de Briser les Frontières",
+  title: "À propos — Mounir BYAR, Fondateur de Briser les Frontières",
   description:
-    "Découvrez le parcours de Mounir BYAR : 20+ ans d'ingénierie, 15 000+ foyers audités, statut Travailleur Indépendant Handicapé (TIH · RQTH à vie), créateur de la méthode C.O.M.E.S. et de la Kosmos Academy.",
+    "Découvrez le parcours de Mounir BYAR : 20+ ans d'ingénierie, 15 000+ foyers audités, créateur de la méthode C.O.M.E.S.® (INPI) et de la Kosmos Academy.",
 };
 
 const TIMELINE = [
@@ -26,14 +26,14 @@ const TIMELINE = [
     desc: "Confrontation des observations de terrain aux sciences cognitives (Sweller, Kaplan ART, Zeigarnik, Baddeley, SAR). Dépôt de la propriété intellectuelle à l'INPI et tests itératifs en conditions réelles.",
   },
   {
-    period: "Statut TIH · RQTH à vie",
-    title: "Double Levier Cognitif & Fiscal (Art. D5212-22)",
-    desc: "En tant que Travailleur Indépendant Handicapé (RQTH à vie · SIREN 513 852 020), Mounir BYAR permet aux entreprises assujetties à l'OETH de déduire 30 % du montant HT de la mission de leur contribution AGEFIPH.",
+    period: "Ingénierie OETH & RPS",
+    title: "Prise en Compte des Enjeux OETH Entreprises",
+    desc: "Briser les Frontières intègre pleinement les obligations OETH / DOETH (fin d'écrêtement depuis le 1er janvier 2025) dans le cadrage des entreprises pouvant mobiliser les leviers de déduction légaux (maintien en poste, dépenses déductibles et achats inclusifs).",
   },
   {
     period: "Déploiement National",
-    title: "Kosmos Academy & Réseau d'Ingénieurs TIH",
-    desc: "Standardisation des Standard Operating Procedures (SOP), formation de cohortes d'Ingénieurs de la Souveraineté certifiés TIH et déploiement B2B / B2G sur l'ensemble du territoire.",
+    title: "Kosmos Academy & Réseau d'Ingénieurs Certifiés",
+    desc: "Standardisation des Standard Operating Procedures (SOP), formation de cohortes d'Ingénieurs de la Souveraineté certifiés C.O.M.E.S.® et déploiement B2B / B2G sur l'ensemble du territoire.",
   },
 ];
 
@@ -60,7 +60,7 @@ export default function AProposPage() {
               <div className="p-4 bg-[#0A1128] border-t border-white/15 text-white">
                 <div className="font-heading font-extrabold text-sm">Mounir BYAR</div>
                 <div className="text-[11px] font-mono text-[#34D399]">
-                  Consultant TIH · RQTH à vie · Reims (51)
+                  Fondateur · Méthode C.O.M.E.S.® · Reims (51)
                 </div>
               </div>
             </div>
@@ -72,7 +72,7 @@ export default function AProposPage() {
                 Fondateur de Briser les Frontières
               </span>
               <span className="inline-flex px-3 py-1 rounded-full bg-amber-500/10 border border-amber-600/30 text-amber-800 dark:text-[#E2BA6E] font-mono text-[11px] font-bold uppercase tracking-wider">
-                SIREN 513 852 020 · Consultant TIH
+                SIREN 513 852 020 · Méthode INPI
               </span>
             </div>
 
@@ -190,9 +190,9 @@ export default function AProposPage() {
               </p>
             </div>
             <div className="p-7 rounded-2xl bg-white dark:bg-[#0D1B2A] border-2 border-slate-200 dark:border-white/10 space-y-2.5">
-              <h3 className="font-heading font-extrabold text-lg text-slate-900 dark:text-white">Inclusion Économique Active</h3>
+              <h3 className="font-heading font-extrabold text-lg text-slate-900 dark:text-white">Transmission &amp; Excellence</h3>
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                Le statut TIH et le projet Kosmos Academy démontrent que le handicap est compatible avec le conseil stratégique à très haute valeur ajoutée.
+                Le projet Kosmos Academy vise à former et certifier des consultants à la méthode C.O.M.E.S.® pour accompagner les organisations à grande échelle.
               </p>
             </div>
           </div>

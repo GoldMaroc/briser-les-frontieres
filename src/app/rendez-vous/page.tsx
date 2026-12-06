@@ -32,7 +32,7 @@ export default function RendezVousPage() {
             <span>•</span>
             <span>📍 1 Rue Charles Marq, 51100 Reims</span>
             <span>•</span>
-            <span className="text-[#087B53] dark:text-[#34D399] font-bold">✓ Consultant TIH · RQTH à vie</span>
+            <span className="text-[#087B53] dark:text-[#34D399] font-bold">✓ Méthode C.O.M.E.S.® · INPI</span>
           </div>
         </div>
 
