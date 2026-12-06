@@ -8,19 +8,22 @@ import { SITE_CONFIG } from "@/lib/siteConfig";
 
 const NATIONAL_FIGURES = [
   {
-    value: "4,3 % à 5,1 %",
-    label: "Absentéisme dans le secteur privé en France (~64 % des journées liées aux arrêts longs).",
-    source: "Malakoff Humanis / WTW",
+    value: "53 %",
+    label:
+      "des managers ont eu au moins un arrêt maladie en 2025 — et 63,8 % des journées d'absence viennent de seulement 9,4 % d'arrêts longs (> 60 jours).",
+    source: "Malakoff Humanis, Étude Absentéisme 2026",
   },
   {
-    value: "37,8 %",
-    label: "Part des troubles psychologiques dans les arrêts > 30 jours (> 44 % chez les cadres).",
-    source: "Malakoff Humanis",
+    value: "47 s",
+    label:
+      "Durée moyenne d'attention continue sur un écran avant bascule (vs 2 min 30 en 2004). En France, 73 % des cadres sont interrompus par des tâches imprévues.",
+    source: "Pr Gloria Mark (UC Irvine) ; DARES",
   },
   {
-    value: "23 min 15 s",
-    label: "Temps moyen pour retrouver sa concentration après une interruption.",
-    source: "Pr Gloria Mark, UC Irvine",
+    value: "65 %",
+    label:
+      "des salariés cachent ou minimisent leur surcharge psychologique au travail — alors que les troubles psy sont la 1re cause d'arrêts > 30 jours (37,8 % ; > 44 % chez les cadres).",
+    source: "Empreinte Humaine / Ipsos BVA (déc. 2026) ; Malakoff Humanis (2026)",
   },
 ];
 
