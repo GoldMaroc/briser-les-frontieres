@@ -6,7 +6,6 @@ import ArrowIcon from "@/components/ui/ArrowIcon";
 import {
   SMIC_HORAIRE_BRUT,
   SMIC_DATE_VIGUEUR,
-  OETH_ELIGIBILITY_STATEMENT,
   formatEuros,
 } from "@/lib/siteConfig";
 
@@ -81,7 +80,7 @@ export default function OethSimulator({ compact = false }: { compact?: boolean }
               Calculez votre déduction OETH
             </h3>
             <p className="text-xs text-slate-600 dark:text-slate-300 mt-1 font-sans">
-              {OETH_ELIGIBILITY_STATEMENT} (Base de calcul : SMIC horaire brut {SMIC_HORAIRE_BRUT.toFixed(2).replace(".", ",")} € au {SMIC_DATE_VIGUEUR}).
+              Estimez votre déduction de 30 % du coût de main-d&apos;œuvre HT (base SMIC horaire brut {SMIC_HORAIRE_BRUT.toFixed(2).replace(".", ",")} € au {SMIC_DATE_VIGUEUR}).
             </p>
           </div>
 
@@ -230,17 +229,11 @@ export default function OethSimulator({ compact = false }: { compact?: boolean }
 
           <div className="pt-2 flex flex-col sm:flex-row gap-3">
             <Link
-              href="/rendez-vous"
+              href="/#contact"
               className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-slate-900 hover:bg-[#087B53] dark:bg-[#E2BA6E] dark:hover:bg-[#F3D28A] text-white dark:text-[#0A1128] text-xs font-heading font-bold uppercase tracking-wider transition-all shadow-sm"
             >
-              <span>Obtenir un chiffrage officiel</span>
+              <span>Échange de cadrage gratuit (15 min)</span>
               <ArrowIcon className="w-3.5 h-3.5" />
-            </Link>
-            <Link
-              href="/contact"
-              className="inline-flex items-center justify-center px-5 py-3 rounded-xl border-2 border-slate-300 dark:border-white/20 hover:border-[#087B53] text-slate-800 dark:text-white text-xs font-heading font-bold uppercase tracking-wider transition-colors"
-            >
-              Attestation DSN
             </Link>
           </div>
         </div>

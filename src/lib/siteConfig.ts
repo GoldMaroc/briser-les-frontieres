@@ -1,9 +1,13 @@
+// TODO : vérifier le SMIC horaire brut officiel sur urssaf.fr avant mise en production
+export const SMIC_HORAIRE_BRUT = 12.51;
+export const SMIC_MENSUEL_BRUT = 1897.35;
+export const SMIC_DATE_VIGUEUR = "1er décembre 2026";
+
 /**
  * Configuration centrale de Briser les Frontières.
  * Modifier ces constantes met automatiquement à jour l'ensemble du site,
  * du simulateur OETH et des mentions légales.
  */
-
 export const SITE_CONFIG = {
   brand: "Briser les Frontières",
   founder: "Mounir Byar",
@@ -15,20 +19,10 @@ export const SITE_CONFIG = {
   email: "contact@briserlesfrontieres.fr",
   url: "https://briserlesfrontieres.fr",
   brochurePdfPath: "/downloads/Briser-les-Frontieres-Brochure-2026-2027.pdf",
-  trifoldPdfPath: "/downloads/Briser-les-Frontieres-Plaquette-3-Volets-2026-2027.pdf",
 } as const;
 
 /**
- * SMIC horaire brut officiel en vigueur (France métropolitaine).
- * Base au 1er décembre 2026 : 12,51 € / h (soit 1 897,35 € mensuel brut pour 151,67 h).
- * Tous les barèmes OETH (400×, 500×, 600×, 1 500×) sont recalculés dynamiquement à partir de cette constante.
- */
-export const SMIC_HORAIRE_BRUT = 12.51;
-export const SMIC_MENSUEL_BRUT = 1897.35;
-export const SMIC_DATE_VIGUEUR = "1er décembre 2026";
-
-/**
- * Barème légal OETH en vigueur (Code du travail, art. D5212-20 et D5212-21 — réforme OETH applicable depuis le 1er janvier 2020).
+ * Barème légal OETH en vigueur (Code du travail, art. D5212-20 et D5212-21).
  */
 export const OETH_BRACKETS = [
   {
@@ -58,7 +52,7 @@ export const OETH_BRACKETS = [
 ] as const;
 
 /**
- * Formulation financière neutre, exacte et non stigmatisante à utiliser dans les blocs OETH / DAF.
+ * Formulation financière neutre, exacte et non stigmatisante (blocs OETH / DAF).
  */
 export const OETH_ELIGIBILITY_STATEMENT =
   "Éligibilité OETH (art. D5212-22 du Code du travail) : les prestations intellectuelles de Briser les Frontières ouvrent droit, pour les entreprises assujetties (≥ 20 ETP), à une déduction égale à 30 % du coût de main-d'œuvre HT (plafonnée à 50 % de la contribution brute si le taux d'emploi direct est < 3 %, ou 75 % s'il est ≥ 3 %). Facture ventilée (part main-d'œuvre) et attestation annuelle fournies pour votre DSN d'avril.";

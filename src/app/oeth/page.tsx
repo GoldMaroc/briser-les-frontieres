@@ -23,8 +23,8 @@ const OETH_FAQ = [
     r: "Le dispositif transitoire d'écrêtement (qui limitait les hausses d'une année sur l'autre entre 2020 et 2024) a pris fin au 1er janvier 2025. Il ne s'applique plus depuis la déclaration DOETH relative à l'année 2025 (déclarée en DSN d'avril, échéances des 5 ou 15 mai). Les entreprises d'au moins 20 ETP sous le seuil légal de 6 % paient désormais une contribution calculée directement sur l'écart au taux légal, sans amortisseur.",
   },
   {
-    q: "Comment fonctionne la déduction de 30 % HT sur les prestations Briser les Frontières ?",
-    r: OETH_ELIGIBILITY_STATEMENT,
+    q: "Comment fonctionne concrètement la déduction de 30 % HT en comptabilité et en DSN ?",
+    r: "À l'issue de la mission, vous recevez une facture ventilée isolant la part main-d'œuvre HT ainsi qu'une attestation annuelle récapitulative. Votre service paie ou cabinet comptable reporte simplement 30 % de ce montant dans la DSN d'avril N+1 (échéances des 5 ou 15 mai), dans la limite du plafond légal applicable à votre taux d'emploi direct.",
   },
   {
     q: "Quels sont les plafonds légaux de déduction (50 % ou 75 %) ?",
@@ -71,7 +71,7 @@ export default function OethPage() {
               <ArrowIcon className="w-3.5 h-3.5" />
             </a>
             <Link
-              href="/rendez-vous"
+              href="/#contact"
               className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-white/25 hover:bg-white/10 text-white text-xs font-heading font-bold uppercase tracking-wider"
             >
               <span>Réserver un échange de cadrage gratuit (15 min)</span>
