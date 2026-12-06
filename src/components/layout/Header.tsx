@@ -9,12 +9,11 @@ import ArrowIcon from "@/components/ui/ArrowIcon";
 import ThemeToggle from "@/components/ui/ThemeToggle";
 
 const navSteps = [
-  { href: "/methode", label: "La Méthode" },
-  { href: "/services/b2b", label: "Entreprises" },
-  { href: "/services/b2g", label: "Institutions" },
-  { href: "/oeth", label: "Déduction OETH" },
-  { href: "/particuliers", label: "Particuliers" },
-  { href: "/a-propos", label: "À propos" },
+  { href: "/#constat", label: "Le Constat" },
+  { href: "/#pilote", label: "Intervention Pilote" },
+  { href: "/#methode", label: "Méthode C.O.M.E.S." },
+  { href: "/oeth", label: "Éligibilité OETH" },
+  { href: "/contact", label: "Contact" },
 ];
 
 export default function Header() {
@@ -50,8 +49,8 @@ export default function Header() {
               BRISER LES FRONTIÈRES
             </span>
             <span className="text-[8.5px] sm:text-[10px] font-mono tracking-[0.08em] sm:tracking-[0.14em] uppercase text-[#087B53] dark:text-[#E2BA6E] font-bold leading-none mt-1 sm:mt-1.5">
-              <span className="sm:hidden">Souveraineté Cognitive</span>
-              <span className="hidden sm:inline">Ingénierie de la Souveraineté Cognitive</span>
+              <span className="sm:hidden">Prévention RPS &amp; Organisation</span>
+              <span className="hidden sm:inline">Organisation Opérationnelle &amp; Prévention RPS</span>
             </span>
           </div>
         </Link>

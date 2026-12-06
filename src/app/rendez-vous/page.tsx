@@ -1,10 +1,11 @@
 import { Metadata } from "next";
 import AgendaDoctolib from "@/components/ui/AgendaDoctolib";
+import { SITE_CONFIG } from "@/lib/siteConfig";
 
 export const metadata: Metadata = {
-  title: "Prendre Rendez-vous — Audit & Cadrage | Briser les Frontières",
+  title: "Prendre Rendez-vous — Échange de cadrage gratuit (15 min)",
   description:
-    "Réservez votre audit ou cadrage stratégique B2B/OETH, B2G ou Individuel Life-Reset avec Mounir BYAR. L'audit initial est payant et intégralement déduit si vous poursuivez avec la méthode C.O.M.E.S.",
+    "Réservez un échange de cadrage gratuit de 15 minutes avec Mounir Byar pour évaluer la pertinence d'une Intervention Pilote / Diagnostic Express pour votre PME (20 à 150 salariés).",
 };
 
 export default function RendezVousPage() {
@@ -15,22 +16,24 @@ export default function RendezVousPage() {
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#087B53]/10 border border-[#087B53]/30 text-[#087B53] dark:text-[#34D399]">
             <span className="w-1.5 h-1.5 rounded-full bg-[#087B53] dark:bg-[#34D399]" />
             <span className="font-mono text-[11px] font-bold uppercase tracking-[0.18em]">
-              AUDIT PAYANT · 100 % DÉDUIT SI POURSUITE C.O.M.E.S.
+              ÉCHANGE DE CADRAGE GRATUIT · 15 MINUTES · SANS ENGAGEMENT
             </span>
           </div>
 
           <h1 className="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900 dark:text-white tracking-tight">
-            Planifiez votre Audit avec Mounir BYAR
+            Planifiez votre échange de cadrage avec {SITE_CONFIG.founder}
           </h1>
 
           <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-2xl mx-auto leading-relaxed">
-            Sélectionnez votre profil : <strong>Entreprise B2B / OETH</strong>, <strong>Institution publique B2G</strong> ou <strong>Particulier Life-Reset</strong>. Le montant de l&apos;audit initial est <strong>intégralement déduit</strong> si vous poursuivez avec la méthode <strong>C.O.M.E.S.</strong>
+            Un échange direct de <strong>15 minutes</strong> (téléphone ou visioconférence) destiné aux dirigeants, DRH, DAF et responsables d&apos;exploitation pour vérifier si une <strong>Intervention Pilote / Diagnostic Express</strong> répond à vos priorités opérationnelles.
           </p>
 
           <div className="pt-1 flex flex-wrap justify-center items-center gap-3 text-[11px] font-mono text-slate-600 dark:text-slate-400">
-            <span>📞 Ligne directe : <strong className="text-slate-900 dark:text-white">06 15 17 77 02</strong></span>
+            <span>
+              Ligne directe : <strong className="text-slate-900 dark:text-white">{SITE_CONFIG.phoneDisplay}</strong>
+            </span>
             <span>•</span>
-            <span>📍 1 Rue Charles Marq, 51100 Reims</span>
+            <span>{SITE_CONFIG.address}</span>
             <span>•</span>
             <span className="text-[#087B53] dark:text-[#34D399] font-bold">✓ Méthode propriétaire C.O.M.E.S.</span>
           </div>

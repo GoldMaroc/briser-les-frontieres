@@ -1,596 +1,481 @@
 "use client";
 
-import React, { useRef, useState, useEffect } from "react";
+import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
-import {
-  SplitArrowButton,
-  MaskedWordReveal,
-  PromptDrum3D,
-} from "@/components/ui/KineticPrimitives";
-import ShowcaseStage from "@/components/ui/ShowcaseStage";
-import OethSimulator from "@/components/ui/OethSimulator";
 import AgendaDoctolib from "@/components/ui/AgendaDoctolib";
-import { testimonials } from "@/lib/testimonials";
-
-const HERO_SLIDES = [
-  {
-    src: "/images/blf-hero-studio.jpg",
-    tag: "Ingénierie Cognitive",
-    title: "Libérez le potentiel cognitif.",
-    sub: "Méthode propriétaire C.O.M.E.S. · Prévention RPS & DUERP · Enjeux OETH.",
-  },
-  {
-    src: "/images/blf-b2b-strategy.jpg",
-    tag: "Entreprises & OETH",
-    title: "Prévention RPS. Conformité DUERP & OETH.",
-    sub: "Méthode propriétaire C.O.M.E.S. · Prise en compte OETH & télétravail Art. L1222-9.",
-  },
-  {
-    src: "/images/blf-sanctuary-light.jpg",
-    tag: "Accompagnement Individuel",
-    title: "Clarté mentale. Autonomie durable.",
-    sub: "Protocole Life-Reset 8 Piliers · Audit déduit si poursuite C.O.M.E.S.",
-  },
-];
+import ArrowIcon from "@/components/ui/ArrowIcon";
+import {
+  SITE_CONFIG,
+  SMIC_HORAIRE_BRUT,
+  SMIC_DATE_VIGUEUR,
+  OETH_BRACKETS,
+  OETH_ELIGIBILITY_STATEMENT,
+  formatEuros,
+} from "@/lib/siteConfig";
 
 const TRUST_SIGNALS = [
-  { label: "Méthode propriétaire C.O.M.E.S.", detail: "Ingénierie organisationnelle en 5 piliers" },
-  { label: "Prise en compte OETH", detail: "Cadre DOETH post-écrêtement & DSN d'avril" },
-  { label: "Télétravail & RPS", detail: "Conformité Art. L1222-9 & DUERP" },
-  { label: "Audit 100 % déduit", detail: "En cas de poursuite C.O.M.E.S." },
+  { label: "Prévention RPS & DUERP", detail: "Conformité Art. L4121-1 à L4121-3" },
+  { label: "Organisation & Télétravail", detail: "Suivi de la charge · Art. L1222-9" },
+  { label: "Éligibilité OETH (30 % HT)", detail: "Art. D5212-22 · Attestation DSN fournie" },
+  { label: "Grille Score 24", detail: "Diagnostic objectif · Livrable sous 48 h" },
 ];
 
-const THREE_POLES = [
+const NATIONAL_FIGURES = [
   {
-    tag: "B2B · DUERP & OETH",
-    title: "Entreprises & ETI",
-    line: "Niveaux 1, 2 & 3 · Prévention burn-out, DUERP et enjeux OETH.",
-    img: "/images/blf-b2b-strategy.jpg",
-    href: "/services/b2b",
+    value: "4,3 % à 5,1 %",
+    label:
+      "Taux d'absentéisme dans le secteur privé en France. Les arrêts longs concentrent près des deux tiers (~64 %) des journées perdues.",
+    source: "Sources : Baromètres Malakoff Humanis & WTW",
   },
   {
-    tag: "B2G · COHORTES",
-    title: "Institutions Publiques",
-    line: "France Travail, RSA, Missions Locales · Freins périphériques.",
-    img: "/images/blf-cognitive-precision.jpg",
-    href: "/services/b2g",
+    value: "37,8 %",
+    label:
+      "Part des troubles psychologiques dans les arrêts de plus de 30 jours (1re cause devant les TMS) — et plus de 44 % chez les cadres et managers.",
+    source: "Source : Baromètre Absentéisme Malakoff Humanis",
   },
   {
-    tag: "PARTICULIERS · 8 PILIERS",
-    title: "Protocole Life-Reset",
-    line: "Accompagnement individuel · Audit payant déduit si poursuite C.O.M.E.S.",
-    img: "/images/blf-sanctuary-light.jpg",
-    href: "/particuliers",
+    value: "23 min 15 s",
+    label:
+      "Temps moyen nécessaire à un collaborateur pour retrouver sa pleine concentration après une interruption sur une tâche complexe.",
+    source: "Source : Pr Gloria Mark, UC Irvine (études terrain)",
   },
 ];
 
-const OFFER_MATRIX = [
+const COMPARISON_ROWS = [
   {
-    badge: "B2B · Niveau 1",
-    title: "Audit & Quick Wins",
-    duration: "1 mois (Piliers C & O)",
-    price: "1 500 – 3 500 € HT",
-    net: "Net OETH : 1 050 – 2 450 €",
-    desc: "Cartographie cognitive sous 72 h, clôture Zeigarnik et restructuration du poste.",
-    href: "/services/b2b",
-    highlight: false,
+    classic: "Webinaires génériques ou conférences théoriques sans effet durable au poste de travail.",
+    terrain: "Observation directe des postes, des flux, des réunions et des canaux numériques de votre équipe.",
   },
   {
-    badge: "B2B · Niveau 2 · Recommandé",
-    title: "Exosquelette Logistique",
-    duration: "3 mois (Piliers C, O, M & E)",
-    price: "5 000 – 9 000 € HT",
-    net: "Net OETH : 3 500 – 6 300 €",
-    desc: "Protection managers & talents clés, protocoles anti-hyperconnexion et rapport RH 90 j.",
-    href: "/services/b2b",
-    highlight: true,
+    classic: "Discours individuel renvoyant la gestion du stress sur le seul salarié.",
+    terrain: "Action concrète sur les causes organisationnelles : priorités, règles collectives et interruptions.",
   },
   {
-    badge: "B2B · Niveau 3 · C-Level",
-    title: "Programme Premium & QAI",
-    duration: "9 mois · 144 h (C.O.M.E.S. intégral)",
-    price: "21 600 – 36 000 € HT",
-    net: "Net OETH : 15 120 – 25 200 €",
-    desc: "Dirigeants ou reprise post-burn-out, audits Qualité de l'Air Intérieur et autonomie totale.",
-    href: "/services/b2b",
-    highlight: false,
+    classic: "Aucun indicateur factuel avant/après ni traçabilité exploitable par la direction.",
+    terrain: "Mesure objective via la Grille Score 24 et plan d'actions livré sous 48 h intégrable au DUERP.",
+  },
+  {
+    classic: "Déploiement lourd et coûteux imposé d'emblée à l'ensemble de l'entreprise.",
+    terrain: "Porte d'entrée pragmatique : une Intervention Pilote sur 5 à 10 personnes pour valider sur pièces.",
   },
 ];
 
-const FEATURED_TESTIMONIALS = testimonials.filter((t) =>
-  ["b2b-1", "b2b-2", "b2g-1"].includes(t.id)
-);
+const COMES_STEPS = [
+  {
+    letter: "C",
+    title: "Clarifier",
+    desc: "Cartographier les priorités réelles, les sources d'interruptions récurrentes et les zones de flou dans la répartition des décisions.",
+  },
+  {
+    letter: "O",
+    title: "Organiser",
+    desc: "Restructurer les flux de travail, les séquences de concentration, les règles de coordination d'équipe et le fonctionnement hybride / télétravail.",
+  },
+  {
+    letter: "M",
+    title: "Maîtriser",
+    desc: "Instaurer une hygiène numérique sobre : règles d'usage des messageries, hiérarchisation des urgences, cadence et format des réunions.",
+  },
+  {
+    letter: "É",
+    title: "Énergiser",
+    desc: "Réduire l'usure attentionnelle par des ajustements concrets de l'environnement de travail, des rythmes opérationnels et des pauses utiles.",
+  },
+  {
+    letter: "S",
+    title: "Stabiliser",
+    desc: "Formaliser des règles simples et autonomes, puis vérifier leur tenue dans le temps par une re-mesure objective à la Grille Score 24.",
+  },
+];
 
 export default function SovereigntyCyberneticHero() {
-  const [slideIdx, setSlideIdx] = useState(0);
-  const bigPhotoRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const id = setInterval(() => {
-      setSlideIdx((prev) => (prev + 1) % HERO_SLIDES.length);
-    }, 6000);
-    return () => clearInterval(id);
-  }, []);
-
-  const { scrollYProgress: bigPhotoProgress } = useScroll({
-    target: bigPhotoRef,
-    offset: ["start end", "end start"],
-  });
-  const bigPhotoScale = useTransform(bigPhotoProgress, [0, 0.5, 1], [1.04, 1.0, 1.0]);
-
-  const slide = HERO_SLIDES[slideIdx];
+  const smicFormatted = SMIC_HORAIRE_BRUT.toFixed(2).replace(".", ",");
 
   return (
-    <div className="relative w-full bg-[var(--bg)] text-[var(--text-primary)] overflow-x-clip">
+    <div className="bg-[var(--bg)] text-[var(--text-primary)]">
       {/* ═══════════════════════════════════════════════════════════════
-          1. HERO PLEINE LARGEUR LUMINEUX & STATUTAIRE
+          1. HERO INSTITUTIONNEL B2B PME
           ═══════════════════════════════════════════════════════════════ */}
-      <section className="relative w-full h-[calc(100svh-4.5rem)] min-h-[580px] max-h-[880px] overflow-hidden bg-[#050914] text-white">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={slide.src}
-            initial={{ opacity: 0, scale: 1.04 }}
-            animate={{ opacity: 1, scale: 1.0 }}
-            exit={{ opacity: 0, scale: 1.02 }}
-            transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
-            className="absolute inset-0"
-          >
-            <Image
-              src={slide.src}
-              alt={slide.title}
-              fill
-              priority
-              sizes="100vw"
-              className="object-cover object-[50%_28%]"
-            />
-          </motion.div>
-        </AnimatePresence>
-
-        {/* Dégradé bas uniquement pour laisser les visuels respirer */}
+      <section className="relative overflow-hidden bg-[#050914] text-white border-b border-white/10">
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-[#050914]/88 via-[#050914]/20 to-transparent"
+          className="pointer-events-none absolute -top-32 right-0 w-[680px] h-[420px] rounded-full bg-gradient-to-br from-[#087B53]/30 via-[#34D399]/10 to-[#E2BA6E]/20 blur-[120px]"
         />
 
-        <div className="relative z-10 w-full h-full px-5 sm:px-8 lg:px-14 pb-10 sm:pb-14 pt-8 flex flex-col justify-between">
-          <div className="flex items-center justify-between gap-4">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-black/45 backdrop-blur-md border border-white/20 font-heading text-xs font-bold tracking-wide text-white">
-              <span className="w-2 h-2 rounded-full bg-[#34D399]" />
-              {slide.tag}
-            </span>
-          </div>
-
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
-            <div className="max-w-4xl space-y-4">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={slide.title}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -14 }}
-                  transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-                  className="space-y-3"
-                >
-                  <h1 className="font-heading font-extrabold text-[clamp(2.3rem,5.8vw,5.2rem)] leading-[1.0] tracking-[-0.035em] text-white">
-                    {slide.title}
-                  </h1>
-                  <p className="text-sm sm:text-lg text-white/90 font-sans font-medium max-w-2xl">
-                    {slide.sub}
-                  </p>
-                </motion.div>
-              </AnimatePresence>
-
-              <div className="flex flex-wrap items-center gap-3 pt-2">
-                <SplitArrowButton href="/oeth#simulateur" label="Simuler OETH 30 %" variant="white" />
-                <SplitArrowButton href="/rendez-vous" label="Réserver un audit" variant="glass" />
-              </div>
+        <div className="relative z-10 max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-14 pt-14 pb-16 sm:pt-20 sm:pb-20">
+          <div className="max-w-4xl space-y-6">
+            <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/5 border border-white/15 text-[#E2BA6E] text-[11px] font-mono font-bold uppercase tracking-[0.16em]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#34D399]" />
+              <span>Intervention opérationnelle PME (20 à 150 salariés) · Reims, Grand Est &amp; France</span>
             </div>
 
-            <div className="flex items-center gap-2 self-start lg:self-end bg-black/45 backdrop-blur-md p-1.5 rounded-full border border-white/15">
-              {HERO_SLIDES.map((s, idx) => (
-                <button
-                  key={s.tag}
-                  type="button"
-                  onClick={() => setSlideIdx(idx)}
-                  className={`px-3.5 py-1.5 rounded-full text-[11px] font-mono font-bold transition-all cursor-pointer ${
-                    idx === slideIdx
-                      ? "bg-white text-[#050914]"
-                      : "text-white/75 hover:text-white"
-                  }`}
-                >
-                  0{idx + 1}
-                </button>
-              ))}
+            <h1 className="font-heading font-extrabold text-3xl sm:text-5xl lg:text-[3.4rem] leading-[1.08] tracking-[-0.025em] text-white">
+              Réduisez la surcharge mentale, les frictions organisationnelles et l&apos;absentéisme de vos équipes —{" "}
+              <span className="text-[#34D399]">sans discours théorique.</span>
+            </h1>
+
+            <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-3xl">
+              J&apos;interviens directement sur site auprès des dirigeants, DRH, DAF et équipes encadrantes pour objectiver la charge mentale opérationnelle, réorganiser les flux de travail et installer une hygiène numérique sobre. Format d&apos;entrée maîtrisé (<strong>Intervention Pilote</strong>) et <strong>éligibilité OETH à hauteur de 30 % du coût de main-d&apos;œuvre HT</strong> (art. D5212-22).
+            </p>
+
+            <div className="flex flex-wrap items-center gap-3.5 pt-2">
+              <Link
+                href="/rendez-vous"
+                className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-[#087B53] hover:bg-[#065F41] text-white text-xs sm:text-sm font-heading font-bold uppercase tracking-wider shadow-lg transition-colors"
+              >
+                <span>Réserver un échange gratuit (15 min)</span>
+                <ArrowIcon className="w-4 h-4" />
+              </Link>
+              <a
+                href="#pilote"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-white/25 bg-white/5 hover:bg-white/10 text-white text-xs sm:text-sm font-heading font-semibold uppercase tracking-wider transition-colors"
+              >
+                <span>Découvrir l&apos;Intervention Pilote</span>
+              </a>
+              <a
+                href={SITE_CONFIG.brochurePdfPath}
+                download
+                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-full border border-[#E2BA6E]/40 bg-[#E2BA6E]/10 hover:bg-[#E2BA6E]/20 text-[#E2BA6E] text-xs font-heading font-bold uppercase tracking-wider transition-colors"
+              >
+                <span>↓ Brochure B2B (4 p. PDF)</span>
+              </a>
             </div>
           </div>
-        </div>
-      </section>
 
-      {/* ═══════════════════════════════════════════════════════════════
-          1B. BARRE DE RÉASSURANCE INSTITUTIONNELLE IMMÉDIATE
-          ═══════════════════════════════════════════════════════════════ */}
-      <section className="w-full bg-[#0A1128] text-white border-b border-white/10">
-        <div className="w-full px-5 sm:px-8 lg:px-14 py-5 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-          {TRUST_SIGNALS.map((item) => (
-            <div key={item.label} className="border-l-2 border-[#34D399]/70 pl-3.5">
-              <div className="font-heading font-extrabold text-xs sm:text-sm text-white">
-                {item.label}
-              </div>
-              <div className="text-[11px] sm:text-xs text-slate-300 mt-0.5">
-                {item.detail}
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* ═══════════════════════════════════════════════════════════════
-          2. MANIFESTO ÉPURÉ + GRANDE PHOTO NEURO-ERGONOMIE 100 % PURE
-          ═══════════════════════════════════════════════════════════════ */}
-      <section className="w-full px-5 sm:px-8 lg:px-14 py-16 sm:py-22 space-y-10 border-b border-[var(--border)]">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-          <h2 className="max-w-4xl font-heading font-extrabold text-[clamp(1.7rem,3.4vw,3rem)] leading-[1.12] tracking-[-0.025em] text-slate-900 dark:text-white">
-            Souveraineté cognitive pour les entreprises et les particuliers — via la méthode propriétaire{" "}
-            <span className="text-[#087B53] dark:text-[#34D399]">C.O.M.E.S.</span> et le protocole{" "}
-            <span className="text-amber-700 dark:text-[#E2BA6E]">Life-Reset</span>.
-          </h2>
-          <a
-            href="/downloads/Briser-les-Frontieres-Brochure-2026-2027.pdf"
-            download
-            className="shrink-0 inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#0A1128] hover:bg-[#087B53] dark:bg-white dark:text-[#050914] dark:hover:bg-slate-200 text-white text-xs font-heading font-bold uppercase tracking-wider shadow-md transition-colors w-fit"
-          >
-            <span>↓ Brochure B2B (4 p. PDF)</span>
-          </a>
-        </div>
-
-        <div className="rounded-3xl overflow-hidden border border-slate-200 dark:border-white/15 shadow-2xl bg-[#0A1128]">
-          <div
-            ref={bigPhotoRef}
-            className="relative w-full aspect-[16/9] max-h-[680px] overflow-hidden"
-          >
-            <motion.div style={{ scale: bigPhotoScale }} className="absolute inset-0">
-              <Image
-                src="/images/blf-cognitive-precision.jpg"
-                alt="Poste de travail neuro-ergonomique — Ingénierie de la Souveraineté Cognitive"
-                fill
-                sizes="100vw"
-                className="object-cover object-[50%_25%]"
-              />
-            </motion.div>
-          </div>
-
-          <div className="px-6 py-5 sm:px-10 sm:py-7 bg-[#0A1128] text-white flex flex-col md:flex-row md:items-center justify-between gap-5">
-            <div>
-              <h3 className="font-heading font-extrabold text-xl sm:text-2xl text-white">
-                Moins de friction. Plus de lucidité.
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-300 mt-1">
-                Neuro-ergonomie appliquée · Audit initial payant, 100 % déduit si poursuite C.O.M.E.S.
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-2.5">
-              <span className="px-4 py-2 rounded-full bg-white/10 border border-white/15 font-heading text-xs font-bold text-white">
-                −68 % surcharge
-              </span>
-              <span className="px-4 py-2 rounded-full bg-white/10 border border-white/15 font-heading text-xs font-bold text-white">
-                Diagnostic 72 h
-              </span>
-              <span className="px-4 py-2 rounded-full bg-[#087B53] font-heading text-xs font-bold text-white">
-                −30 % OETH
-              </span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ═══════════════════════════════════════════════════════════════
-          3. LES 3 PÔLES D'INTERVENTION (PHOTOS 100 % PURE)
-          ═══════════════════════════════════════════════════════════════ */}
-      <section className="w-full px-5 sm:px-8 lg:px-14 py-16 sm:py-22 border-b border-[var(--border)] bg-slate-50/70 dark:bg-[#050A18]">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-          <MaskedWordReveal
-            as="h2"
-            text="Trois pôles. Zéro détour."
-            accentWords={["pôles"]}
-            accentClass="text-[#087B53] dark:text-[#34D399]"
-            className="font-heading font-extrabold text-3xl sm:text-5xl text-slate-900 dark:text-white tracking-[-0.03em]"
-          />
-          <SplitArrowButton href="/offres" label="Toutes les offres" variant="primary" />
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
-          {THREE_POLES.map((pole) => (
-            <Link
-              key={pole.title}
-              href={pole.href}
-              className="group relative rounded-3xl overflow-hidden bg-white dark:bg-[#0D1B2A] border border-slate-200 dark:border-white/12 hover:border-[#087B53] dark:hover:border-[#34D399] shadow-md hover:shadow-2xl transition-all flex flex-col"
-            >
-              <div className="relative aspect-[16/9] w-full overflow-hidden">
-                <Image
-                  src={pole.img}
-                  alt={pole.title}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 33vw"
-                  className="object-cover object-[50%_22%] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
-                />
-              </div>
-              <div className="p-6 flex items-center justify-between gap-4 flex-1">
-                <div className="space-y-1.5">
-                  <span className="inline-block text-[11px] font-heading font-bold uppercase tracking-wider text-[#087B53] dark:text-[#34D399]">
-                    {pole.tag}
-                  </span>
-                  <h3 className="font-heading font-extrabold text-xl text-slate-900 dark:text-white group-hover:text-[#087B53] dark:group-hover:text-[#34D399] transition-colors">
-                    {pole.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
-                    {pole.line}
-                  </p>
+          {/* Bandeau de réassurance factuel en 4 points */}
+          <div className="mt-12 pt-8 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {TRUST_SIGNALS.map((item) => (
+              <div
+                key={item.label}
+                className="p-4 rounded-xl bg-white/[0.04] border border-white/10"
+              >
+                <div className="font-heading font-bold text-sm text-white">
+                  {item.label}
                 </div>
-                <span className="w-10 h-10 rounded-full shrink-0 border-2 border-slate-300 dark:border-white/20 text-slate-800 dark:text-white group-hover:bg-[#087B53] group-hover:border-[#087B53] group-hover:text-white flex items-center justify-center transition-all">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="M7 17 17 7" />
-                    <path d="M7 7h10v10" />
-                  </svg>
-                </span>
+                <div className="text-xs text-slate-300 mt-1">
+                  {item.detail}
+                </div>
               </div>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      {/* ═══════════════════════════════════════════════════════════════
-          4. MÉTHODE C.O.M.E.S.® (FLUIDE MOBILE / PINNÉ DESKTOP)
-          ═══════════════════════════════════════════════════════════════ */}
-      <ShowcaseStage />
-
-      {/* ═══════════════════════════════════════════════════════════════
-          5. ENJEUX & IMPACT CHIFFRÉ (HAUT CONTRASTE)
-          ═══════════════════════════════════════════════════════════════ */}
-      <section className="w-full px-5 sm:px-8 lg:px-14 py-16 sm:py-22 border-b border-[var(--border)]">
-        <div className="max-w-5xl mx-auto space-y-8">
-          <div className="text-center">
-            <h2 className="font-heading font-extrabold text-3xl sm:text-5xl text-slate-900 dark:text-white tracking-[-0.03em]">
-              Un levier concret par enjeu.
-            </h2>
+            ))}
           </div>
-          <PromptDrum3D />
         </div>
       </section>
 
       {/* ═══════════════════════════════════════════════════════════════
-          6. GRILLE CLAIRE DES OFFRES & TARIFS (TOUT LISIBLE EN 1 COUP D'ŒIL)
+          2. LE CONSTAT TERRAIN SOURCÉ + PHOTO NEURO-ERGONOMIQUE
           ═══════════════════════════════════════════════════════════════ */}
-      <section className="w-full px-5 sm:px-8 lg:px-14 py-16 sm:py-22 bg-slate-50/70 dark:bg-[#050A18] border-b border-[var(--border)] space-y-10">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div className="space-y-2">
-            <h2 className="font-heading font-extrabold text-3xl sm:text-5xl text-slate-900 dark:text-white tracking-[-0.03em]">
-              Tarifs &amp; Formats d&apos;Intervention
+      <section id="constat" className="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-14 py-16 sm:py-22 space-y-12 border-b border-[var(--border)]">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div className="space-y-3 max-w-3xl">
+            <span className="text-[11px] font-mono font-bold uppercase tracking-[0.2em] text-[#087B53] dark:text-[#E2BA6E]">
+              01 · LE CONSTAT TERRAIN
+            </span>
+            <h2 className="font-heading font-extrabold text-2xl sm:text-4xl tracking-tight text-slate-900 dark:text-white leading-tight">
+              La surcharge mentale est un risque opérationnel et financier mesurable.
             </h2>
-            <p className="text-sm text-slate-600 dark:text-slate-300">
-              Transparence totale : déduction OETH 30 % en B2B, facturation directe sans frais cachés pour les particuliers.
+            <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+              Dans les PME de 20 à 150 salariés, la perte de lucidité ne résulte pas d&apos;un manque de compétence des équipes : elle provient d&apos;une accumulation d&apos;interruptions, de boucles ouvertes (<strong>Zeigarnik, 1927</strong>) et de charge extrinsèque générée par les outils et procédures floues (<strong>Sweller, 1988</strong>).
             </p>
           </div>
-          <Link href="/prix" className="inline-flex items-center gap-1.5 text-xs font-heading font-bold uppercase tracking-wider text-[#087B53] dark:text-[#E2BA6E] hover:underline">
-            <span>Voir la grille complète</span>
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M7 17 17 7" />
-              <path d="M7 7h10v10" />
-            </svg>
-          </Link>
         </div>
 
-        {/* 3 Niveaux B2B */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          {OFFER_MATRIX.map((offer) => (
-            <div
-              key={offer.title}
-              className={`rounded-3xl p-7 flex flex-col justify-between space-y-6 transition-all ${
-                offer.highlight
-                  ? "bg-[#0A1128] text-white border-2 border-[#087B53] shadow-2xl"
-                  : "bg-white dark:bg-[#0D1B2A] border border-slate-200 dark:border-white/12 shadow-sm"
-              }`}
-            >
-              <div className="space-y-3">
-                <span
-                  className={`inline-block text-[11px] font-heading font-bold uppercase tracking-wider px-3 py-1 rounded-full ${
-                    offer.highlight
-                      ? "bg-[#087B53] text-white"
-                      : "bg-[#087B53]/10 text-[#087B53] dark:text-[#34D399]"
-                  }`}
-                >
-                  {offer.badge}
-                </span>
-                <h3 className={`font-heading font-extrabold text-2xl ${offer.highlight ? "text-white" : "text-slate-900 dark:text-white"}`}>
-                  {offer.title}
-                </h3>
-                <div className={`text-xs font-mono ${offer.highlight ? "text-slate-300" : "text-slate-500 dark:text-slate-400"}`}>
-                  {offer.duration}
-                </div>
-                <p className={`text-sm leading-relaxed ${offer.highlight ? "text-slate-300" : "text-slate-600 dark:text-slate-300"}`}>
-                  {offer.desc}
-                </p>
-              </div>
-
-              <div className={`pt-5 border-t space-y-3 ${offer.highlight ? "border-white/15" : "border-slate-200 dark:border-white/10"}`}>
-                <div>
-                  <div className={`font-heading font-black text-2xl ${offer.highlight ? "text-white" : "text-slate-900 dark:text-white"}`}>
-                    {offer.price}
-                  </div>
-                  <div className="text-xs font-heading font-bold text-[#34D399] dark:text-[#34D399] mt-0.5">
-                    {offer.net}
-                  </div>
-                </div>
-                <Link
-                  href={offer.href}
-                  className={`inline-flex items-center justify-center gap-2 w-full py-3 rounded-full text-xs font-heading font-bold uppercase tracking-wider transition-colors ${
-                    offer.highlight
-                      ? "bg-white text-[#0A1128] hover:bg-slate-100"
-                      : "bg-slate-900 dark:bg-white/10 text-white hover:bg-[#087B53]"
-                  }`}
-                >
-                  <span>Détails du programme</span>
-                </Link>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {/* Barre B2G + Particuliers + Téléchargements PDF */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="p-6 rounded-2xl bg-white dark:bg-[#0D1B2A] border border-slate-200 dark:border-white/12 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <span className="text-[11px] font-heading font-bold uppercase tracking-wider text-amber-700 dark:text-[#E2BA6E]">
-                Institutions B2G · France Travail &amp; Collectivités
-              </span>
-              <div className="font-heading font-extrabold text-lg text-slate-900 dark:text-white mt-0.5">
-                800 – 1 500 € HT / bénéficiaire
-              </div>
-              <p className="text-xs text-slate-600 dark:text-slate-300 mt-1">
-                Cohortes Niveau 1 (lots 50 pers. : 50–75 k€) · Chorus Pro &amp; FSE+
-              </p>
-            </div>
-            <Link
-              href="/services/b2g"
-              className="shrink-0 px-5 py-2.5 rounded-full border-2 border-slate-300 dark:border-white/20 hover:border-[#087B53] text-xs font-heading font-bold uppercase tracking-wider text-slate-900 dark:text-white text-center"
-            >
-              Offre B2G
-            </Link>
-          </div>
-
-          <div className="p-6 rounded-2xl bg-white dark:bg-[#0D1B2A] border border-slate-200 dark:border-white/12 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <span className="text-[11px] font-heading font-bold uppercase tracking-wider text-[#087B53] dark:text-[#34D399]">
-                Particuliers · Protocole Life-Reset (8 Piliers)
-              </span>
-              <div className="font-heading font-extrabold text-lg text-slate-900 dark:text-white mt-0.5">
-                60 € / h · Audit 60 € déduit à 100 %
-              </div>
-              <p className="text-xs text-slate-600 dark:text-slate-300 mt-1">
-                Facturation directe transparente (hors SAP) · Amplitude 06h30–01h00
-              </p>
-            </div>
-            <Link
-              href="/particuliers"
-              className="shrink-0 px-5 py-2.5 rounded-full border-2 border-[#087B53] text-xs font-heading font-bold uppercase tracking-wider text-[#087B53] dark:text-[#34D399] hover:bg-[#087B53] hover:text-white text-center transition-colors"
-            >
-              Offre Life-Reset
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* ═══════════════════════════════════════════════════════════════
-          7. PREUVE SOCIALE — RETOURS TERRAIN DRH, DAF & B2G
-          ═══════════════════════════════════════════════════════════════ */}
-      <section className="w-full px-5 sm:px-8 lg:px-14 py-16 sm:py-22 border-b border-[var(--border)] space-y-10">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <h2 className="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900 dark:text-white tracking-[-0.03em]">
-            Retours terrain vérifiés.
-          </h2>
-          <Link href="/temoignages" className="inline-flex items-center gap-1.5 text-xs font-heading font-bold uppercase tracking-wider text-[#087B53] dark:text-[#E2BA6E] hover:underline">
-            <span>Tous les témoignages</span>
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M7 17 17 7" />
-              <path d="M7 7h10v10" />
-            </svg>
-          </Link>
-        </div>
-
+        {/* 3 données nationales sourcées */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {FEATURED_TESTIMONIALS.map((item) => (
-            <article
-              key={item.id}
-              className="p-7 rounded-3xl bg-white dark:bg-[#0D1B2A] border border-slate-200 dark:border-white/12 shadow-sm flex flex-col justify-between space-y-5"
+          {NATIONAL_FIGURES.map((item) => (
+            <div
+              key={item.value}
+              className="p-6 rounded-2xl bg-white dark:bg-[#0D1B2A] border-2 border-slate-200 dark:border-white/10 shadow-xs space-y-2.5"
             >
-              <div className="space-y-3">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-[11px] font-heading font-bold px-3 py-1 rounded-full bg-[#087B53]/10 text-[#087B53] dark:text-[#34D399]">
-                    {item.period}
-                  </span>
-                  {item.score && (
-                    <span className="text-xs font-mono font-bold text-slate-600 dark:text-slate-300">
-                      {item.score}/100
-                    </span>
-                  )}
-                </div>
-                <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed italic">
-                  « {item.text} »
-                </p>
+              <div className="font-heading font-extrabold text-3xl sm:text-4xl text-[#0A1128] dark:text-white">
+                {item.value}
               </div>
-              <div className="pt-4 border-t border-slate-200 dark:border-white/10">
-                <div className="font-heading font-extrabold text-sm text-slate-900 dark:text-white">
-                  {item.name}
-                </div>
-                <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                  {item.role} {item.location ? `· ${item.location}` : ""}
-                </div>
+              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                {item.label}
+              </p>
+              <div className="pt-1 text-[11px] font-mono font-semibold text-[#087B53] dark:text-[#34D399]">
+                {item.source}
               </div>
-            </article>
+            </div>
+          ))}
+        </div>
+
+        {/* Grande photo neuro-ergonomique sans contre-jour ni surcharge visuelle */}
+        <div className="rounded-3xl overflow-hidden border border-slate-200 dark:border-white/15 shadow-xl bg-[#0A1128]">
+          <div className="relative w-full aspect-[16/9] max-h-[620px] overflow-hidden">
+            <Image
+              src="/images/blf-cognitive-precision.jpg"
+              alt="Poste de travail neuro-ergonomique sans contre-jour ni surcharge visuelle — Briser les Frontières"
+              fill
+              sizes="100vw"
+              className="object-cover object-center"
+            />
+          </div>
+          <div className="p-5 sm:p-6 bg-[#0A1128] text-white flex flex-col md:flex-row md:items-center justify-between gap-4 border-t border-white/10">
+            <div>
+              <h3 className="font-heading font-bold text-lg text-white">
+                Moins de friction. Plus de lucidité au poste de travail.
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-300 mt-0.5">
+                Ergonomie opérationnelle, cadre légal DUERP (art. L4121-1 à L4121-3) et suivi du travail hybride (art. L1222-9).
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2 text-[11px] font-mono font-bold">
+              <span className="px-3 py-1.5 rounded-full bg-white/10 text-slate-200 border border-white/15">
+                Grille Score 24
+              </span>
+              <span className="px-3 py-1.5 rounded-full bg-white/10 text-slate-200 border border-white/15">
+                Livrable DUERP 48 h
+              </span>
+              <span className="px-3 py-1.5 rounded-full bg-[#087B53] text-white">
+                Éligible OETH 30 % HT
+              </span>
+            </div>
+          </div>
+        </div>
+
+        {/* Tableau comparatif 2 colonnes */}
+        <div className="overflow-x-auto rounded-2xl border-2 border-slate-200 dark:border-white/15 bg-white dark:bg-[#0D1B2A] shadow-sm">
+          <table className="w-full text-left text-xs sm:text-sm">
+            <thead>
+              <tr className="border-b border-slate-200 dark:border-white/10">
+                <th className="px-6 py-4 font-heading font-bold text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-white/5 w-1/2">
+                  Approches théoriques classiques
+                </th>
+                <th className="px-6 py-4 font-heading font-bold text-white bg-[#0A1128] w-1/2">
+                  Approche terrain Briser les Frontières
+                </th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-200 dark:divide-white/10">
+              {COMPARISON_ROWS.map((row) => (
+                <tr key={row.classic}>
+                  <td className="px-6 py-4 text-slate-600 dark:text-slate-400 align-top">
+                    {row.classic}
+                  </td>
+                  <td className="px-6 py-4 text-slate-900 dark:text-white font-medium bg-emerald-50/40 dark:bg-[#087B53]/10 align-top">
+                    {row.terrain}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      {/* ═══════════════════════════════════════════════════════════════
+          3. L'OFFRE PORTE D'ENTRÉE : INTERVENTION PILOTE / DIAGNOSTIC EXPRESS
+          ═══════════════════════════════════════════════════════════════ */}
+      <section id="pilote" className="py-16 sm:py-22 bg-slate-50/70 dark:bg-[#081022] border-b border-[var(--border)]">
+        <div className="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-14 space-y-10">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+            <div className="space-y-3 max-w-3xl">
+              <span className="text-[11px] font-mono font-bold uppercase tracking-[0.2em] text-[#087B53] dark:text-[#E2BA6E]">
+                02 · L&apos;OFFRE PORTE D&apos;ENTRÉE
+              </span>
+              <h2 className="font-heading font-extrabold text-2xl sm:text-4xl tracking-tight text-slate-900 dark:text-white">
+                Intervention Pilote / Diagnostic Express
+              </h2>
+              <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+                Un format court et maîtrisé pour objectiver les frictions sur une équipe cible avant d&apos;envisager un déploiement plus large — sans engagement pluriannuel.
+              </p>
+            </div>
+            <Link
+              href="/rendez-vous"
+              className="shrink-0 inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#087B53] hover:bg-[#065F41] text-white text-xs font-heading font-bold uppercase tracking-wider shadow-md transition-colors w-fit"
+            >
+              <span>Échange de cadrage gratuit (15 min)</span>
+              <ArrowIcon className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div className="p-6 rounded-2xl bg-white dark:bg-[#0D1B2A] border-2 border-slate-200 dark:border-white/10 space-y-2.5">
+              <span className="text-xs font-mono font-bold text-[#087B53] dark:text-[#34D399]">01 · CADRAGE GRATUIT</span>
+              <h3 className="font-heading font-bold text-lg text-slate-900 dark:text-white">Échange 15 minutes</h3>
+              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Point direct avec la direction, la DRH ou le DAF pour confirmer le périmètre et la pertinence du format pilote.
+              </p>
+            </div>
+
+            <div className="p-6 rounded-2xl bg-white dark:bg-[#0D1B2A] border-2 border-slate-200 dark:border-white/10 space-y-2.5">
+              <span className="text-xs font-mono font-bold text-[#087B53] dark:text-[#34D399]">02 · SUR SITE</span>
+              <h3 className="font-heading font-bold text-lg text-slate-900 dark:text-white">Demi-journée ou 1 journée</h3>
+              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Intervention ciblée auprès d&apos;une équipe de <strong>5 à 10 cadres ou collaborateurs</strong> exposés à la charge mentale.
+              </p>
+            </div>
+
+            <div className="p-6 rounded-2xl bg-white dark:bg-[#0D1B2A] border-2 border-slate-200 dark:border-white/10 space-y-2.5">
+              <span className="text-xs font-mono font-bold text-[#087B53] dark:text-[#34D399]">03 · MESURE OBJECTIVE</span>
+              <h3 className="font-heading font-bold text-lg text-slate-900 dark:text-white">Grille Score 24</h3>
+              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Évaluation factuelle avant/après des interruptions, des flux et de l&apos;hygiène numérique. Constats collectifs anonymisés (RGPD).
+              </p>
+            </div>
+
+            <div className="p-6 rounded-2xl bg-white dark:bg-[#0D1B2A] border-2 border-[#087B53] space-y-2.5 shadow-sm">
+              <span className="text-xs font-mono font-bold text-[#087B53] dark:text-[#34D399]">04 · LIVRABLE 48 H</span>
+              <h3 className="font-heading font-bold text-lg text-slate-900 dark:text-white">Plan d&apos;actions DUERP</h3>
+              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Rapport de synthèse livré sous 48 h, exploitable par la direction et directement intégrable au <strong>DUERP</strong> (art. L4121-1 à L4121-3).
+              </p>
+            </div>
+          </div>
+
+          <div className="p-5 rounded-2xl bg-white dark:bg-[#0D1B2A] border border-dashed border-[#087B53]/50 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+            <strong className="text-slate-900 dark:text-white">Suite possible sur devis après le pilote :</strong> accompagnement équipe sur <strong>1 à 3 mois</strong> pour ancrer durablement les règles d&apos;organisation et mesurer l&apos;évolution sur la Grille Score 24 — sans engagement automatique.
+          </div>
+        </div>
+      </section>
+
+      {/* ═══════════════════════════════════════════════════════════════
+          4. MÉTHODE PROPRIÉTAIRE C.O.M.E.S.
+          ═══════════════════════════════════════════════════════════════ */}
+      <section id="methode" className="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-14 py-16 sm:py-22 space-y-10 border-b border-[var(--border)]">
+        <div className="space-y-3 max-w-3xl">
+          <span className="text-[11px] font-mono font-bold uppercase tracking-[0.2em] text-[#087B53] dark:text-[#E2BA6E]">
+            03 · INGÉNIERIE ORGANISATIONNELLE EN 5 ÉTAPES
+          </span>
+          <h2 className="font-heading font-extrabold text-2xl sm:text-4xl tracking-tight text-slate-900 dark:text-white">
+            Méthode propriétaire C.O.M.E.S.
+          </h2>
+          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+            Un protocole pragmatique, sans jargon clinique ni concepts abstraits, conçu pour agir sur les conditions concrètes d&apos;exécution au quotidien.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
+          {COMES_STEPS.map((step) => (
+            <div
+              key={step.letter}
+              className="p-6 rounded-2xl bg-white dark:bg-[#0D1B2A] border-2 border-slate-200 dark:border-white/10 flex flex-col gap-3"
+            >
+              <div className="w-11 h-11 rounded-xl bg-[#0A1128] text-[#E2BA6E] font-heading font-extrabold text-xl flex items-center justify-center">
+                {step.letter}
+              </div>
+              <h3 className="font-heading font-extrabold text-lg text-slate-900 dark:text-white">
+                {step.title}
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                {step.desc}
+              </p>
+            </div>
           ))}
         </div>
       </section>
 
       {/* ═══════════════════════════════════════════════════════════════
-          8. SIMULATEUR OETH PLEINE LARGEUR
+          5. BLOC ÉLIGIBILITÉ OETH 30 % HT (NEUTRE & SANS STIGMATISATION)
           ═══════════════════════════════════════════════════════════════ */}
-      <section className="w-full px-5 sm:px-8 lg:px-14 py-16 sm:py-22 bg-slate-50/70 dark:bg-[#050A18] border-b border-[var(--border)] space-y-8">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <h2 className="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900 dark:text-white tracking-[-0.03em]">
-            Calculez votre déduction OETH.
-          </h2>
-          <Link href="/oeth" className="inline-flex items-center gap-1.5 text-xs font-heading font-bold uppercase tracking-wider text-[#087B53] dark:text-[#E2BA6E] hover:underline">
-            <span>Barème &amp; FAQ OETH</span>
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M7 17 17 7" />
-              <path d="M7 7h10v10" />
-            </svg>
-          </Link>
+      <section className="bg-[#0A1128] text-white py-16 sm:py-22 border-b border-white/10">
+        <div className="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-14 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div className="lg:col-span-6 space-y-5">
+            <span className="text-[11px] font-mono font-bold uppercase tracking-[0.2em] text-[#E2BA6E]">
+              04 · LEVIER FINANCIER ENTREPRISES ≥ 20 ETP
+            </span>
+            <h2 className="font-heading font-extrabold text-2xl sm:text-4xl leading-tight text-white">
+              Éligibilité OETH : 30 % du coût de main-d&apos;œuvre HT déductibles.
+            </h2>
+            <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
+              Le dispositif transitoire d&apos;écrêtement OETH a pris fin au <strong className="text-white">1er janvier 2025</strong> (applicable dès la DOETH 2025 en DSN d&apos;avril, échéances des 5 ou 15 mai). Les entreprises assujetties (≥ 20 ETP) sous le seuil de 6 % sont désormais facturées sans amortisseur.
+            </p>
+            <div className="p-5 rounded-2xl bg-white/[0.06] border-l-4 border-[#E2BA6E] text-xs sm:text-sm text-slate-100 leading-relaxed">
+              {OETH_ELIGIBILITY_STATEMENT}
+            </div>
+            <div className="pt-2">
+              <Link
+                href="/oeth#simulateur"
+                className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-[#087B53] hover:bg-[#065F41] text-white text-xs font-heading font-bold uppercase tracking-wider shadow-md transition-colors"
+              >
+                <span>Simuler ma déduction OETH en ligne</span>
+                <ArrowIcon className="w-4 h-4" />
+              </Link>
+            </div>
+          </div>
+
+          <div className="lg:col-span-6">
+            <div className="rounded-2xl border border-white/15 bg-white/[0.04] overflow-hidden">
+              <div className="px-5 py-4 border-b border-white/10 flex items-center justify-between text-xs font-mono">
+                <span className="uppercase tracking-wider text-[#E2BA6E] font-bold">
+                  Barème légal (Art. D5212-20 &amp; D5212-21)
+                </span>
+                <span className="text-slate-400">SMIC {smicFormatted} € ({SMIC_DATE_VIGUEUR})</span>
+              </div>
+              <table className="w-full text-left text-xs sm:text-sm">
+                <tbody className="divide-y divide-white/10">
+                  {OETH_BRACKETS.map((row) => (
+                    <tr
+                      key={row.label}
+                      className={row.isMajoration ? "bg-[#E2BA6E]/15" : ""}
+                    >
+                      <td className="px-5 py-3.5 text-slate-200">{row.label}</td>
+                      <td className="px-5 py-3.5 font-mono font-bold text-white whitespace-nowrap text-right">
+                        {row.coeff.toLocaleString("fr-FR")} × SMIC ({formatEuros(row.coeff * SMIC_HORAIRE_BRUT)})
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
         </div>
-        <OethSimulator compact />
       </section>
 
       {/* ═══════════════════════════════════════════════════════════════
-          9. BANDEAU FONDATEUR & DOCUMENTATION 2026–2027
+          6. QUI INTERVIENT ? (MOUNIR BYAR — PORTRAIT STUDIO)
           ═══════════════════════════════════════════════════════════════ */}
-      <section className="w-full px-5 sm:px-8 lg:px-14 py-16 sm:py-22 border-b border-[var(--border)]">
-        <div className="relative rounded-3xl overflow-hidden bg-[#050914] text-white border border-white/15 shadow-2xl grid grid-cols-1 lg:grid-cols-12 items-center p-6 sm:p-10 lg:p-12 gap-8 lg:gap-12">
+      <section id="intervenant" className="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-14 py-16 sm:py-22 border-b border-[var(--border)]">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center bg-white dark:bg-[#0D1B2A] border-2 border-slate-200 dark:border-white/10 rounded-3xl p-7 sm:p-10 shadow-sm">
           <div className="lg:col-span-4 flex justify-center">
-            <div className="relative w-full max-w-[300px] aspect-[3/4] rounded-2xl overflow-hidden border-2 border-[#E2BA6E]/50 shadow-2xl bg-[#0D1B2A]">
+            <div className="relative w-64 sm:w-72 aspect-[4/5] rounded-2xl overflow-hidden border-2 border-slate-200 dark:border-white/15 shadow-lg">
               <Image
                 src="/images/mounir-byar-studio.jpg"
-                alt="Mounir BYAR — Fondateur de Briser les Frontières"
+                alt="Mounir Byar — Fondateur de Briser les Frontières"
                 fill
-                sizes="(max-width: 1024px) 300px, 320px"
+                sizes="(max-width: 1024px) 280px, 300px"
                 className="object-cover object-[50%_15%]"
               />
             </div>
           </div>
 
-          <div className="lg:col-span-8 space-y-6">
-            <span className="font-heading text-xs uppercase tracking-[0.18em] text-[#E2BA6E] font-bold">
-              Mounir BYAR · Fondateur &amp; Consultant en Ingénierie Cognitive
+          <div className="lg:col-span-8 space-y-5">
+            <span className="text-[11px] font-mono font-bold uppercase tracking-[0.2em] text-[#087B53] dark:text-[#E2BA6E]">
+              05 · QUI INTERVIENT DANS VOTRE ENTREPRISE ?
             </span>
-            <h2 className="font-heading font-extrabold text-2xl sm:text-4xl leading-tight">
-              20 ans d&apos;ingénierie. 15 000+ foyers audités. Cap sur 2027.
+            <h2 className="font-heading font-extrabold text-2xl sm:text-4xl text-slate-900 dark:text-white leading-tight">
+              {SITE_CONFIG.founder} — Fondateur de {SITE_CONFIG.brand}
             </h2>
-            <p className="text-sm sm:text-base text-slate-300 max-w-xl">
-              « Reprendre le contrôle de son attention, de ses décisions et de son énergie mentale — par l&apos;ingénierie du réel. »
+            <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+              J&apos;interviens personnellement dans votre entreprise, sans sous-traitance commerciale ni discours formaté. Mon approche s&apos;appuie sur plus de <strong>20 ans de conduite et coordination de projets complexes</strong> et plus de <strong>15 000 diagnostics et visites de terrain</strong> réalisés.
             </p>
-            <div className="flex flex-wrap gap-3 pt-1">
-              <SplitArrowButton href="/a-propos" label="Découvrir le parcours" variant="white" />
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm text-slate-800 dark:text-slate-200">
+              <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10">
+                <strong className="text-[#087B53] dark:text-[#34D399]">✓</strong> Ancrage Reims, Marne &amp; Grand Est — France entière
+              </div>
+              <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10">
+                <strong className="text-[#087B53] dark:text-[#34D399]">✓</strong> Intervention directe du fondateur (zéro sous-traitance)
+              </div>
+              <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10">
+                <strong className="text-[#087B53] dark:text-[#34D399]">✓</strong> Démarche 100 % organisationnelle &amp; opérationnelle
+              </div>
+              <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10">
+                <strong className="text-[#087B53] dark:text-[#34D399]">✓</strong> Posture strictement non clinique (ni médecin, ni psychologue)
+              </div>
+            </div>
+
+            <div className="flex flex-wrap gap-3 pt-2">
               <a
-                href="/downloads/Briser-les-Frontieres-Brochure-2026-2027.pdf"
+                href={SITE_CONFIG.brochurePdfPath}
                 download
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#087B53] hover:bg-[#065F41] text-white text-xs font-heading font-bold uppercase tracking-wider shadow-md transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#0A1128] hover:bg-[#087B53] dark:bg-white dark:text-[#050914] dark:hover:bg-slate-200 text-white text-xs font-heading font-bold uppercase tracking-wider shadow-md transition-colors"
               >
-                <span>↓ Brochure B2B (4 p.)</span>
+                <span>↓ Télécharger la Brochure B2B (4 pages · PDF)</span>
               </a>
               <a
-                href="/downloads/Briser-les-Frontieres-Plaquette-3-Volets-2026-2027.pdf"
+                href={SITE_CONFIG.trifoldPdfPath}
                 download
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-white/25 bg-white/10 hover:bg-white/20 text-white text-xs font-heading font-bold uppercase tracking-wider transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-full border-2 border-slate-300 dark:border-white/20 hover:border-[#087B53] text-slate-900 dark:text-white text-xs font-heading font-bold uppercase tracking-wider transition-colors"
               >
                 <span>↓ Plaquette 3 Volets (PDF)</span>
               </a>
@@ -600,30 +485,27 @@ export default function SovereigntyCyberneticHero() {
       </section>
 
       {/* ═══════════════════════════════════════════════════════════════
-          10. AUDIT INITIAL & PRISE DE RENDEZ-VOUS 3 CLICS
+          7. PLANNING INTERACTIF — ÉCHANGE DE CADRAGE GRATUIT (15 MIN)
           ═══════════════════════════════════════════════════════════════ */}
-      <section className="w-full px-5 sm:px-8 lg:px-14 py-16 sm:py-22 bg-slate-50/70 dark:bg-[#050A18] space-y-8">
-        <div className="text-center max-w-3xl mx-auto space-y-3">
-          <h2 className="font-heading font-extrabold text-3xl sm:text-5xl text-slate-900 dark:text-white tracking-[-0.03em]">
-            Réservez votre audit initial.
-          </h2>
-          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300">
-            L&apos;audit est payant (60 € en individuel / sur devis B2B–B2G) et{" "}
-            <strong className="text-slate-900 dark:text-white">100 % déduit</strong> si vous poursuivez avec la méthode C.O.M.E.S.
-          </p>
-          <div className="flex flex-wrap justify-center gap-2.5 pt-2 text-xs font-heading font-bold text-slate-800 dark:text-slate-200">
-            <span className="px-3.5 py-1.5 rounded-full bg-white dark:bg-[#0D1B2A] border border-slate-200 dark:border-white/15">
-              ✓ Cartographie 360° sous 72 h
+      <section id="agenda" className="py-16 sm:py-22 bg-slate-50/70 dark:bg-[#050A18]">
+        <div className="max-w-[1160px] mx-auto px-5 sm:px-8 lg:px-14 space-y-8">
+          <div className="text-center max-w-2xl mx-auto space-y-3">
+            <span className="text-[11px] font-mono font-bold uppercase tracking-[0.2em] text-[#087B53] dark:text-[#E2BA6E]">
+              06 · PASSER À L&apos;ACTION SANS ENGAGEMENT
             </span>
-            <span className="px-3.5 py-1.5 rounded-full bg-white dark:bg-[#0D1B2A] border border-slate-200 dark:border-white/15">
-              ✓ Indice de Souveraineté / 100
-            </span>
-            <span className="px-3.5 py-1.5 rounded-full bg-white dark:bg-[#0D1B2A] border border-slate-200 dark:border-white/15">
-              ✓ Simulation OETH 30 % chiffrée
-            </span>
+            <h2 className="font-heading font-extrabold text-2xl sm:text-4xl text-slate-900 dark:text-white">
+              Réservez votre échange de cadrage gratuit (15 min)
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Sélectionnez directement un créneau dans l&apos;agenda ci-dessous ou appelez le{" "}
+              <a href={SITE_CONFIG.phoneHref} className="font-bold text-[#087B53] dark:text-[#34D399] underline">
+                {SITE_CONFIG.phoneDisplay}
+              </a>.
+            </p>
           </div>
+
+          <AgendaDoctolib />
         </div>
-        <AgendaDoctolib />
       </section>
     </div>
   );

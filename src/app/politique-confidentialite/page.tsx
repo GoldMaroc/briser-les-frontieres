@@ -1,73 +1,90 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { SITE_CONFIG } from "@/lib/siteConfig";
 
 export const metadata: Metadata = {
-  title: "Politique de Confidentialité (RGPD)",
+  title: "Politique de confidentialité (RGPD)",
   description:
-    "Politique de protection des données personnelles (RGPD) de Briser les Frontières — Mounir Byar (SIREN 513 852 020, Reims).",
+    "Politique de protection des données personnelles de Briser les Frontières (Mounir Byar, Reims) : formulaire B2B, anonymisation Grille Score 24, hébergement Vercel Inc. (DPF & CCT).",
 };
 
-export default function PolitiqueConfidentialite() {
+export default function PolitiqueConfidentialitePage() {
   return (
-    <main className="min-h-screen bg-[#FFFFFF] text-[#0B192C] py-16 sm:py-24 px-5 sm:px-8">
-      <div className="max-w-[820px] mx-auto space-y-12 text-[15px] leading-[1.7] text-[#475569]">
-        <header className="space-y-3 border-b border-[#E5E2DC] pb-8">
-          <p className="text-[12px] font-heading font-semibold uppercase tracking-[0.18em] text-[#B88A65]">
-            CONFORMITÉ RGPD · SECRET PROFESSIONNEL
+    <div className="min-h-screen bg-[var(--bg)] text-[var(--text-primary)] py-16 sm:py-24 px-5 sm:px-8">
+      <div className="max-w-[820px] mx-auto space-y-10">
+        <div className="border-b border-[var(--border)] pb-8">
+          <p className="text-[11px] font-mono font-bold tracking-[0.18em] uppercase text-[#087B53] dark:text-[#E2BA6E] mb-3">
+            Protection des données · RGPD
           </p>
-          <h1 className="font-heading font-bold text-[30px] sm:text-[38px] leading-[1.15] text-[#0B192C]">
-            Politique de Confidentialité
+          <h1 className="font-heading text-3xl sm:text-4xl font-extrabold tracking-tight text-[var(--text-primary)]">
+            Politique de confidentialité
           </h1>
-        </header>
+          <p className="mt-3 text-sm text-[var(--text-secondary)]">
+            Conforme au Règlement (UE) 2016/679 (RGPD) et à la loi Informatique et Libertés.
+          </p>
+        </div>
 
-        <section className="space-y-3">
-          <h2 className="font-heading font-bold text-[20px] text-[#0B192C]">
+        <section className="space-y-3 text-sm text-[var(--text-secondary)] leading-relaxed">
+          <h2 className="font-heading text-xl font-bold text-[var(--text-primary)]">
             1. Responsable du traitement
           </h2>
           <p>
-            Briser les Frontières (Mounir Byar, SIREN 513 852 020, 1 Rue Charles Marq, 51100 Reims) traite les données personnelles collectées via ce site dans le strict respect du Règlement Général sur la Protection des Données (RGPD — UE 2016/679) et de la loi Informatique et Libertés. Aucune donnée n&apos;est vendue, louée ou cédée à des tiers.
+            Le responsable du traitement est{" "}
+            <strong className="text-[var(--text-primary)]">{SITE_CONFIG.founder} — {SITE_CONFIG.brand}</strong> (SIREN {SITE_CONFIG.siren}), {SITE_CONFIG.address}, France. Contact :{" "}
+            <a href={`mailto:${SITE_CONFIG.email}`} className="underline text-[var(--text-primary)]">
+              {SITE_CONFIG.email}
+            </a>.
           </p>
         </section>
 
-        <section className="space-y-3">
-          <h2 className="font-heading font-bold text-[20px] text-[#0B192C]">
-            2. Finalités et minimisation des données
-          </h2>
-          <ul className="list-disc pl-5 space-y-1.5">
-            <li>
-              <strong className="text-[#0B192C]">Prise de contact &amp; demande d&apos;Intervention Pilote :</strong> nom, entreprise, effectif indicatif, téléphone ou e-mail et message, utilisés uniquement pour répondre à votre demande et organiser un échange.
-            </li>
-            <li>
-              <strong className="text-[#0B192C]">Diagnostics terrain (Grille Score 24) :</strong> les observations et réponses individuelles recueillies lors d&apos;une intervention en entreprise sont strictement anonymisées avant toute restitution agrégée à la direction.
-            </li>
-          </ul>
-        </section>
-
-        <section className="space-y-3">
-          <h2 className="font-heading font-bold text-[20px] text-[#0B192C]">
-            3. Durée de conservation et exercice de vos droits
+        <section className="space-y-3 text-sm text-[var(--text-secondary)] leading-relaxed">
+          <h2 className="font-heading text-xl font-bold text-[var(--text-primary)]">
+            2. Données collectées et finalités
           </h2>
           <p>
-            Les données issues du formulaire de contact sont conservées au maximum 3 ans après le dernier échange (hors obligations légales de conservation comptable en cas de prestation facturée). Vous disposez d&apos;un droit d&apos;accès, de rectification, d&apos;opposition et d&apos;effacement en écrivant à{" "}
-            <a
-              href="mailto:contact@briserlesfrontieres.fr"
-              className="text-[#0B192C] font-semibold underline decoration-[#B88A65] underline-offset-4"
-            >
-              contact@briserlesfrontieres.fr
-            </a>
-            .
+            Les données recueillies via le formulaire de contact et la prise de rendez-vous (nom, prénom, fonction, entreprise, email professionnel, téléphone, message) sont utilisées exclusivement pour organiser votre échange de cadrage gratuit de 15 minutes et préparer un éventuel devis.
+          </p>
+          <p>
+            Lors d&apos;une Intervention Pilote ou d&apos;un accompagnement C.O.M.E.S., les échanges individuels restent strictement confidentiels : la direction reçoit exclusivement des{" "}
+            <strong className="text-[var(--text-primary)]">constats collectifs anonymisés</strong> issus de la Grille Score 24. Aucune donnée personnelle n&apos;est vendue ou cédée à des tiers commerciaux.
           </p>
         </section>
 
-        <div className="pt-6 border-t border-[#E5E2DC]">
-          <Link
-            href="/"
-            className="text-[14px] font-heading font-semibold text-[#0B192C] hover:text-[#B88A65] transition-colors"
-          >
+        <section className="space-y-3 text-sm text-[var(--text-secondary)] leading-relaxed">
+          <h2 className="font-heading text-xl font-bold text-[var(--text-primary)]">
+            3. Hébergement &amp; transferts hors UE
+          </h2>
+          <p>
+            L&apos;infrastructure web est hébergée par <strong className="text-[var(--text-primary)]">Vercel Inc.</strong> (États-Unis). Les transferts de données techniques associés sont encadrés par le{" "}
+            <strong className="text-[var(--text-primary)]">EU-US Data Privacy Framework (DPF)</strong> et les{" "}
+            <strong className="text-[var(--text-primary)]">Clauses Contractuelles Types (CCT)</strong> de la Commission européenne.
+          </p>
+        </section>
+
+        <section className="space-y-3 text-sm text-[var(--text-secondary)] leading-relaxed">
+          <h2 className="font-heading text-xl font-bold text-[var(--text-primary)]">
+            4. Durée de conservation &amp; exercice de vos droits
+          </h2>
+          <p>
+            Les demandes de contact B2B sont conservées au maximum 3 ans après le dernier échange. Les pièces contractuelles et comptables sont conservées conformément aux délais légaux en vigueur (10 ans).
+          </p>
+          <p>
+            Vous disposez d&apos;un droit d&apos;accès, de rectification, d&apos;effacement, de limitation et d&apos;opposition en écrivant à{" "}
+            <a href={`mailto:${SITE_CONFIG.email}`} className="underline text-[var(--text-primary)]">
+              {SITE_CONFIG.email}
+            </a>, ainsi que du droit d&apos;introduire une réclamation auprès de la CNIL (https://www.cnil.fr).
+          </p>
+        </section>
+
+        <div className="pt-8 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-4 text-sm">
+          <Link href="/" className="font-semibold text-[#087B53] dark:text-[#34D399] hover:underline">
             ← Retour à l&apos;accueil
+          </Link>
+          <Link href="/conditions-generales" className="text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:underline">
+            Mentions légales &amp; CGV →
           </Link>
         </div>
       </div>
-    </main>
+    </div>
   );
 }

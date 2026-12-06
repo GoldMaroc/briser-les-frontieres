@@ -38,7 +38,7 @@ const MONTHS_DATA = [
 
 const SLOTS = ["09:00", "10:30", "12:00", "14:00", "15:30", "17:00"];
 
-type FormatType = "b2b" | "b2g" | "individuel";
+type FormatType = "cadrage" | "pilote" | "oeth";
 
 const FORMAT_DETAILS: Record<
   FormatType,
@@ -51,32 +51,32 @@ const FORMAT_DETAILS: Record<
     description: string;
   }
 > = {
-  b2b: {
-    title: "Audit & Cadrage Stratégique B2B / OETH",
-    badge: "Entreprises · DRH / DAF",
-    duration: "45 min",
-    priceLabel: "Payant — 100 % déduit si poursuite C.O.M.E.S.",
-    location: "Visioconférence / Téléphone",
+  cadrage: {
+    title: "Échange de cadrage gratuit — Direction / DRH / DAF",
+    badge: "Recommandé · PME 20–150",
+    duration: "15 min",
+    priceLabel: "Gratuit — sans engagement",
+    location: "Téléphone / Visioconférence",
     description:
-      "Diagnostic initial de votre charge cognitive collective, cadrage C.O.M.E.S. et chiffrage exact de votre déduction OETH de 30 % (Art. D5212-22).",
+      "Point direct et confidentiel avec Mounir Byar pour analyser la situation de vos équipes et vérifier la pertinence d'une Intervention Pilote.",
   },
-  b2g: {
-    title: "Cadrage Partenariat Institutionnel (B2G)",
-    badge: "France Travail / Collectivités",
-    duration: "45 min",
-    priceLabel: "Sur devis — déduit du déploiement cohorte",
-    location: "Visioconférence / Téléphone",
+  pilote: {
+    title: "Préparation Intervention Pilote / Diagnostic Express",
+    badge: "Équipe cible 5–10 pers.",
+    duration: "30 min",
+    priceLabel: "Cadrage gratuit — Devis pilote sous 24 h",
+    location: "Téléphone / Visioconférence",
     description:
-      "Étude de déploiement en cohortes Niveau 1 (Clarifier & Organiser) pour lever les freins cognitifs et périphériques à l'emploi.",
+      "Définition du périmètre d'intervention sur site (demi-journée ou 1 journée), passation Grille Score 24 et livrable DUERP sous 48 h.",
   },
-  individuel: {
-    title: "Audit Stratégique d'Immersion — Particulier & Dirigeant",
-    badge: "Individuel · 8 Piliers",
-    duration: "60 min",
-    priceLabel: "Payant (60 €) — 100 % déduit si poursuite C.O.M.E.S.",
-    location: "Domicile (Grand Reims) ou Visioconférence",
+  oeth: {
+    title: "Point DAF / DRH — Chiffrage & Éligibilité OETH (30 % HT)",
+    badge: "Art. D5212-22 · DSN d'avril",
+    duration: "20 min",
+    priceLabel: "Gratuit — Simulation personnalisée",
+    location: "Téléphone / Visioconférence",
     description:
-      "Cartographie complète de vos 8 Piliers Life-Reset et feuille de route opérationnelle. Montant intégralement déduit si vous poursuivez avec la méthode C.O.M.E.S.",
+      "Estimation de votre déduction OETH (30 % du coût de main-d'œuvre HT, plafonds 50 % / 75 %) et modalités de facturation ventilée / attestation annuelle.",
   },
 };
 
@@ -84,7 +84,7 @@ export default function AgendaDoctolib() {
   const containerRef = useRef<HTMLDivElement>(null);
 
   const [screen, setScreen] = useState<"select" | "calendar" | "form" | "confirmed">("select");
-  const [format, setFormat] = useState<FormatType>("b2b");
+  const [format, setFormat] = useState<FormatType>("cadrage");
   const [monthIndex, setMonthIndex] = useState(0);
   const currentMonth = MONTHS_DATA[monthIndex] || MONTHS_DATA[0];
 
@@ -137,7 +137,7 @@ export default function AgendaDoctolib() {
           email,
           telephone,
           adresse: organisation || "Non précisé",
-          format: format === "individuel" ? "presentiel" : "tel",
+          format: "tel",
           date: selectedDayFormatted,
           creneau: selectedSlot,
           motif: `${details.title}${organisation ? ` — ${organisation}` : ""}`,
@@ -188,18 +188,18 @@ export default function AgendaDoctolib() {
                   Mounir BYAR
                 </h3>
                 <p className="text-xs text-slate-600 dark:text-slate-300 font-medium font-sans">
-                  Briser les Frontières · Ingénierie de la Souveraineté Cognitive · Méthode propriétaire C.O.M.E.S.
+                  Briser les Frontières · Intervention Opérationnelle PME · Méthode propriétaire C.O.M.E.S.
                 </p>
               </div>
             </div>
 
             <div className="hidden sm:inline-flex text-[11px] font-mono text-[#087B53] dark:text-[#34D399] bg-[#087B53]/10 px-3.5 py-1.5 rounded-full font-bold border border-[#087B53]/30">
-              ✓ Audit déduit si poursuite C.O.M.E.S.
+              ✓ Échange de cadrage gratuit (15 min)
             </div>
           </div>
 
           <div className="space-y-3.5">
-            {(["b2b", "b2g", "individuel"] as FormatType[]).map((key) => {
+            {(["cadrage", "pilote", "oeth"] as FormatType[]).map((key) => {
               const item = FORMAT_DETAILS[key];
               return (
                 <button
@@ -448,21 +448,19 @@ export default function AgendaDoctolib() {
                   />
                 </div>
 
-                {format !== "individuel" && (
-                  <div>
-                    <label className="block text-xs font-heading font-bold text-slate-900 dark:text-slate-100 mb-1.5">
-                      Entreprise / Institution &amp; Fonction *
-                    </label>
-                    <input
-                      required
-                      type="text"
-                      value={organisation}
-                      onChange={(e) => setOrganisation(e.target.value)}
-                      placeholder="Ex : Groupe Nexia — DRH / DAF / France Travail"
-                      className="w-full px-4 py-2.5 rounded-xl border-2 border-slate-300 dark:border-white/20 bg-white dark:bg-[#0A1128] text-xs font-semibold text-slate-900 dark:text-white focus:outline-none focus:border-[#087B53]"
-                    />
-                  </div>
-                )}
+                <div>
+                  <label className="block text-xs font-heading font-bold text-slate-900 dark:text-slate-100 mb-1.5">
+                    Entreprise &amp; Fonction *
+                  </label>
+                  <input
+                    required
+                    type="text"
+                    value={organisation}
+                    onChange={(e) => setOrganisation(e.target.value)}
+                    placeholder="Ex : PME Industrielle — Dirigeant / DRH / DAF"
+                    className="w-full px-4 py-2.5 rounded-xl border-2 border-slate-300 dark:border-white/20 bg-white dark:bg-[#0A1128] text-xs font-semibold text-slate-900 dark:text-white focus:outline-none focus:border-[#087B53]"
+                  />
+                </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
@@ -501,7 +499,7 @@ export default function AgendaDoctolib() {
                     rows={3}
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
-                    placeholder="Effectif ETP, enjeux QVCT/OETH, nombre de bénéficiaires ou besoin Life-Reset..."
+                    placeholder="Effectif ETP, taille de l'équipe cible (5–10 pers.), enjeux DUERP ou OETH..."
                     className="w-full px-4 py-2.5 rounded-xl border-2 border-slate-300 dark:border-white/20 bg-white dark:bg-[#0A1128] text-xs font-semibold text-slate-900 dark:text-white focus:outline-none focus:border-[#087B53]"
                   />
                 </div>

@@ -3,22 +3,17 @@
 import { useState, useMemo } from "react";
 import Link from "next/link";
 import ArrowIcon from "@/components/ui/ArrowIcon";
-
-const SMIC_HORAIRE = 12.51; // SMIC horaire brut officiel en vigueur au 1er décembre 2026 (URSSAF / BOSS)
-
-function formatEuros(val: number) {
-  return new Intl.NumberFormat("fr-FR", {
-    style: "currency",
-    currency: "EUR",
-    maximumFractionDigits: 0,
-  }).format(val);
-}
+import {
+  SMIC_HORAIRE_BRUT,
+  SMIC_DATE_VIGUEUR,
+  OETH_ELIGIBILITY_STATEMENT,
+  formatEuros,
+} from "@/lib/siteConfig";
 
 const PRESETS = [
-  { label: "Niveau 1 — Audit (2 500 €)", amount: 2500 },
-  { label: "Niveau 2 — Exosquelette (7 000 €)", amount: 7000 },
-  { label: "Mission Équipe (15 000 €)", amount: 15000 },
-  { label: "Niveau 3 — Premium 9M (28 000 €)", amount: 28000 },
+  { label: "Intervention Pilote (2 500 € HT)", amount: 2500 },
+  { label: "Accompagnement 1–3 mois (7 000 € HT)", amount: 7000 },
+  { label: "Déploiement multi-équipes (15 000 € HT)", amount: 15000 },
 ];
 
 export default function OethSimulator({ compact = false }: { compact?: boolean }) {
@@ -41,7 +36,7 @@ export default function OethSimulator({ compact = false }: { compact?: boolean }
     if (safeEtp >= 750) coeff = 600;
     else if (safeEtp >= 250) coeff = 500;
 
-    const coutUnitaireManquant = coeff * SMIC_HORAIRE;
+    const coutUnitaireManquant = coeff * SMIC_HORAIRE_BRUT;
     const contributionBrute = manquants * coutUnitaireManquant;
 
     // Art. D5212-22 : plafond 50% si taux direct < 3%, 75% si taux direct >= 3%
@@ -86,7 +81,7 @@ export default function OethSimulator({ compact = false }: { compact?: boolean }
               Calculez votre déduction OETH
             </h3>
             <p className="text-xs text-slate-600 dark:text-slate-300 mt-1 font-sans">
-              Estimez jusqu&apos;à <strong>30 % de déduction HT</strong> mobilisable pour les entreprises éligibles sur leur contribution URSSAF / AGEFIPH.
+              {OETH_ELIGIBILITY_STATEMENT} (Base de calcul : SMIC horaire brut {SMIC_HORAIRE_BRUT.toFixed(2).replace(".", ",")} € au {SMIC_DATE_VIGUEUR}).
             </p>
           </div>
 
@@ -252,7 +247,7 @@ export default function OethSimulator({ compact = false }: { compact?: boolean }
       </div>
 
       <div className="px-6 py-3 bg-slate-100/80 dark:bg-white/[0.03] border-t border-slate-200 dark:border-white/10 text-[11px] font-mono text-slate-600 dark:text-slate-400">
-        Simulation indicative basée sur les règles OETH en vigueur (SMIC horaire {SMIC_HORAIRE.toFixed(2).replace(".", ",")} € · fin de l&apos;écrêtement OETH au 1er janvier 2025, calcul sans amortisseur depuis la DOETH 2025 / DSN d&apos;avril, échéances des 5 ou 15 mai). Briser les Frontières intègre ces leviers OETH dans le cadrage des entreprises éligibles.
+        Simulation indicative basée sur les règles OETH en vigueur (SMIC horaire {SMIC_HORAIRE_BRUT.toFixed(2).replace(".", ",")} € · fin de l&apos;écrêtement OETH au 1er janvier 2025, calcul sans amortisseur depuis la DOETH 2025 / DSN d&apos;avril, échéances des 5 ou 15 mai). Briser les Frontières intègre ces leviers OETH dans le cadrage des entreprises éligibles.
       </div>
     </div>
   );

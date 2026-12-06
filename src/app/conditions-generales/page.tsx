@@ -1,127 +1,103 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { SITE_CONFIG, OETH_ELIGIBILITY_STATEMENT } from "@/lib/siteConfig";
 
 export const metadata: Metadata = {
-  title: "Mentions Légales & Conditions d'Intervention",
+  title: "Mentions légales & Conditions générales B2B",
   description:
-    "Mentions légales de Briser les Frontières (Mounir Byar, SIREN 513 852 020, Reims), hébergement, propriété intellectuelle (Méthode propriétaire C.O.M.E.S.) et cadre non clinique des interventions en entreprise.",
+    "Mentions légales de Briser les Frontières (Mounir Byar, SIREN 513 852 020, Reims), hébergement Vercel Inc., Méthode propriétaire C.O.M.E.S. et conditions B2B.",
 };
 
-export default function ConditionsGenerales() {
+export default function MentionsLegalesPage() {
   return (
-    <main className="min-h-screen bg-[#FFFFFF] text-[#0B192C] py-16 sm:py-24 px-5 sm:px-8">
-      <div className="max-w-[820px] mx-auto space-y-12 text-[15px] leading-[1.7] text-[#475569]">
-        <header className="space-y-3 border-b border-[#E5E2DC] pb-8">
-          <p className="text-[12px] font-heading font-semibold uppercase tracking-[0.18em] text-[#B88A65]">
-            CADRE JURIDIQUE &amp; RÉGLEMENTAIRE
+    <div className="min-h-screen bg-[var(--bg)] text-[var(--text-primary)] py-16 sm:py-24 px-5 sm:px-8">
+      <div className="max-w-[820px] mx-auto space-y-10">
+        <div className="border-b border-[var(--border)] pb-8">
+          <p className="text-[11px] font-mono font-bold tracking-[0.18em] uppercase text-[#087B53] dark:text-[#E2BA6E] mb-3">
+            Cadre réglementaire &amp; LCEN
           </p>
-          <h1 className="font-heading font-bold text-[30px] sm:text-[38px] leading-[1.15] text-[#0B192C]">
-            Mentions Légales &amp; Conditions d&apos;Intervention
+          <h1 className="font-heading text-3xl sm:text-4xl font-extrabold tracking-tight text-[var(--text-primary)]">
+            Mentions légales &amp; Conditions générales
           </h1>
-        </header>
+          <p className="mt-3 text-sm text-[var(--text-secondary)]">
+            Conformément aux dispositions de la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l&apos;économie numérique (LCEN).
+          </p>
+        </div>
 
-        <section className="space-y-3">
-          <h2 className="font-heading font-bold text-[20px] text-[#0B192C]">
+        <section className="space-y-3 text-sm text-[var(--text-secondary)] leading-relaxed">
+          <h2 className="font-heading text-xl font-bold text-[var(--text-primary)]">
             1. Éditeur du site
           </h2>
-          <ul className="list-disc pl-5 space-y-1.5">
-            <li>
-              <strong className="text-[#0B192C]">Enseigne :</strong> Briser les Frontières — Mounir Byar
-            </li>
-            <li>
-              <strong className="text-[#0B192C]">Forme juridique :</strong> Entrepreneur individuel
-            </li>
-            <li>
-              <strong className="text-[#0B192C]">SIREN :</strong> 513 852 020
-            </li>
-            <li>
-              <strong className="text-[#0B192C]">Siège social :</strong> 1 Rue Charles Marq, 51100 Reims, France
-            </li>
-            <li>
-              <strong className="text-[#0B192C]">Directeur de la publication :</strong> Mounir Byar
-            </li>
-            <li>
-              <strong className="text-[#0B192C]">Téléphone :</strong>{" "}
-              <a href="tel:+33615177702" className="text-[#0B192C] font-medium hover:underline">
-                06 15 17 77 02
-              </a>
-            </li>
-            <li>
-              <strong className="text-[#0B192C]">E-mail :</strong>{" "}
-              <a
-                href="mailto:contact@briserlesfrontieres.fr"
-                className="text-[#0B192C] font-medium hover:underline"
-              >
-                contact@briserlesfrontieres.fr
-              </a>
-            </li>
+          <p>
+            Le site <strong className="text-[var(--text-primary)]">{SITE_CONFIG.url}</strong> est édité par{" "}
+            <strong className="text-[var(--text-primary)]">{SITE_CONFIG.founder}</strong>, fondateur et dirigeant de{" "}
+            <strong className="text-[var(--text-primary)]">{SITE_CONFIG.brand}</strong>.
+          </p>
+          <ul className="space-y-1.5 pl-4 list-disc">
+            <li><strong className="text-[var(--text-primary)]">SIREN :</strong> {SITE_CONFIG.siren}</li>
+            <li><strong className="text-[var(--text-primary)]">Adresse professionnelle :</strong> {SITE_CONFIG.address}, France</li>
+            <li><strong className="text-[var(--text-primary)]">Directeur de la publication :</strong> {SITE_CONFIG.founder}</li>
+            <li><strong className="text-[var(--text-primary)]">Téléphone :</strong> {SITE_CONFIG.phoneDisplay}</li>
+            <li><strong className="text-[var(--text-primary)]">Courriel :</strong> {SITE_CONFIG.email}</li>
           </ul>
         </section>
 
-        <section className="space-y-3">
-          <h2 className="font-heading font-bold text-[20px] text-[#0B192C]">
-            2. Hébergement
+        <section className="space-y-3 text-sm text-[var(--text-secondary)] leading-relaxed">
+          <h2 className="font-heading text-xl font-bold text-[var(--text-primary)]">
+            2. Hébergement &amp; localisation des données
           </h2>
           <p>
-            Le site <strong className="text-[#0B192C]">briserlesfrontieres.fr</strong> est hébergé par{" "}
-            <strong className="text-[#0B192C]">Vercel Inc.</strong>, 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis (infrastructure cloud sécurisée HTTPS).
+            Le site est hébergé par <strong className="text-[var(--text-primary)]">Vercel Inc.</strong>, 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis (site : https://vercel.com).
+          </p>
+          <p>
+            Les transferts de données techniques hors Union européenne sont encadrés par l&apos;adhésion de l&apos;hébergeur au{" "}
+            <strong className="text-[var(--text-primary)]">EU-US Data Privacy Framework (DPF)</strong> et par les{" "}
+            <strong className="text-[var(--text-primary)]">Clauses Contractuelles Types (CCT)</strong> adoptées par la Commission européenne, conformément aux articles 44 et suivants du RGPD.
           </p>
         </section>
 
-        <section className="space-y-3">
-          <h2 className="font-heading font-bold text-[20px] text-[#0B192C]">
+        <section className="space-y-3 text-sm text-[var(--text-secondary)] leading-relaxed">
+          <h2 className="font-heading text-xl font-bold text-[var(--text-primary)]">
             3. Propriété intellectuelle
           </h2>
           <p>
-            L&apos;ensemble des contenus rédactionnels, structures méthodologiques, grilles d&apos;évaluation (dont la{" "}
-            <strong className="text-[#0B192C]">Grille Score 24</strong>) et la méthode propriétaire{" "}
-            <strong className="text-[#0B192C]">Méthode propriétaire C.O.M.E.S.</strong> sont la propriété exclusive de Mounir Byar / Briser les Frontières. Toute reproduction, représentation ou exploitation sans autorisation écrite préalable est interdite.
+            L&apos;ensemble des contenus présents sur ce site (textes, structure, méthodologies, livrables, outil{" "}
+            <strong className="text-[var(--text-primary)]">Grille Score 24</strong> et{" "}
+            <strong className="text-[var(--text-primary)]">Méthode propriétaire C.O.M.E.S.</strong>) relève de la propriété exclusive de {SITE_CONFIG.founder} / {SITE_CONFIG.brand}. Toute reproduction, représentation ou exploitation sans autorisation écrite préalable est interdite.
           </p>
         </section>
 
-        <section className="space-y-3">
-          <h2 className="font-heading font-bold text-[20px] text-[#0B192C]">
+        <section className="space-y-3 text-sm text-[var(--text-secondary)] leading-relaxed">
+          <h2 className="font-heading text-xl font-bold text-[var(--text-primary)]">
             4. Nature des prestations &amp; cadre non clinique
           </h2>
           <p>
-            Les interventions réalisées par Briser les Frontières relèvent exclusivement du conseil en organisation opérationnelle, de l&apos;amélioration des conditions de travail et de la prévention primaire des risques psychosociaux (articles L4121-1 à L4121-3 du Code du travail — intégration DUERP). Elles ne constituent en aucun cas un acte médical, psychologique, clinique ou thérapeutique.
+            Les prestations de {SITE_CONFIG.brand} relèvent exclusivement du conseil en organisation du travail, de l&apos;ergonomie opérationnelle, de l&apos;hygiène numérique et de la prévention organisationnelle des risques psychosociaux (articles L4121-1 à L4121-3 et L1222-9 du Code du travail).
+          </p>
+          <p>
+            Elles ne constituent en aucun cas un acte médical, psychologique, psychiatrique ou paramédical, et ne se substituent pas à la médecine du travail ni à un suivi de santé individuel.
           </p>
         </section>
 
-        <section className="space-y-3">
-          <h2 className="font-heading font-bold text-[20px] text-[#0B192C]">
-            5. Devis, Intervention Pilote &amp; enjeux OETH
+        <section className="space-y-3 text-sm text-[var(--text-secondary)] leading-relaxed">
+          <h2 className="font-heading text-xl font-bold text-[var(--text-primary)]">
+            5. Conditions commerciales B2B &amp; Éligibilité OETH
           </h2>
           <p>
-            Chaque Intervention Pilote ou mission C.O.M.E.S. fait l&apos;objet d&apos;un devis écrit préalable précisant le périmètre, la durée et les livrables. L&apos;Intervention Pilote est facturée sur devis et son montant est intégralement déduit (100 %) si l&apos;entreprise décide de poursuivre avec un déploiement C.O.M.E.S. Le cadrage tient compte des enjeux réglementaires OETH / DOETH (articles L5212-2 et D5212-22 du Code du travail) auxquels les entreprises assujetties peuvent prétendre selon leur situation.
+            Tout engagement débute par un <strong className="text-[var(--text-primary)]">échange de cadrage gratuit de 15 minutes</strong> (sans engagement). L&apos;Intervention Pilote / Diagnostic Express ainsi que les missions d&apos;accompagnement C.O.M.E.S. (1 à 3 mois) font l&apos;objet d&apos;un devis écrit préalable précisant le périmètre, la durée, les livrables et les conditions financières.
           </p>
+          <p>{OETH_ELIGIBILITY_STATEMENT}</p>
         </section>
 
-        <section className="space-y-3">
-          <h2 className="font-heading font-bold text-[20px] text-[#0B192C]">
-            6. Données personnelles
-          </h2>
-          <p>
-            Pour connaître les modalités de traitement de vos données personnelles et exercer vos droits conformément au RGPD, consultez la{" "}
-            <Link
-              href="/politique-confidentialite"
-              className="text-[#0B192C] font-semibold underline decoration-[#B88A65] underline-offset-4"
-            >
-              Politique de confidentialité
-            </Link>
-            .
-          </p>
-        </section>
-
-        <div className="pt-6 border-t border-[#E5E2DC]">
-          <Link
-            href="/"
-            className="text-[14px] font-heading font-semibold text-[#0B192C] hover:text-[#B88A65] transition-colors"
-          >
+        <div className="pt-8 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-4 text-sm">
+          <Link href="/" className="font-semibold text-[#087B53] dark:text-[#34D399] hover:underline">
             ← Retour à l&apos;accueil
+          </Link>
+          <Link href="/politique-confidentialite" className="text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:underline">
+            Politique de confidentialité (RGPD) →
           </Link>
         </div>
       </div>
-    </main>
+    </div>
   );
 }
