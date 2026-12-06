@@ -32,7 +32,21 @@ export default function Footer() {
 
         <div className="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-[12px] text-slate-400">
           <p>© {new Date().getFullYear()} Briser les Frontières — Tous droits réservés.</p>
-          <nav aria-label="Liens légaux" className="flex flex-wrap items-center gap-6">
+          <nav aria-label="Liens légaux et documents" className="flex flex-wrap items-center gap-6">
+            <a
+              href="/downloads/Briser-les-Frontieres-Brochure-2026-2027.pdf"
+              download
+              className="text-[#B88A65] hover:text-[#FFFFFF] transition-colors"
+            >
+              Brochure B2B (PDF · 4 p.)
+            </a>
+            <a
+              href="/downloads/Briser-les-Frontieres-Plaquette-3-Volets-2026-2027.pdf"
+              download
+              className="hover:text-[#FFFFFF] transition-colors"
+            >
+              Plaquette 3 volets (PDF)
+            </a>
             <Link href="/conditions-generales" className="hover:text-[#FFFFFF] transition-colors">
               Mentions légales
             </Link>

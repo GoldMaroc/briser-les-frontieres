@@ -418,7 +418,7 @@ export default function QuietLuxuryLanding() {
               C.O.M.E.S. : cinq étapes d&apos;ingénierie organisationnelle.
             </h2>
             <p className="mt-4 text-[16px] leading-[1.65] text-[#475569]">
-              Une séquence opérationnelle déposée à l&apos;INPI, conçue pour traiter méthodiquement les causes matérielles et organisationnelles de la surcharge — sans jargon psychologique.
+              Méthode propriétaire C.O.M.E.S. : une séquence opérationnelle conçue pour traiter méthodiquement les causes matérielles et organisationnelles de la surcharge — sans jargon psychologique.
             </p>
           </div>
 

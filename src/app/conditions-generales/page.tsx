@@ -4,7 +4,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Mentions Légales & Conditions d'Intervention",
   description:
-    "Mentions légales de Briser les Frontières (Mounir Byar, SIREN 513 852 020, Reims), hébergement, propriété intellectuelle C.O.M.E.S.® et cadre non clinique des interventions en entreprise.",
+    "Mentions légales de Briser les Frontières (Mounir Byar, SIREN 513 852 020, Reims), hébergement, propriété intellectuelle (Méthode propriétaire C.O.M.E.S.) et cadre non clinique des interventions en entreprise.",
 };
 
 export default function ConditionsGenerales() {
@@ -75,7 +75,7 @@ export default function ConditionsGenerales() {
           <p>
             L&apos;ensemble des contenus rédactionnels, structures méthodologiques, grilles d&apos;évaluation (dont la{" "}
             <strong className="text-[#0B192C]">Grille Score 24</strong>) et la méthode propriétaire{" "}
-            <strong className="text-[#0B192C]">C.O.M.E.S.®</strong> (déposée à l&apos;INPI) sont la propriété exclusive de Mounir Byar / Briser les Frontières. Toute reproduction, représentation ou exploitation sans autorisation écrite préalable est interdite.
+            <strong className="text-[#0B192C]">Méthode propriétaire C.O.M.E.S.</strong> sont la propriété exclusive de Mounir Byar / Briser les Frontières. Toute reproduction, représentation ou exploitation sans autorisation écrite préalable est interdite.
           </p>
         </section>
 
