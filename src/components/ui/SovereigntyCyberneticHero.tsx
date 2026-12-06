@@ -204,6 +204,15 @@ export default function SovereigntyCyberneticHero() {
             </tbody>
           </table>
         </div>
+
+        <div>
+          <Link
+            href="/observatoire"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-[#087B53] dark:text-[#E2BA6E] hover:underline"
+          >
+            <span>Explorer les données &amp; l&apos;observatoire →</span>
+          </Link>
+        </div>
       </section>
 
       {/* 3. L'INTERVENTION PILOTE */}

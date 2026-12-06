@@ -40,6 +40,9 @@ export default function Footer() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-[12px] text-slate-400">
           <p>© {new Date().getFullYear()} {SITE_CONFIG.brand} — Tous droits réservés.</p>
           <nav aria-label="Liens légaux" className="flex flex-wrap items-center gap-6">
+            <Link href="/observatoire" className="hover:text-white transition-colors">
+              Observatoire &amp; Données
+            </Link>
             <a
               href={SITE_CONFIG.brochurePdfPath}
               download

@@ -5,6 +5,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const staticRoutes = [
     { path: "", priority: 1.0 },
+    { path: "/observatoire", priority: 0.9 },
     { path: "/oeth", priority: 0.9 },
     { path: "/conditions-generales", priority: 0.4 },
     { path: "/politique-confidentialite", priority: 0.4 },

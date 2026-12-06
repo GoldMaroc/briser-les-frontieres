@@ -135,11 +135,11 @@ export default function RootLayout({
               },
               "founder": {
                 "@type": "Person",
-                "name": "Mounir BYAR",
-                "jobTitle": "Fondateur & Consultant en Ingénierie de la Souveraineté Cognitive",
+                "name": "Mounir Byar",
+                "jobTitle": "Fondateur de Briser les Frontières",
               },
               "description":
-                "Cabinet d'Ingénierie de la Souveraineté Cognitive (B2B, B2G, Particuliers). Méthode C.O.M.E.S., prévention des RPS, déduction OETH 30 % (Art. D5212-22) et Protocole Life-Reset.",
+                "Intervention opérationnelle en PME (20 à 150 salariés, Reims, Grand Est & France) : réduction de la surcharge mentale, prévention RPS intégrable au DUERP, Méthode propriétaire C.O.M.E.S., Grille Score 24 et éligibilité OETH 30 % HT (art. D5212-22).",
             }),
           }}
         />
