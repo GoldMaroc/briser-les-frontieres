@@ -1,66 +1,127 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Mentions Légales & Conditions Générales — Briser les Frontières",
+  title: "Mentions Légales & Conditions d'Intervention",
   description:
-    "Mentions légales, SIREN 513 852 020, propriété intellectuelle INPI C.O.M.E.S.® et conditions générales de prestation.",
+    "Mentions légales de Briser les Frontières (Mounir Byar, SIREN 513 852 020, Reims), hébergement, propriété intellectuelle C.O.M.E.S.® et cadre non clinique des interventions en entreprise.",
 };
 
 export default function ConditionsGenerales() {
   return (
-    <div className="min-h-screen bg-[var(--bg)] text-[var(--text-primary)] py-16 sm:py-24 px-4 sm:px-6 lg:px-12">
-      <div className="max-w-4xl mx-auto space-y-10 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-        <div className="space-y-3 border-b border-[var(--border)] pb-8">
-          <span className="text-xs font-mono uppercase tracking-widest text-[#087B53] dark:text-[#34D399] font-bold">
+    <main className="min-h-screen bg-[#FFFFFF] text-[#0B192C] py-16 sm:py-24 px-5 sm:px-8">
+      <div className="max-w-[820px] mx-auto space-y-12 text-[15px] leading-[1.7] text-[#475569]">
+        <header className="space-y-3 border-b border-[#E5E2DC] pb-8">
+          <p className="text-[12px] font-heading font-semibold uppercase tracking-[0.18em] text-[#B88A65]">
             CADRE JURIDIQUE &amp; RÉGLEMENTAIRE
-          </span>
-          <h1 className="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900 dark:text-white">
-            Mentions Légales &amp; Conditions Générales
+          </p>
+          <h1 className="font-heading font-bold text-[30px] sm:text-[38px] leading-[1.15] text-[#0B192C]">
+            Mentions Légales &amp; Conditions d&apos;Intervention
           </h1>
-        </div>
+        </header>
 
         <section className="space-y-3">
-          <h2 className="font-heading font-extrabold text-xl text-slate-900 dark:text-white">
-            1. Éditeur &amp; Identité Légale
+          <h2 className="font-heading font-bold text-[20px] text-[#0B192C]">
+            1. Éditeur du site
           </h2>
           <ul className="list-disc pl-5 space-y-1.5">
-            <li><strong>Enseigne / Raison sociale :</strong> BRISER LES FRONTIÈRES — Mounir BYAR</li>
-            <li><strong>Forme juridique :</strong> Entrepreneur individuel (Micro-entreprise)</li>
-            <li><strong>SIREN :</strong> 513 852 020</li>
-            <li><strong>Siège social :</strong> 1 Rue Charles Marq, 51100 Reims, France</li>
-            <li><strong>Téléphone :</strong> 06 15 17 77 02</li>
-            <li><strong>Email :</strong> contact@briserlesfrontieres.fr</li>
-            <li><strong>Activité :</strong> Conseil en ingénierie cognitive, neuro-ergonomie, prévention des RPS et accompagnement organisationnel (Méthode C.O.M.E.S.® déposée INPI).</li>
+            <li>
+              <strong className="text-[#0B192C]">Enseigne :</strong> Briser les Frontières — Mounir Byar
+            </li>
+            <li>
+              <strong className="text-[#0B192C]">Forme juridique :</strong> Entrepreneur individuel
+            </li>
+            <li>
+              <strong className="text-[#0B192C]">SIREN :</strong> 513 852 020
+            </li>
+            <li>
+              <strong className="text-[#0B192C]">Siège social :</strong> 1 Rue Charles Marq, 51100 Reims, France
+            </li>
+            <li>
+              <strong className="text-[#0B192C]">Directeur de la publication :</strong> Mounir Byar
+            </li>
+            <li>
+              <strong className="text-[#0B192C]">Téléphone :</strong>{" "}
+              <a href="tel:+33615177702" className="text-[#0B192C] font-medium hover:underline">
+                06 15 17 77 02
+              </a>
+            </li>
+            <li>
+              <strong className="text-[#0B192C]">E-mail :</strong>{" "}
+              <a
+                href="mailto:contact@briserlesfrontieres.fr"
+                className="text-[#0B192C] font-medium hover:underline"
+              >
+                contact@briserlesfrontieres.fr
+              </a>
+            </li>
           </ul>
         </section>
 
         <section className="space-y-3">
-          <h2 className="font-heading font-extrabold text-xl text-slate-900 dark:text-white">
-            2. Propriété Intellectuelle (INPI)
+          <h2 className="font-heading font-bold text-[20px] text-[#0B192C]">
+            2. Hébergement
           </h2>
           <p>
-            L&apos;ensemble des contenus, grilles de diagnostic, protocoles opérationnels, Standard Operating Procedures (SOP), la méthodologie propriétaire <strong>C.O.M.E.S.</strong> (déposée à l&apos;INPI) et le Protocole <strong>Life-Reset</strong> sont la propriété exclusive de Mounir BYAR / Briser les Frontières. Toute reproduction ou utilisation commerciale sans autorisation écrite préalable est strictement interdite.
+            Le site <strong className="text-[#0B192C]">briserlesfrontieres.fr</strong> est hébergé par{" "}
+            <strong className="text-[#0B192C]">Vercel Inc.</strong>, 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis (infrastructure cloud sécurisée HTTPS).
           </p>
         </section>
 
         <section className="space-y-3">
-          <h2 className="font-heading font-extrabold text-xl text-slate-900 dark:text-white">
-            3. Prestations B2B / OETH &amp; Sécurité URSSAF
+          <h2 className="font-heading font-bold text-[20px] text-[#0B192C]">
+            3. Propriété intellectuelle
           </h2>
           <p>
-            Les missions réalisées pour les entreprises tiennent compte des enjeux réglementaires liés à l&apos;OETH (et des dispositifs de déduction auxquels les entreprises peuvent prétendre selon leur situation). Les interventions ergonomiques au domicile des télétravailleurs s&apos;inscrivent dans le cadre légal de l&apos;Article L1222-9 du Code du travail ou du CESU préfinancé.
+            L&apos;ensemble des contenus rédactionnels, structures méthodologiques, grilles d&apos;évaluation (dont la{" "}
+            <strong className="text-[#0B192C]">Grille Score 24</strong>) et la méthode propriétaire{" "}
+            <strong className="text-[#0B192C]">C.O.M.E.S.®</strong> (déposée à l&apos;INPI) sont la propriété exclusive de Mounir Byar / Briser les Frontières. Toute reproduction, représentation ou exploitation sans autorisation écrite préalable est interdite.
           </p>
         </section>
 
         <section className="space-y-3">
-          <h2 className="font-heading font-extrabold text-xl text-slate-900 dark:text-white">
-            4. Audit Initial Payant &amp; Prestations Particuliers (Protocole Life-Reset)
+          <h2 className="font-heading font-bold text-[20px] text-[#0B192C]">
+            4. Nature des prestations &amp; cadre non clinique
           </h2>
           <p>
-            Tout accompagnement (B2B, B2G ou Particulier) débute par un audit initial payant (60 € pour un Audit d&apos;Immersion individuel de 60 minutes, ou chiffrage sur devis pour les organisations). Le montant de cet audit est <strong>intégralement déduit (100 %)</strong> de votre facture si la démarche se poursuit avec la méthode C.O.M.E.S. Les interventions auprès des particuliers dans le cadre du Protocole Life-Reset font l&apos;objet d&apos;une facturation directe transparente (hors dispositif Services à la Personne, l&apos;habilitation SAP n&apos;étant pas activée à ce jour).
+            Les interventions réalisées par Briser les Frontières relèvent exclusivement du conseil en organisation opérationnelle, de l&apos;amélioration des conditions de travail et de la prévention primaire des risques psychosociaux (articles L4121-1 à L4121-3 du Code du travail — intégration DUERP). Elles ne constituent en aucun cas un acte médical, psychologique, clinique ou thérapeutique.
           </p>
         </section>
+
+        <section className="space-y-3">
+          <h2 className="font-heading font-bold text-[20px] text-[#0B192C]">
+            5. Devis, Intervention Pilote &amp; enjeux OETH
+          </h2>
+          <p>
+            Chaque Intervention Pilote ou mission C.O.M.E.S. fait l&apos;objet d&apos;un devis écrit préalable précisant le périmètre, la durée et les livrables. L&apos;Intervention Pilote est facturée sur devis et son montant est intégralement déduit (100 %) si l&apos;entreprise décide de poursuivre avec un déploiement C.O.M.E.S. Le cadrage tient compte des enjeux réglementaires OETH / DOETH (articles L5212-2 et D5212-22 du Code du travail) auxquels les entreprises assujetties peuvent prétendre selon leur situation.
+          </p>
+        </section>
+
+        <section className="space-y-3">
+          <h2 className="font-heading font-bold text-[20px] text-[#0B192C]">
+            6. Données personnelles
+          </h2>
+          <p>
+            Pour connaître les modalités de traitement de vos données personnelles et exercer vos droits conformément au RGPD, consultez la{" "}
+            <Link
+              href="/politique-confidentialite"
+              className="text-[#0B192C] font-semibold underline decoration-[#B88A65] underline-offset-4"
+            >
+              Politique de confidentialité
+            </Link>
+            .
+          </p>
+        </section>
+
+        <div className="pt-6 border-t border-[#E5E2DC]">
+          <Link
+            href="/"
+            className="text-[14px] font-heading font-semibold text-[#0B192C] hover:text-[#B88A65] transition-colors"
+          >
+            ← Retour à l&apos;accueil
+          </Link>
+        </div>
       </div>
-    </div>
+    </main>
   );
 }
