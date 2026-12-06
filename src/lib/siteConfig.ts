@@ -1,4 +1,4 @@
-// TODO : vérifier le SMIC horaire brut officiel sur urssaf.fr avant mise en production
+// SMIC horaire brut officiel confirmé au 1er décembre 2026 (source URSSAF) : 12,51 €
 export const SMIC_HORAIRE_BRUT = 12.51;
 export const SMIC_MENSUEL_BRUT = 1897.35;
 export const SMIC_DATE_VIGUEUR = "1er décembre 2026";

@@ -10,6 +10,7 @@ import ThemeToggle from "@/components/ui/ThemeToggle";
 const navSteps = [
   { href: "/#pilote", label: "Intervention Pilote" },
   { href: "/#methode", label: "Méthode" },
+  { href: "/observatoire", label: "Observatoire" },
   { href: "/oeth", label: "OETH −30 %" },
 ];
 
