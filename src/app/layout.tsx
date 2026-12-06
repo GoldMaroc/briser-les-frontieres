@@ -1,21 +1,41 @@
 import type { Metadata } from "next";
-import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import CookieBanner from "@/components/layout/CookieBanner";
 
-const plusJakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
-  variable: "--font-heading-google",
+const dmSans = localFont({
+  src: [
+    {
+      path: "../fonts/DMSans-Regular.ttf",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../fonts/DMSans-Medium.ttf",
+      weight: "500",
+      style: "normal",
+    },
+    {
+      path: "../fonts/DMSans-Bold.ttf",
+      weight: "700",
+      style: "normal",
+    },
+  ],
+  variable: "--font-sans",
   display: "swap",
 });
 
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-sans-google",
+const dmMono = localFont({
+  src: [
+    {
+      path: "../fonts/DMMono-Regular.ttf",
+      weight: "400",
+      style: "normal",
+    },
+  ],
+  variable: "--font-mono",
   display: "swap",
 });
 
@@ -25,49 +45,50 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   title: {
-    default:
-      "Briser les Frontières — Prévention surcharge mentale, RPS & organisation terrain (Reims, Marne, Grand Est)",
+    default: "Briser les Frontières — L'Ingénierie de la Souveraineté Cognitive | Mounir BYAR",
     template: "%s | Briser les Frontières",
   },
   description:
-    "Mounir Byar intervient en entreprise (PME/ETI 20 à 150 salariés, Reims, Marne, Grand Est) pour réduire la surcharge mentale, prévenir les RPS (DUERP art. L4121-1) et structurer l'organisation opérationnelle par une Intervention Pilote.",
+    "Ingénierie de la Souveraineté Cognitive par Mounir BYAR. Méthode propriétaire C.O.M.E.S. B2B/B2G, prévention RPS & DUERP, prise en compte des enjeux OETH pour les entreprises (Art. D5212-22) et Protocole Life-Reset Individuel.",
   keywords: [
-    "prévention RPS Reims",
-    "surcharge mentale entreprise Grand Est",
-    "DUERP articles L4121-1 L4121-3",
-    "intervention pilote organisation PME",
+    "ingénierie de la souveraineté cognitive",
     "méthode COMES",
-    "Grille Score 24",
-    "OETH DOETH DSN avril",
+    "déduction OETH",
+    "DOETH DSN",
     "article D5212-22",
-    "absentéisme PME Marne",
-    "Mounir Byar",
-    "Briser les Frontières",
+    "prévention RPS",
+    "charge cognitive",
+    "neuro-ergonomie",
+    "burn-out",
+    "QVCT",
+    "France Travail B2G",
+    "protocole Life-Reset",
+    "accompagnement individuel Reims",
+    "Mounir BYAR",
   ],
-  authors: [{ name: "Mounir Byar" }],
+  authors: [{ name: "Mounir BYAR" }],
   openGraph: {
     type: "website",
     locale: "fr_FR",
     url: "https://briserlesfrontieres.fr",
     siteName: "Briser les Frontières",
-    title:
-      "Briser les Frontières — Réduisez la surcharge mentale et l'absentéisme de vos équipes",
+    title: "Briser les Frontières — L'Ingénierie de la Souveraineté Cognitive",
     description:
-      "Intervention terrain pour dirigeants, DRH et DAF de PME/ETI (Reims, Marne, Grand Est). Format d'entrée Intervention Pilote, Grille Score 24, conformité DUERP et prise en compte OETH.",
+      "La Méthode propriétaire C.O.M.E.S. réduit la surcharge cognitive, prévient l'épuisement professionnel et intègre vos obligations DUERP et enjeux OETH.",
     images: [
       {
         url: "/og-briser-les-frontieres.jpg",
         width: 1200,
         height: 630,
-        alt: "Briser les Frontières — Mounir Byar",
+        alt: "Briser les Frontières — L'Ingénierie de la Souveraineté Cognitive",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Briser les Frontières — Intervention terrain RPS & organisation PME",
+    title: "Briser les Frontières — L'Ingénierie de la Souveraineté Cognitive",
     description:
-      "Mounir Byar · Intervention Pilote ½ journée ou 1 journée · Reims, Marne & Grand Est.",
+      "Méthode propriétaire C.O.M.E.S. · Prévention RPS & DUERP · Enjeux OETH Entreprises · Protocole Life-Reset.",
     images: ["/og-briser-les-frontieres.jpg"],
   },
   icons: {
@@ -76,8 +97,11 @@ export const metadata: Metadata = {
       { url: "/icon-48x48.png", sizes: "48x48", type: "image/png" },
       { url: "/icon-96x96.png", sizes: "96x96", type: "image/png" },
       { url: "/icon-192x192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icon-512x512.png", sizes: "512x512", type: "image/png" },
     ],
-    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+    apple: [
+      { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+    ],
     shortcut: "/favicon.ico",
   },
 };
@@ -90,42 +114,42 @@ export default function RootLayout({
   return (
     <html
       lang="fr"
-      className={`${plusJakarta.variable} ${inter.variable} h-full antialiased scroll-smooth`}
+      data-theme="light"
+      className={`${dmSans.variable} ${dmMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#FFFFFF] text-[#0B192C] font-sans selection:bg-[#B88A65]/25 selection:text-[#0B192C]">
+      <body className="min-h-full flex flex-col bg-[var(--bg)] text-[var(--text-primary)] relative font-sans selection:bg-[#087B53]/20 transition-colors duration-280">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "ProfessionalService",
-              name: "Briser les Frontières",
-              image: "https://briserlesfrontieres.fr/images/mounir-byar-studio.jpg",
+              "name": "Briser les Frontières",
+              "image": "https://briserlesfrontieres.fr/og-briser-les-frontieres.jpg",
               "@id": "https://briserlesfrontieres.fr/#organization",
-              url: "https://briserlesfrontieres.fr",
-              telephone: "+33615177702",
-              email: "contact@briserlesfrontieres.fr",
-              taxID: "513852020",
-              address: {
+              "url": "https://briserlesfrontieres.fr",
+              "telephone": "+33615177702",
+              "email": "contact@briserlesfrontieres.fr",
+              "taxID": "513852020",
+              "address": {
                 "@type": "PostalAddress",
-                streetAddress: "1 Rue Charles Marq",
-                addressLocality: "Reims",
-                postalCode: "51100",
-                addressCountry: "FR",
+                "streetAddress": "1 Rue Charles Marq",
+                "addressLocality": "Reims",
+                "postalCode": "51100",
+                "addressCountry": "FR",
               },
-              areaServed: ["Reims", "Marne", "Grand Est", "France"],
-              founder: {
+              "founder": {
                 "@type": "Person",
-                name: "Mounir Byar",
-                jobTitle: "Fondateur de Briser les Frontières",
+                "name": "Mounir BYAR",
+                "jobTitle": "Fondateur & Consultant en Ingénierie de la Souveraineté Cognitive",
               },
-              description:
-                "Intervention opérationnelle terrain en entreprise (PME/ETI) : réduction de la surcharge mentale, structuration organisationnelle, prévention concrète des RPS et conformité DUERP.",
+              "description":
+                "Cabinet d'Ingénierie de la Souveraineté Cognitive (B2B, B2G, Particuliers). Méthode C.O.M.E.S., prévention des RPS, déduction OETH 30 % (Art. D5212-22) et Protocole Life-Reset.",
             }),
           }}
         />
         <Header />
-        <div className="flex-1">{children}</div>
+        <main className="flex-1">{children}</main>
         <Footer />
         <CookieBanner />
       </body>

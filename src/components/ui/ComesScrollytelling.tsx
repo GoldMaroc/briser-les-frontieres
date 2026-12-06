@@ -126,7 +126,7 @@ export default function ComesScrollytelling() {
           {/* EN-TÊTE FIXE */}
           <div className="mb-6 sm:mb-8 text-left">
             <span className="text-[11px] font-mono uppercase tracking-[0.22em] text-[#087B53] dark:text-[#E2BA6E] font-bold">
-              PROPRIÉTÉ INTELLECTUELLE INPI · 5 PILIERS OPÉRATIONNELS
+              MÉTHODE PROPRIÉTAIRE C.O.M.E.S. · 5 PILIERS OPÉRATIONNELS
             </span>
             <h2 className="font-heading font-extrabold text-2xl sm:text-4xl lg:text-5xl text-[var(--text-primary)] tracking-tight mt-1.5">
               L&apos;Architecture Complète de la Méthode C.O.M.E.S.

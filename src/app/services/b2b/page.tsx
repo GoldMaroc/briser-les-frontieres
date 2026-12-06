@@ -201,15 +201,15 @@ export default function ServicesB2BPage() {
               <span className="text-[11px] font-mono uppercase font-bold text-[#087B53] dark:text-[#34D399]">DRH &amp; QVCT</span>
               <h3 className="font-heading font-extrabold text-xl text-slate-900 dark:text-white">Prévention RPS &amp; DUERP</h3>
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                Diagnostic anonymisé par service livré sous 72 h, réduction de l&apos;absentéisme (−23 % en moyenne), plan de prévention intégrable au DUERP et sécurisation des retours post-arrêt long.
+                Diagnostic anonymisé par service livré sous 48 à 72 h, plan de prévention opérationnel directement intégrable au DUERP (Art. L4121-1 à L4121-3) et sécurisation des retours post-arrêt long.
               </p>
             </div>
 
             <div className="p-7 rounded-2xl bg-white dark:bg-[#0D1B2A] border-2 border-slate-200 dark:border-white/10 space-y-3">
               <span className="text-[11px] font-mono uppercase font-bold text-amber-800 dark:text-[#E2BA6E]">DAF &amp; Achats</span>
-              <h3 className="font-heading font-extrabold text-xl text-slate-900 dark:text-white">ROI Fiscal &amp; Sécurité URSSAF</h3>
+              <h3 className="font-heading font-extrabold text-xl text-slate-900 dark:text-white">Sécurité juridique &amp; enjeux OETH</h3>
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                Conversion directe d&apos;une pénalité OETH en investissement utile (30 % HT déductibles), packaging juridique blindé Art. L1222-9 / CESU préfinancé contre tout risque de requalification en avantage en nature.
+                Encadrement contractuel B2B strict au titre des obligations légales de prévention et de télétravail (Art. L1222-9), intégrant les enjeux de maintien dans l&apos;emploi et le cadre OETH post-écrêtement (depuis le 1er janvier 2025).
               </p>
             </div>
 

@@ -188,7 +188,7 @@ export default function AgendaDoctolib() {
                   Mounir BYAR
                 </h3>
                 <p className="text-xs text-slate-600 dark:text-slate-300 font-medium font-sans">
-                  Briser les Frontières · Ingénierie de la Souveraineté Cognitive · Méthode C.O.M.E.S.®
+                  Briser les Frontières · Ingénierie de la Souveraineté Cognitive · Méthode propriétaire C.O.M.E.S.
                 </p>
               </div>
             </div>

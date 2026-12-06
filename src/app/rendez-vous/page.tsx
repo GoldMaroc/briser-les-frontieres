@@ -32,7 +32,7 @@ export default function RendezVousPage() {
             <span>•</span>
             <span>📍 1 Rue Charles Marq, 51100 Reims</span>
             <span>•</span>
-            <span className="text-[#087B53] dark:text-[#34D399] font-bold">✓ Méthode C.O.M.E.S.® · INPI</span>
+            <span className="text-[#087B53] dark:text-[#34D399] font-bold">✓ Méthode propriétaire C.O.M.E.S.</span>
           </div>
         </div>
 

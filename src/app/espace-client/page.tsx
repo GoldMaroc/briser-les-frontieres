@@ -3,7 +3,7 @@ import Link from "next/link";
 import ArrowIcon from "@/components/ui/ArrowIcon";
 
 export const metadata: Metadata = {
-  title: "Espace Client C.O.M.E.S.® — Suivi & Livrables",
+  title: "Espace Client C.O.M.E.S. — Suivi & Livrables",
   description:
     "Accédez à votre espace confidentiel Briser les Frontières : suivi de l'Indice de Souveraineté Cognitive, fiches SOP, factures ventilées et attestations OETH.",
 };
@@ -18,7 +18,7 @@ export default function EspaceClientPage() {
           </span>
 
           <h1 className="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900 dark:text-white tracking-tight">
-            Espace Client C.O.M.E.S.®
+            Espace Client C.O.M.E.S.
           </h1>
 
           <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-xl mx-auto">

@@ -31,7 +31,7 @@ export const PRODUCTS_CATALOG: Record<string, ProductCatalogItem> = {
       "Cartographie de charge cognitive livrée sous 72 h",
       "Élimination de l'entropie matérielle et administrative",
       "Attestation fiscale OETH incluse (30 % HT déductibles)",
-      "Éligible au financement télétravail Art. L1222-9 / CESU",
+      "Encadré au titre de l'ergonomie et du télétravail (Art. L1222-9)",
     ],
   },
   "b2b-niveau-2": {

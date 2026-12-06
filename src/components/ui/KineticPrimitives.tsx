@@ -141,7 +141,7 @@ const DRUM_PROMPTS = [
     tag: "B2B · DRH",
     metric: "−68 %",
     title: "Réduction de la surcharge cognitive en 90 jours",
-    sub: "Méthode C.O.M.E.S.® · Postes de travail & télétravail Art. L1222-9.",
+    sub: "Méthode propriétaire C.O.M.E.S. · Postes de travail & télétravail Art. L1222-9.",
     href: "/services/b2b",
   },
   {

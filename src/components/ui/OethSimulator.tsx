@@ -4,7 +4,7 @@ import { useState, useMemo } from "react";
 import Link from "next/link";
 import ArrowIcon from "@/components/ui/ArrowIcon";
 
-const SMIC_HORAIRE = 11.88; // Base légale 2025/2026 (600 × 11,88 € = 7 128 €)
+const SMIC_HORAIRE = 12.51; // SMIC horaire brut officiel en vigueur au 1er décembre 2026 (URSSAF / BOSS)
 
 function formatEuros(val: number) {
   return new Intl.NumberFormat("fr-FR", {
@@ -36,9 +36,10 @@ export default function OethSimulator({ compact = false }: { compact?: boolean }
     const tauxDirect = safeEtp > 0 ? (safeTh / safeEtp) * 100 : 0;
     const manquants = Math.max(0, obligation - safeTh);
 
+    // Barème légal (Art. D5212-20) : 20-249 = 400x, 250-749 = 500x, 750+ = 600x SMIC horaire brut
     let coeff = 400;
     if (safeEtp >= 750) coeff = 600;
-    else if (safeEtp >= 200) coeff = 500;
+    else if (safeEtp >= 250) coeff = 500;
 
     const coutUnitaireManquant = coeff * SMIC_HORAIRE;
     const contributionBrute = manquants * coutUnitaireManquant;

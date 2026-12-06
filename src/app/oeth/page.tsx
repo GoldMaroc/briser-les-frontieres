@@ -28,7 +28,7 @@ const OETH_FAQ = [
   },
   {
     q: "Les interventions au domicile du salarié en télétravail sont-elles sécurisées URSSAF ?",
-    r: "Oui. Nos missions sont contractuellement encadrées au titre des obligations légales de l'employeur en matière d'ergonomie et de conformité du poste de télétravail (Article L1222-9 du Code du travail), ou financées via le dispositif du CESU préfinancé, excluant tout risque de requalification en avantage en nature.",
+    r: "Oui. Les missions sont contractuellement encadrées au titre des obligations légales de l'employeur en matière d'ergonomie, de prévention des risques et de conformité du poste de télétravail (Articles L4121-1 à L4121-3 et L1222-9 du Code du travail), dans un cadre B2B strict excluant tout risque de requalification en avantage en nature.",
   },
 ];
 
@@ -107,7 +107,7 @@ export default function OethPage() {
                 Déclaration nette en DSN d&apos;avril
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                Imputation jusqu&apos;à 50 % (taux direct &lt; 3 %) ou <strong>75 %</strong> (taux direct ≥ 3 %) lors de la DSN d&apos;avril N+1 (échéances des <strong>5 ou 15 mai</strong>). Facture ventilée et attestation DSN fournies.
+                Imputation jusqu&apos;à 50 % (taux direct &lt; 3 %) ou <strong>75 %</strong> (taux direct ≥ 3 %) lors de la DSN d&apos;avril N+1 (échéances des <strong>5 ou 15 mai</strong>) sur présentation des attestations officielles de vos prestataires éligibles (EA / ESAT / travailleurs indépendants bénéficiaires). Briser les Frontières intervient hors statut EA/ESAT/TIH sur la prévention DUERP et le maintien dans l&apos;emploi.
               </p>
             </div>
           </div>
@@ -137,26 +137,31 @@ export default function OethPage() {
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-slate-100 dark:bg-white/5 border-b border-slate-200 dark:border-white/10 font-mono text-[11px] uppercase text-slate-700 dark:text-slate-300">
                 <tr>
-                  <th className="px-6 py-4">Effectif de l&apos;entreprise</th>
-                  <th className="px-6 py-4">Coefficient légal</th>
-                  <th className="px-6 py-4">Coût / unité manquante (SMIC 11,88 €)</th>
+                  <th className="px-6 py-4">Effectif / Situation légale</th>
+                  <th className="px-6 py-4">Coefficient légal (Code du travail)</th>
+                  <th className="px-6 py-4">Estimation / unité manquante (SMIC 12,51 € au 1er déc. 2026)</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200 dark:divide-white/10">
                 <tr>
-                  <td className="px-6 py-4 font-semibold">20 à 199 salariés</td>
-                  <td className="px-6 py-4 font-mono font-bold">× 400 SMIC horaire</td>
-                  <td className="px-6 py-4 font-mono font-extrabold text-[#C2410C] dark:text-orange-400">4 752 € / an</td>
+                  <td className="px-6 py-4 font-semibold">20 à 249 salariés</td>
+                  <td className="px-6 py-4 font-mono font-bold">× 400 SMIC horaire brut</td>
+                  <td className="px-6 py-4 font-mono font-extrabold text-[#C2410C] dark:text-orange-400">5 004 € / an</td>
                 </tr>
                 <tr>
-                  <td className="px-6 py-4 font-semibold">200 à 749 salariés</td>
-                  <td className="px-6 py-4 font-mono font-bold">× 500 SMIC horaire</td>
-                  <td className="px-6 py-4 font-mono font-extrabold text-[#C2410C] dark:text-orange-400">5 940 € / an</td>
+                  <td className="px-6 py-4 font-semibold">250 à 749 salariés</td>
+                  <td className="px-6 py-4 font-mono font-bold">× 500 SMIC horaire brut</td>
+                  <td className="px-6 py-4 font-mono font-extrabold text-[#C2410C] dark:text-orange-400">6 255 € / an</td>
                 </tr>
                 <tr>
                   <td className="px-6 py-4 font-semibold">750 salariés et plus</td>
-                  <td className="px-6 py-4 font-mono font-bold">× 600 SMIC horaire</td>
-                  <td className="px-6 py-4 font-mono font-extrabold text-[#C2410C] dark:text-orange-400">7 128 € / an</td>
+                  <td className="px-6 py-4 font-mono font-bold">× 600 SMIC horaire brut</td>
+                  <td className="px-6 py-4 font-mono font-extrabold text-[#C2410C] dark:text-orange-400">7 506 € / an</td>
+                </tr>
+                <tr className="bg-orange-50/70 dark:bg-orange-500/10">
+                  <td className="px-6 py-4 font-semibold">Au-delà de 3 années consécutives sans action (soit à compter de la 4e année · Art. D5212-21)</td>
+                  <td className="px-6 py-4 font-mono font-bold">× 1 500 SMIC horaire brut</td>
+                  <td className="px-6 py-4 font-mono font-extrabold text-red-700 dark:text-red-400">18 765 € / an</td>
                 </tr>
               </tbody>
             </table>

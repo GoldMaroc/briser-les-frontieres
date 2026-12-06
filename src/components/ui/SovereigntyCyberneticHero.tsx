@@ -19,13 +19,13 @@ const HERO_SLIDES = [
     src: "/images/blf-hero-studio.jpg",
     tag: "Ingénierie Cognitive",
     title: "Libérez le potentiel cognitif.",
-    sub: "Méthode C.O.M.E.S.® · Déduction OETH 30 % · Protocole Life-Reset.",
+    sub: "Méthode propriétaire C.O.M.E.S. · Prévention RPS & DUERP · Enjeux OETH.",
   },
   {
     src: "/images/blf-b2b-strategy.jpg",
     tag: "Entreprises & OETH",
-    title: "Prévention RPS. Levier OETH 30 %.",
-    sub: "Méthode C.O.M.E.S.® · Prise en compte OETH & télétravail Art. L1222-9.",
+    title: "Prévention RPS. Conformité DUERP & OETH.",
+    sub: "Méthode propriétaire C.O.M.E.S. · Prise en compte OETH & télétravail Art. L1222-9.",
   },
   {
     src: "/images/blf-sanctuary-light.jpg",
@@ -36,17 +36,17 @@ const HERO_SLIDES = [
 ];
 
 const TRUST_SIGNALS = [
-  { label: "Méthode C.O.M.E.S.®", detail: "Propriété intellectuelle INPI" },
-  { label: "Prise en compte OETH", detail: "Optimisation DOETH & DSN d'avril" },
+  { label: "Méthode propriétaire C.O.M.E.S.", detail: "Ingénierie organisationnelle en 5 piliers" },
+  { label: "Prise en compte OETH", detail: "Cadre DOETH post-écrêtement & DSN d'avril" },
   { label: "Télétravail & RPS", detail: "Conformité Art. L1222-9 & DUERP" },
   { label: "Audit 100 % déduit", detail: "En cas de poursuite C.O.M.E.S." },
 ];
 
 const THREE_POLES = [
   {
-    tag: "B2B · −30 % OETH",
+    tag: "B2B · DUERP & OETH",
     title: "Entreprises & ETI",
-    line: "Niveaux 1, 2 & 3 · Prévention burn-out + déduction fiscale.",
+    line: "Niveaux 1, 2 & 3 · Prévention burn-out, DUERP et enjeux OETH.",
     img: "/images/blf-b2b-strategy.jpg",
     href: "/services/b2b",
   },
@@ -232,8 +232,8 @@ export default function SovereigntyCyberneticHero() {
       <section className="w-full px-5 sm:px-8 lg:px-14 py-16 sm:py-22 space-y-10 border-b border-[var(--border)]">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <h2 className="max-w-4xl font-heading font-extrabold text-[clamp(1.7rem,3.4vw,3rem)] leading-[1.12] tracking-[-0.025em] text-slate-900 dark:text-white">
-            Souveraineté cognitive pour les entreprises et les particuliers — via la méthode{" "}
-            <span className="text-[#087B53] dark:text-[#34D399]">C.O.M.E.S.®</span> et le protocole{" "}
+            Souveraineté cognitive pour les entreprises et les particuliers — via la méthode propriétaire{" "}
+            <span className="text-[#087B53] dark:text-[#34D399]">C.O.M.E.S.</span> et le protocole{" "}
             <span className="text-amber-700 dark:text-[#E2BA6E]">Life-Reset</span>.
           </h2>
           <a
@@ -241,7 +241,7 @@ export default function SovereigntyCyberneticHero() {
             download
             className="shrink-0 inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#0A1128] hover:bg-[#087B53] dark:bg-white dark:text-[#050914] dark:hover:bg-slate-200 text-white text-xs font-heading font-bold uppercase tracking-wider shadow-md transition-colors w-fit"
           >
-            <span>↓ Brochure 2026–2027 (33 p. PDF)</span>
+            <span>↓ Brochure B2B (4 p. PDF)</span>
           </a>
         </div>
 
@@ -579,20 +579,20 @@ export default function SovereigntyCyberneticHero() {
               « Reprendre le contrôle de son attention, de ses décisions et de son énergie mentale — par l&apos;ingénierie du réel. »
             </p>
             <div className="flex flex-wrap gap-3 pt-1">
-              <SplitArrowButton href="/a-propos" label="Le parcours & Kosmos Academy" variant="white" />
+              <SplitArrowButton href="/a-propos" label="Découvrir le parcours" variant="white" />
               <a
                 href="/downloads/Briser-les-Frontieres-Brochure-2026-2027.pdf"
                 download
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#087B53] hover:bg-[#065F41] text-white text-xs font-heading font-bold uppercase tracking-wider shadow-md transition-colors"
               >
-                <span>↓ Brochure 2026–2027 (33 p.)</span>
+                <span>↓ Brochure B2B (4 p.)</span>
               </a>
               <a
                 href="/downloads/Briser-les-Frontieres-Plaquette-3-Volets-2026-2027.pdf"
                 download
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-white/25 bg-white/10 hover:bg-white/20 text-white text-xs font-heading font-bold uppercase tracking-wider transition-colors"
               >
-                <span>↓ Plaquette Portrait (PDF)</span>
+                <span>↓ Plaquette 3 Volets (PDF)</span>
               </a>
             </div>
           </div>

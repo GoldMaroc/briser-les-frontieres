@@ -28,55 +28,55 @@
 }
 
 /* ═══════════════════════════════════════════════════════════
-   DESIGN SYSTEM — Briser les Frontières (Quiet Luxury B2B)
-   Architecture sobre & haute lisibilité dirigeant
+   DESIGN SYSTEM DYNAMIQUE — Briser les Frontières
+   Ingénierie de la Souveraineté & Haute Joaillerie
    ═══════════════════════════════════════════════════════════ */
 
 :root {
-  --font-sans: var(--font-sans-google), 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-heading: var(--font-heading-google), 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-sans: var(--font-sans), 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: var(--font-mono), 'DM Mono', monospace;
 
   /* Easing Curves & Shape Standards */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
-  --radius-card: 8px;
-  --radius-pill: 6px;
+  --radius-card: 16px;
+  --radius-pill: 999px;
 
-  /* Quiet Luxury B2B — Blanc Pur, Pierre Légère, Bleu Nuit & Cuivre Brossé */
+  /* Blanc Pur Minéral & Émeraude Souveraine (Mode Jour Épuré & Haute Joaillerie) */
   --bg: #FFFFFF;
-  --surface: #F8F7F4;
+  --surface: #F8FAFC;
   --surface-elevated: #FFFFFF;
-  --text-primary: #0B192C;
-  --text-secondary: #475569;
-  --border: #E5E2DC;
-  --border-strong: #CBD5E1;
-  --accent: #B88A65;
-  --accent-hover: #9E724E;
+  --text-primary: #0A1128;
+  --text-secondary: #334155;
+  --border: rgba(10, 17, 40, 0.20);
+  --border-strong: rgba(10, 17, 40, 0.38);
+  --accent: #087B53;
+  --accent-hover: #065F41;
   --accent-text: #FFFFFF;
-  --gold: #B88A65;
-  --gold-hover: #9E724E;
-  --glass-bg: rgba(255, 255, 255, 0.96);
-  --glass-border: #E5E2DC;
-  --shadow-tinted: 0 12px 32px rgba(11, 25, 44, 0.06);
+  --gold: #087B53;
+  --gold-hover: #065F41;
+  --glass-bg: rgba(255, 255, 255, 0.95);
+  --glass-border: rgba(10, 17, 40, 0.16);
+  --shadow-tinted: 0 16px 40px rgba(10, 17, 40, 0.08);
 
-  /* Fallback variables */
+  /* Fallback legacy variables */
   --bg-base: #FFFFFF;
-  --bg-surface: #F8F7F4;
-  --bg-surface-alt: #F1EFEA;
-  --bg-surface-hover: #EAE7E0;
-  --text-main: #0B192C;
-  --text-muted: #475569;
-  --color-accent-gold: #B88A65;
-  --color-accent-gold-light: #C99F7C;
-  --color-accent-gold-muted: rgba(184, 138, 101, 0.12);
-  --color-border-line: #E5E2DC;
-  --color-border-hover-line: #CBD5E1;
-  --transition-speed: 0.3s;
-  --celestial-bg-opacity: 0;
+  --bg-surface: #F8F9FA;
+  --bg-surface-alt: #F1F3F5;
+  --bg-surface-hover: #E9ECEF;
+  --text-main: #0A1128;
+  --text-muted: #4A5568;
+  --color-accent-gold: #854D0E;
+  --color-accent-gold-light: #9A5B0D;
+  --color-accent-gold-muted: rgba(133, 77, 14, 0.12);
+  --color-border-line: rgba(10, 17, 40, 0.09);
+  --color-border-hover-line: rgba(10, 17, 40, 0.18);
+  --transition-speed: 0.5s;
+  --celestial-bg-opacity: 0.03;
 }
 
 @theme {
+  /* Raccordement dynamique des utilitaires de classes existants sur les tokens Jour/Nuit */
   --color-midnight: var(--bg);
   --color-midnight-light: var(--surface);
   --color-surface: var(--surface);
@@ -85,23 +85,20 @@
   --color-cream: var(--text-primary);
   --color-cream-muted: var(--text-secondary);
 
-  --color-navy: #0B192C;
-  --color-stone-bg: #F8F7F4;
-  --color-copper: #B88A65;
-  --color-emerald: #0B192C;
-  --color-emerald-dark: #07111F;
-  --color-gold: #B88A65;
-  --color-gold-light: #C99F7C;
-  --color-gold-muted: rgba(184, 138, 101, 0.14);
-  --color-emerald-muted: rgba(11, 25, 44, 0.08);
+  --color-emerald: #087B53;
+  --color-emerald-dark: #065F41;
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-hover);
+  --color-gold-muted: rgba(197, 155, 75, 0.15);
+  --color-emerald-muted: rgba(8, 123, 83, 0.12);
 
   --color-border: var(--border);
   --color-border-hover: var(--border-strong);
 
-  --font-heading: var(--font-heading-google), 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  --font-sans: var(--font-sans-google), 'Inter', system-ui, -apple-system, sans-serif;
-  --font-body: var(--font-sans-google), 'Inter', system-ui, -apple-system, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-heading: var(--font-sans), 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-sans), 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-body: var(--font-sans), 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-mono), 'DM Mono', monospace;
 }
 
 /* ─── Reset, Base & Transitions Organiques ─── */

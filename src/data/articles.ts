@@ -21,7 +21,7 @@ export const articles: Article[] = [
       <h2>Fin de l'écrêtement au 1er janvier 2025 : ce qui change depuis la DOETH 2025 (printemps 2026)</h2>
       <p>Le dispositif transitoire d'écrêtement de la contribution OETH — qui limitait les hausses d'une année sur l'autre entre 2020 et 2024 — a pris fin au <strong>1er janvier 2025</strong>. Il ne s'applique plus depuis la déclaration DOETH relative à l'année 2025 (effectuée au printemps 2026 dans la <strong>DSN d'avril, échéances des 5 ou 15 mai</strong>).</p>
       <ul>
-        <li><strong>Calcul sans amortisseur :</strong> les entreprises d'au moins 20 ETP sous le seuil légal de 6 % paient désormais directement sur l'écart réel au taux légal, sans plafonnement ni lissage transitoire (jusqu'à 7 128 € par unité manquante).</li>
+        <li><strong>Calcul sans amortisseur :</strong> les entreprises d'au moins 20 ETP sous le seuil légal de 6 % paient désormais directement sur l'écart réel au taux légal, sans plafonnement ni lissage transitoire (barème officiel de 400×, 500× ou 600× le SMIC horaire brut selon l'effectif — soit jusqu'à 7 506 € par unité manquante sur la base du SMIC à 12,51 € au 1er décembre 2026 — et 1 500× le SMIC horaire brut, soit 18 765 €, au-delà de 3 années consécutives sans action à compter de la 4e année, art. D5212-21).</li>
         <li><strong>Hausse notable possible :</strong> les employeurs qui bénéficiaient d'une modulation transitoire constatent une hausse directe de leur contribution URSSAF / AGEFIPH.</li>
         <li><strong>Déclaration nette en DSN :</strong> la déclaration annuelle effectuée en N+1 dans la DSN d'avril (5 ou 15 mai) porte directement sur le montant net après déductions autorisées.</li>
       </ul>
@@ -50,7 +50,7 @@ export const articles: Article[] = [
       <p>Les travaux de John Sweller (1988) et d'Alan Baddeley montrent que la mémoire de travail humaine dispose d'une bande passante biologique fixe. Elle se répartit entre la charge intrinsèque (la complexité réelle du métier), la charge essentielle ou germane (l'analyse et la création de valeur) et la <strong>charge cognitive extrinsèque</strong> (toutes les frictions parasites liées à l'environnement).</p>
       
       <h2>Télétravail hybride et charge allostatique toxique</h2>
-      <p>L'hybridation du travail a fusionné sphère domestique et sphère professionnelle. Un poste encombré, des notifications ininterrompues et des dossiers en suspens maintiennent le cerveau en état d'alerte permanent. En France, le taux d'absentéisme atteint 5,1 % à 5,8 % (baromètres WTW et Mercer), et les Risques Psychosociaux représentent <strong>36 % des arrêts longs</strong>, pour un coût moyen estimé à <strong>45 000 € par burn-out</strong>.</p>
+      <p>L'hybridation du travail a fusionné sphère domestique et sphère professionnelle. Un poste encombré, des notifications ininterrompues et des dossiers en suspens maintiennent le cerveau en état d'alerte permanent. En France, le taux d'absentéisme dans le secteur privé s'établit entre 4,3 % et 5,1 % (baromètres Malakoff Humanis et WTW), et les troubles psychologiques représentent <strong>37,8 % des arrêts de plus de 30 jours</strong> (plus de 44 % chez les cadres et managers).</p>
       
       <h2>Agir sur la matérialité pour libérer le Brain Capital</h2>
       <p>Plutôt que d'ajouter des discours culpabilisants sur la gestion du stress, l'Ingénierie de la Souveraineté intervient physiquement sur le poste et les flux (dans le cadre légal de l'Article L1222-9 du Code du travail) pour réduire à la source la charge extrinsèque.</p>
@@ -66,15 +66,15 @@ export const articles: Article[] = [
     publishedAt: "2026-04-18T09:00:00Z",
     content: `
       <h2>Dépasser la QVCT cosmétique par une ingénierie mesurable</h2>
-      <p>78 % des décideurs B2B exigent aujourd'hui un retour sur investissement démontrable avant d'engager une prestation de prévention. La méthode propriétaire <strong>C.O.M.E.S.</strong> (propriété intellectuelle déposée à l'INPI) répond à cette exigence par un déploiement gradué en 5 piliers auditables avant et après intervention.</p>
+      <p>Les décideurs B2B exigent aujourd'hui des résultats concrets et mesurables avant d'engager une prestation de prévention. La <strong>Méthode propriétaire C.O.M.E.S.</strong> répond à cette exigence par un déploiement gradué en 5 piliers auditables avant et après intervention via la Grille Score 24.</p>
       
       <h2>Les 5 étapes du protocole</h2>
       <ul>
-        <li><strong>C — Clarifier :</strong> Cartographie à 360° des sources de surcharge cognitive, livrée sous 72 h, et clôture des boucles ouvertes (Effet Zeigarnik).</li>
+        <li><strong>C — Clarifier :</strong> Cartographie à 360° des sources de surcharge cognitive, livrée sous 48 à 72 h, et clôture des boucles ouvertes (Effet Zeigarnik).</li>
         <li><strong>O — Organiser :</strong> Restructuration des flux d'information, des réunions, des outils numériques et de l'ergonomie du poste de travail.</li>
         <li><strong>M — Maîtriser :</strong> Développement des compétences métacognitives, gestion des interruptions et immunité face à l'hyperconnexion.</li>
         <li><strong>E — Énergiser :</strong> Restauration des ressources attentionnelles selon la Théorie de la Restauration de l'Attention (Kaplan) et les rythmes de récupération.</li>
-        <li><strong>S — Stabiliser :</strong> Ancrage comportemental sur 9 mois, tableaux de bord mensuels et audits de Qualité de l'Air Intérieur (QAI).</li>
+        <li><strong>S — Stabiliser :</strong> Ancrage comportemental durable, repères simples d'équipe et suivi objectif par la Grille Score 24.</li>
       </ul>
     `,
   },

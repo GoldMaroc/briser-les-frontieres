@@ -161,7 +161,7 @@ export default function ShowcaseStage() {
       <section className="lg:hidden w-full px-5 sm:px-8 py-16 bg-[#050914] text-white border-b border-white/10 space-y-6">
         <div className="flex items-center justify-between gap-3">
           <h2 className="font-heading font-extrabold text-2xl sm:text-3xl text-white">
-            Méthode C.O.M.E.S.®
+            Méthode propriétaire C.O.M.E.S.
           </h2>
           <span className="px-3.5 py-1.5 rounded-full bg-[#087B53] text-white font-heading text-xs font-bold">
             {current.metric}
@@ -273,7 +273,7 @@ export default function ShowcaseStage() {
         <div className="pointer-events-none absolute top-24 inset-x-0 z-30 px-14 flex items-center justify-between gap-4">
           <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-black/50 backdrop-blur-md border border-white/20 text-white font-heading text-xs font-bold uppercase tracking-wider">
             <span className="w-2 h-2 rounded-full bg-[#34D399]" />
-            <span>Méthode C.O.M.E.S.®</span>
+            <span>Méthode propriétaire C.O.M.E.S.</span>
           </div>
 
           <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-[#087B53] text-white font-heading text-xs font-bold tracking-wide shadow-lg">

@@ -7,7 +7,7 @@ import ArrowIcon from "@/components/ui/ArrowIcon";
 export const metadata: Metadata = {
   title: "La Méthode C.O.M.E.S. — Ingénierie de la Souveraineté Cognitive",
   description:
-    "Découvrez les 5 piliers de la méthode propriétaire C.O.M.E.S. (INPI) : Clarifier, Organiser, Maîtriser, Énergiser, Stabiliser. Neuro-ergonomie, Sweller, Kaplan ART et Kosmos Academy.",
+    "Découvrez les 5 piliers de la Méthode propriétaire C.O.M.E.S. : Clarifier, Organiser, Maîtriser, Énergiser, Stabiliser. Neuro-ergonomie, Sweller, Kaplan ART et Zeigarnik.",
 };
 
 const SCIENTIFIC_BASES = [
@@ -50,7 +50,7 @@ export default function MethodePage() {
         <div className="absolute inset-0 bg-gradient-to-t from-[#050914] via-[#050914]/50 to-transparent" />
         <div className="relative z-10 w-full px-5 sm:px-8 lg:px-14 py-14 sm:py-18 space-y-5">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#087B53] text-white text-[11px] font-mono font-bold uppercase tracking-wider">
-            Propriété Intellectuelle INPI · 5 Piliers
+            Méthode propriétaire C.O.M.E.S. · 5 Piliers
           </div>
           <h1 className="font-heading font-extrabold text-3xl sm:text-5xl lg:text-6xl tracking-tight max-w-4xl leading-[1.03]">
             Méthode <span className="text-[#34D399]">C.O.M.E.S.</span> : l&apos;ergonomie cognitive du réel.

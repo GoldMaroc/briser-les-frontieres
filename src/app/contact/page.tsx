@@ -92,7 +92,7 @@ export default function ContactPage() {
               </a>
             </div>
             <div className="pt-2 border-t border-slate-200 dark:border-white/10 text-[11px] font-mono text-slate-500">
-              BRISER LES FRONTIÈRES · Mounir BYAR · SIREN 513 852 020 · Méthode C.O.M.E.S.® (INPI)
+              BRISER LES FRONTIÈRES · Mounir BYAR · SIREN 513 852 020 · Méthode propriétaire C.O.M.E.S.
             </div>
           </div>
 

@@ -28,7 +28,7 @@ export default function OffresPage() {
               download
               className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#0A1128] hover:bg-[#087B53] text-white text-xs font-heading font-bold uppercase tracking-wider shadow-md transition-colors"
             >
-              <span>↓ Télécharger la Brochure 2026–2027 (33 pages · PDF)</span>
+              <span>↓ Télécharger la Brochure B2B (4 pages · PDF)</span>
             </a>
             <a
               href="/downloads/Briser-les-Frontieres-Plaquette-3-Volets-2026-2027.pdf"

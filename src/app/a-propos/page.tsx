@@ -6,7 +6,7 @@ import ArrowIcon from "@/components/ui/ArrowIcon";
 export const metadata: Metadata = {
   title: "À propos — Mounir BYAR, Fondateur de Briser les Frontières",
   description:
-    "Découvrez le parcours de Mounir BYAR : 20+ ans d'ingénierie, 15 000+ foyers audités, créateur de la méthode C.O.M.E.S.® (INPI) et de la Kosmos Academy.",
+    "Découvrez le parcours de Mounir BYAR : 20+ ans d'ingénierie, 15 000+ diagnostics de terrain, créateur de la Méthode propriétaire C.O.M.E.S.",
 };
 
 const TIMELINE = [
@@ -23,7 +23,7 @@ const TIMELINE = [
   {
     period: "2020 – 2025",
     title: "Formalisation de C.O.M.E.S. & du Protocole Life-Reset",
-    desc: "Confrontation des observations de terrain aux sciences cognitives (Sweller, Kaplan ART, Zeigarnik, Baddeley, SAR). Dépôt de la propriété intellectuelle à l'INPI et tests itératifs en conditions réelles.",
+    desc: "Confrontation des observations de terrain aux sciences cognitives (Sweller, Kaplan ART, Zeigarnik, Baddeley, Gloria Mark). Structuration de la Méthode propriétaire C.O.M.E.S. et tests itératifs en conditions réelles.",
   },
   {
     period: "Ingénierie OETH & RPS",
@@ -33,7 +33,7 @@ const TIMELINE = [
   {
     period: "Déploiement National",
     title: "Kosmos Academy & Réseau d'Ingénieurs Certifiés",
-    desc: "Standardisation des Standard Operating Procedures (SOP), formation de cohortes d'Ingénieurs de la Souveraineté certifiés C.O.M.E.S.® et déploiement B2B / B2G sur l'ensemble du territoire.",
+    desc: "Standardisation des protocoles d'intervention (SOP) et déploiement de la Méthode propriétaire C.O.M.E.S. en B2B / B2G sur l'ensemble du territoire.",
   },
 ];
 
@@ -60,7 +60,7 @@ export default function AProposPage() {
               <div className="p-4 bg-[#0A1128] border-t border-white/15 text-white">
                 <div className="font-heading font-extrabold text-sm">Mounir BYAR</div>
                 <div className="text-[11px] font-mono text-[#34D399]">
-                  Fondateur · Méthode C.O.M.E.S.® · Reims (51)
+                  Fondateur · Méthode propriétaire C.O.M.E.S. · Reims (51)
                 </div>
               </div>
             </div>
@@ -72,7 +72,7 @@ export default function AProposPage() {
                 Fondateur de Briser les Frontières
               </span>
               <span className="inline-flex px-3 py-1 rounded-full bg-amber-500/10 border border-amber-600/30 text-amber-800 dark:text-[#E2BA6E] font-mono text-[11px] font-bold uppercase tracking-wider">
-                SIREN 513 852 020 · Méthode INPI
+                SIREN 513 852 020 · Méthode propriétaire C.O.M.E.S.
               </span>
             </div>
 
@@ -129,7 +129,7 @@ export default function AProposPage() {
                 download
                 className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-slate-900 dark:bg-white/10 hover:bg-[#087B53] text-white text-xs font-heading font-bold uppercase tracking-wider shadow-sm transition-colors"
               >
-                <span>↓ Brochure 2026–2027 (33 p. PDF)</span>
+                <span>↓ Brochure B2B (4 p. PDF)</span>
               </a>
             </div>
           </div>
@@ -192,7 +192,7 @@ export default function AProposPage() {
             <div className="p-7 rounded-2xl bg-white dark:bg-[#0D1B2A] border-2 border-slate-200 dark:border-white/10 space-y-2.5">
               <h3 className="font-heading font-extrabold text-lg text-slate-900 dark:text-white">Transmission &amp; Excellence</h3>
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                Le projet Kosmos Academy vise à former et certifier des consultants à la méthode C.O.M.E.S.® pour accompagner les organisations à grande échelle.
+                Déploiement rigoureux de la Méthode propriétaire C.O.M.E.S. pour accompagner durablement les entreprises, leurs équipes et leurs dirigeants.
               </p>
             </div>
           </div>
