@@ -1446,9 +1446,12 @@ export default function AdminClient() {
               exit={{ opacity: 0, y: -15 }}
               className="space-y-6"
             >
-              <div className="flex justify-end mb-4">
+              <div className="flex flex-wrap justify-end gap-3 mb-4">
+                <a href="/api/admin/data/export?type=crm_blf" className="text-xs font-bold px-4 py-2 border border-emerald-500/60 bg-emerald-950/40 text-emerald-300 hover:bg-emerald-900/50 rounded-sm transition">
+                  ⬇️ EXPORTER CONTACTS + RDV POUR MON CRM (.CSV)
+                </a>
                 <a href="/api/admin/data/export?type=contacts" className="text-xs font-bold px-4 py-2 border border-gold/50 text-gold hover:bg-gold/10 rounded-sm transition">
-                  ⬇️ TÉLÉCHARGER EN CSV
+                  ⬇️ TÉLÉCHARGER CONTACTS BRUTS (.CSV)
                 </a>
               </div>
               {(!data.contacts || data.contacts.length === 0) ? (
