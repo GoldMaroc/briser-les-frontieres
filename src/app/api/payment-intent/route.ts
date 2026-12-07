@@ -266,7 +266,7 @@ export async function GET(request: Request) {
           try {
             await transporter.sendMail({
               from: SMTP_FROM,
-              to: process.env.SMTP_TO || "info@briserlesfrontieres.fr",
+              to: process.env.SMTP_TO || "contact@briserlesfrontieres.fr",
               cc: "byarmounir@gmail.com",
               subject: `💳 Nouveau Paiement Validé : ${product.title} — ${customerName || customerEmail}`,
               html: `
@@ -353,7 +353,7 @@ export async function GET(request: Request) {
                     </div>
                     <p style="font-size: 14px; line-height: 1.6; color: #a0aec0;">Mounir BYAR (Briser les Frontières) a bien reçu votre dossier et prendra contact avec vous sous 24 h ouvrées pour planifier le démarrage de votre mission.</p>
                     <div style="border-top: 1px solid rgba(160, 174, 192, 0.1); padding-top: 20px; text-align: center; font-size: 11px; color: #a0aec0; margin-top: 30px;">
-                      <p style="margin: 0;">Briser les Frontières — L'Ingénierie de la Souveraineté Cognitive (SIREN 513 852 020)</p>
+                      <p style="margin: 0;">Briser les Frontières — Prévention RPS, Télétravail &amp; Méthode C.O.M.E.S. (SIREN 513 852 020)</p>
                     </div>
                   </div>
                 `,

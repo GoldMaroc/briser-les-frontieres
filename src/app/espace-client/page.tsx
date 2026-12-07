@@ -5,7 +5,7 @@ import ArrowIcon from "@/components/ui/ArrowIcon";
 export const metadata: Metadata = {
   title: "Espace Client C.O.M.E.S. — Suivi & Livrables",
   description:
-    "Accédez à votre espace confidentiel Briser les Frontières : suivi de l'Indice de Souveraineté Cognitive, fiches SOP, factures ventilées et attestations OETH.",
+    "Accédez à votre espace confidentiel Briser les Frontières : suivi Score 24, plans d'actions C.O.M.E.S., livrables DUERP, factures ventilées et attestations OETH.",
 };
 
 export default function EspaceClientPage() {
@@ -22,7 +22,7 @@ export default function EspaceClientPage() {
           </h1>
 
           <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-xl mx-auto">
-            Retrouvez votre cartographie cognitive 360°, l&apos;évolution de votre Indice de Souveraineté Cognitive, vos fiches SOP personnalisées et vos attestations OETH DSN via votre lien d&apos;accès sécurisé.
+            Retrouvez votre diagnostic initial, l&apos;évolution de votre Grille Score 24, vos livrables C.O.M.E.S. intégrables au DUERP et vos attestations OETH DSN via votre lien d&apos;accès sécurisé.
           </p>
 
           <div className="flex flex-wrap justify-center gap-3 pt-2">

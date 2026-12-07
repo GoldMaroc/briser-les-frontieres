@@ -40,14 +40,30 @@ export default function AdminRpsReportClient({
   onBackToCrm,
 }: AdminRpsReportClientProps) {
   const [subTab, setSubTab] = useState<"entry" | "preview">("entry");
-  const [state, setState] = useState<RpsReportState>(() => ({
-    client: initialClientName || "PME Industrielle & Services (Spécimen)",
-    period: "Janvier 2027",
-    invites: 45,
-    isDemo: !initialClientName,
-    rows: JSON.parse(JSON.stringify(RPS_DEMO_ROWS)) as RpsRespondentRow[],
-  }));
-  const [hydrated, setHydrated] = useState(false);
+  const [state, setState] = useState<RpsReportState>(() => {
+    const fallback: RpsReportState = {
+      client: initialClientName || "PME Industrielle & Services (Spécimen)",
+      period: "Janvier 2027",
+      invites: 45,
+      isDemo: !initialClientName,
+      rows: JSON.parse(JSON.stringify(RPS_DEMO_ROWS)) as RpsRespondentRow[],
+    };
+    if (typeof window === "undefined") return fallback;
+    try {
+      const raw = localStorage.getItem(STORE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw) as RpsReportState;
+        if (parsed && Array.isArray(parsed.rows)) {
+          return initialClientName
+            ? { ...parsed, client: initialClientName, isDemo: false }
+            : parsed;
+        }
+      }
+    } catch {
+      // ignore storage errors
+    }
+    return fallback;
+  });
 
   // Formulaire de saisie d'un répondant
   const [service, setService] = useState("Production / Opérations");
@@ -70,48 +86,14 @@ export default function AdminRpsReportClient({
     setTimeout(() => setToast(null), 3200);
   };
 
-  // Charger depuis localStorage au montage
-  useEffect(() => {
-    try {
-      const raw = localStorage.getItem(STORE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw) as RpsReportState;
-        if (parsed && Array.isArray(parsed.rows)) {
-          setState(
-            initialClientName
-              ? { ...parsed, client: initialClientName, isDemo: false }
-              : parsed
-          );
-          setHydrated(true);
-          return;
-        }
-      }
-    } catch {
-      // ignore storage errors
-    }
-    setHydrated(true);
-  }, [initialClientName]);
-
-  // Mettre à jour le client si envoyé depuis un contact CRM
-  useEffect(() => {
-    if (initialClientName && hydrated) {
-      setState((prev) => ({
-        ...prev,
-        client: initialClientName,
-        isDemo: false,
-      }));
-    }
-  }, [initialClientName, hydrated]);
-
   // Persistance automatique dans localStorage
   useEffect(() => {
-    if (!hydrated) return;
     try {
       localStorage.setItem(STORE_KEY, JSON.stringify(state));
     } catch {
       // ignore quota error
     }
-  }, [state, hydrated]);
+  }, [state]);
 
   const originUrl =
     typeof window !== "undefined" ? window.location.origin : "";

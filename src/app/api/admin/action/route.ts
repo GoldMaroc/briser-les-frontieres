@@ -101,7 +101,7 @@ export async function POST(request: Request) {
     if (action === "deleteAudit") {
       const success = await deleteAudit(id);
       if (success) {
-        return NextResponse.json({ success: true, message: "Bilan de souveraineté cognitive supprimé définitivement." });
+        return NextResponse.json({ success: true, message: "Diagnostic Score 24 supprimé définitivement." });
       } else {
         return NextResponse.json({ message: "Impossible de trouver le bilan à supprimer." }, { status: 404 });
       }

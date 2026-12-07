@@ -14,12 +14,12 @@ export async function POST(request: Request) {
       );
     }
 
-    // Calcul du score de souveraineté cognitive
+    // Calcul du diagnostic Score 24
     let totalPoints = 0;
     
     // Chaque réponse contient les points octroyés de 0 à 12.5 (8 questions * 12.5 = 100)
-    Object.values(responses).forEach((points: any) => {
-      const numPoints = parseFloat(points);
+    Object.values(responses).forEach((points: unknown) => {
+      const numPoints = parseFloat(String(points));
       if (!isNaN(numPoints)) {
         totalPoints += numPoints;
       }
@@ -46,7 +46,7 @@ export async function POST(request: Request) {
       { 
         success: true, 
         score: finalScore, 
-        message: "Votre bilan de souveraineté cognitive a été enregistré avec succès." 
+        message: "Votre diagnostic Score 24 a été enregistré avec succès." 
       },
       { status: 200 }
     );

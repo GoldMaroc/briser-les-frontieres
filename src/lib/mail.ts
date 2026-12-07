@@ -5,8 +5,8 @@ const SMTP_HOST = process.env.SMTP_HOST || "";
 const SMTP_PORT = parseInt(process.env.SMTP_PORT || "587", 10);
 const SMTP_USER = process.env.SMTP_USER || "";
 const SMTP_PASSWORD = process.env.SMTP_PASSWORD || "";
-export const SMTP_FROM = process.env.SMTP_FROM || '"Cabinet BLF" <info@briserlesfrontieres.fr>';
-const SMTP_TO = process.env.SMTP_TO || "info@briserlesfrontieres.fr";
+export const SMTP_FROM = process.env.SMTP_FROM || '"Briser les Frontières" <contact@briserlesfrontieres.fr>';
+const SMTP_TO = process.env.SMTP_TO || "contact@briserlesfrontieres.fr";
 
 // Crée le transporteur uniquement si la configuration est présente
 export function getTransporter() {
@@ -84,10 +84,10 @@ export async function sendAuditEmail(audit: {
   });
 
   const getScoreAssessment = (score: number) => {
-    if (score < 30) return { title: "Entropie Cognitive Sévère", color: "#ef4444" };
-    if (score < 60) return { title: "Instabilité Comportementale", color: "#f59e0b" };
-    if (score < 85) return { title: "Rectitude en Construction", color: "#10b981" };
-    return { title: "Souveraineté Cognitive Alignée", color: "#d4a853" };
+    if (score < 30) return { title: "Surcharge Cognitive Critique", color: "#ef4444" };
+    if (score < 60) return { title: "Charge Organisationnelle Instable", color: "#f59e0b" };
+    if (score < 85) return { title: "Équilibre en Consolidation", color: "#10b981" };
+    return { title: "Clarté Organisationnelle Solide", color: "#d4a853" };
   };
 
   const assessment = getScoreAssessment(audit.score);
@@ -96,7 +96,7 @@ export async function sendAuditEmail(audit: {
     <div style="font-family: 'Inter', system-ui, sans-serif; background-color: #0a1128; color: #f0ede8; padding: 30px; max-w: 600px; margin: 0 auto; border: 1px solid rgba(212, 168, 83, 0.2); border-radius: 4px;">
       <div style="text-align: center; border-bottom: 1px solid rgba(160, 174, 192, 0.1); padding-bottom: 20px; margin-bottom: 25px;">
         <span style="font-size: 24px; font-weight: bold; letter-spacing: 4px; color: #d4a853;">BLF</span>
-        <h2 style="margin: 10px 0 0 0; font-size: 18px; font-weight: 300; letter-spacing: 1px; color: #f0ede8;">Bilan de Souveraineté Cognitive</h2>
+        <h2 style="margin: 10px 0 0 0; font-size: 18px; font-weight: 300; letter-spacing: 1px; color: #f0ede8;">Diagnostic Score 24</h2>
       </div>
       
       <div style="background-color: #0d1b2a; border: 1px solid rgba(160, 174, 192, 0.1); padding: 20px; border-radius: 4px; margin-bottom: 25px;">
@@ -114,7 +114,7 @@ export async function sendAuditEmail(audit: {
       </div>
 
       <div style="border-t: 1px solid rgba(160, 174, 192, 0.1); padding-top: 20px; text-align: center; font-size: 11px; color: #a0aec0;">
-        <p style="margin: 0;">Plateforme BLF — Ingénierie de la Souveraineté</p>
+        <p style="margin: 0;">Briser les Frontières — Prévention RPS, Télétravail &amp; Méthode C.O.M.E.S.</p>
         <p style="margin: 5px 0 0 0; color: rgba(160, 174, 192, 0.4);">© ${new Date().getFullYear()} Briser les Frontières</p>
       </div>
     </div>
@@ -218,7 +218,7 @@ export async function sendCandidatureEmail(candidature: {
       </div>
 
       <div style="border-t: 1px solid rgba(160, 174, 192, 0.1); padding-top: 20px; text-align: center; font-size: 11px; color: #a0aec0;">
-        <p style="margin: 0;">Plateforme BLF — Ingénierie de la Souveraineté</p>
+        <p style="margin: 0;">Briser les Frontières — Prévention RPS, Télétravail &amp; Méthode C.O.M.E.S.</p>
         <p style="margin: 5px 0 0 0; color: rgba(160, 174, 192, 0.4);">© ${new Date().getFullYear()} Briser les Frontières</p>
       </div>
     </div>
@@ -376,7 +376,7 @@ export async function sendContactEmail(contact: {
       </div>
 
       <div style="border-t: 1px solid rgba(160, 174, 192, 0.1); padding-top: 20px; text-align: center; font-size: 11px; color: #a0aec0;">
-        <p style="margin: 0;">Plateforme BLF — Ingénierie de la Souveraineté</p>
+        <p style="margin: 0;">Briser les Frontières — Prévention RPS, Télétravail &amp; Méthode C.O.M.E.S.</p>
         <p style="margin: 5px 0 0 0; color: rgba(160, 174, 192, 0.4);">© ${new Date().getFullYear()} Briser les Frontières</p>
       </div>
     </div>

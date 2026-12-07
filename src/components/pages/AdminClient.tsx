@@ -864,6 +864,7 @@ export default function AdminClient() {
               transition={{ duration: 0.2 }}
             >
               <AdminRpsReportClient
+                key={rpsClientName || "default"}
                 initialClientName={rpsClientName}
                 onBackToCrm={() => setActiveTab("crm")}
               />
