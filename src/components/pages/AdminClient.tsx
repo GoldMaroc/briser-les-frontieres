@@ -707,6 +707,8 @@ export default function AdminClient() {
           onChange={(e) => {
             if (e.target.value === "link_tiktok") {
               window.location.href = "/admin/social/tiktok";
+            } else if (e.target.value === "link_crm") {
+              window.location.href = "/admin/crm";
             } else {
               setActiveTab(e.target.value as TabType);
               setSuccessMsg("");
@@ -716,6 +718,7 @@ export default function AdminClient() {
           className="w-full bg-midnight border border-gold/40 text-cream p-3 rounded-sm text-xs font-semibold focus:outline-none focus:border-gold"
         >
           <optgroup label="Relationnel & Ventes">
+            <option value="link_crm">📇 CRM Contacts &amp; Messagerie Pro ↗</option>
             <option value="rendezvous">📅 Rendez-vous Doctolib ({data.rendezVous?.length || 0})</option>
             <option value="candidatures">📋 Candidatures ({data.candidatures.length})</option>
             <option value="audits">🔍 Audits ({data.audits.length})</option>
@@ -739,6 +742,7 @@ export default function AdminClient() {
         {/* Défilement horizontal des boutons réseaux sociaux */}
         <div className="flex gap-2 overflow-x-auto pb-1 custom-scrollbar">
           {[
+            { key: "link_crm", label: "📇 CRM Contacts & Mail Pro ↗", isLink: "/admin/crm" },
             { key: "rendezvous", label: `📅 RDV Doctolib (${data.rendezVous?.length || 0})`, highlight: true },
             { key: "planning_instagram", label: "📸 Instagram", highlight: true },
             { key: "planning_facebook", label: "📘 Facebook", highlight: true },
@@ -791,6 +795,7 @@ export default function AdminClient() {
           {
             title: "Relationnel & Ventes",
             items: [
+              { key: "link_crm", label: `📇 CRM Contacts & Mail Pro`, count: null, isLink: "/admin/crm" },
               { key: "rendezvous", label: `📅 RDV Doctolib`, count: data.rendezVous?.length || 0 },
               { key: "candidatures", label: `Candidatures`, count: data.candidatures.length },
               { key: "audits", label: `Audits`, count: data.audits.length },
