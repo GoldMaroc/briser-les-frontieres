@@ -104,33 +104,13 @@ export function resolveInstagramImage(caption?: string, theme?: string, provided
 
   const text = ((theme || "") + " " + (pubTitle || "") + " " + (caption || "")).toLowerCase();
 
-  // 1. Khalîfa, Adam, Responsabilité radicale, Souveraineté, Destinée
-  if (text.includes("adam") || text.includes("khalif") || text.includes("vicaire") || text.includes("responsab") || text.includes("arbre") || text.includes("destin")) {
-    return "https://www.briserlesfrontieres.fr/images/instagram/photo_khalifa_sunrise.jpg";
+  // Visuel portrait fondateur pour les prises de parole directes / insertion / accompagnement
+  if (text.includes("mounir") || text.includes("fondateur") || text.includes("insertion") || text.includes("life-reset") || text.includes("diagnostic")) {
+    return "https://briserlesfrontieres.fr/images/mounir-byar-studio.jpg";
   }
 
-  // 2. Prière, Salât, Neurosciences, Cortisol, Aube, Sérénité, Recueillement, Tawbah
-  if (text.includes("prièr") || text.includes("salât") || text.includes("cortisol") || text.includes("neuro") || text.includes("aube") || text.includes("méditat") || text.includes("tawbah")) {
-    return "https://www.briserlesfrontieres.fr/images/instagram/photo_salat_sanctuary.jpg";
-  }
-
-  // 3. Ar-Rahman, Miséricorde, Océan, Horizon, Anxiété, Al-Ghazâlî
-  if (text.includes("rahman") || text.includes("miséricorde") || text.includes("anxiété") || text.includes("océan") || text.includes("mer") || text.includes("ghazali") || text.includes("paix")) {
-    return "https://www.briserlesfrontieres.fr/images/instagram/photo_ocean_rahman.jpg";
-  }
-
-  // 4. Notifications, Dopamine, Ghaflah, Focus, Temps, Bureau, Décision
-  if (text.includes("notif") || text.includes("dopamine") || text.includes("distract") || text.includes("focus") || text.includes("ghaflah") || text.includes("écran") || text.includes("attention")) {
-    return "https://www.briserlesfrontieres.fr/images/instagram/photo_executive_focus.jpg";
-  }
-
-  // 5. Livres, Commande, Lecture, Ouvrages, Cabinet, Vente, Mentorat
-  if (text.includes("livre") || text.includes("ouvrage") || text.includes("command") || text.includes("lecture") || text.includes("mentorat") || text.includes("cabinet") || text.includes("comes") || text.includes("leader")) {
-    return "https://www.briserlesfrontieres.fr/images/instagram/photo_marketing_flatlay.jpg";
-  }
-
-  // Par défaut : Photographie marketing prestige du livre sur marbre noir
-  return "https://www.briserlesfrontieres.fr/images/instagram/photo_marketing_flatlay.jpg";
+  // Par défaut : visuel éditorial neuro-ergonomique officiel Briser les Frontières
+  return "https://briserlesfrontieres.fr/images/blf-cognitive-precision.jpg";
 }
 
 export async function publishToInstagram(caption: string, imageUrl?: string, mediaType: "IMAGE" | "REELS" = "IMAGE") {

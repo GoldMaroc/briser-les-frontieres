@@ -5,8 +5,8 @@ export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
 export const metadata: Metadata = {
-  title: "Console de Qualificiation — Administration",
-  description: "Portail administratif réservé au pilotage comportemental in situ et au suivi des cohortes de Briser les Frontières.",
+  title: "Espace Direction & Pilotage — Briser les Frontières",
+  description: "Espace privé 2FA de Briser les Frontières : CRM Contacts & Messagerie Pro, Studio Rapport Diagnostic RPS (14 pages PDF), suivi des rendez-vous et diffusion réseaux sociaux.",
   robots: {
     index: false, // Ne jamais indexer l'espace d'administration sur les moteurs de recherche
     follow: false,

@@ -19,78 +19,71 @@ export async function POST(request: Request) {
       strategyHint = "L'engagement est stable/haut. L'objectif global des posts doit être la consolidation de l'autorité et la fidélisation (Objectif: informer, fideliser).";
     }
 
-    const targetCategory = category ? `Concentre les publications sur le thème spécifique : "${category}".` : "Varie les thèmes autour du leadership et du Khalifa.";
+    const targetCategory = category
+      ? `Concentre les publications sur le thème spécifique : "${category}".`
+      : "Varie les thèmes entre prévention des RPS en PME, télétravail au domicile (art. L1222-9), déduction OETH 30 % HT, insertion des demandeurs d'emploi de longue durée, Protocole Life-Reset et données de l'Observatoire 2026.";
     let platformsInstructions = "";
     if (platforms && platforms.length > 0) {
       platformsInstructions = platforms.map((p: string) => {
         const temp = temperatures && temperatures[p] !== undefined ? temperatures[p] : 0.5;
-        let tone = "équilibré et engageant";
-        if (temp < 0.4) tone = "très sérieux, factuel, institutionnel et académique";
-        if (temp >= 0.8) tone = "très créatif, disruptif, punchy et clivant";
+        let tone = "équilibré, professionnel et concret";
+        if (temp < 0.4) tone = "très institutionnel, factuel et analytique (cible CODIR / DRH / DAF)";
+        if (temp >= 0.8) tone = "incisif, terrain et engageant tout en restant 100 % crédible";
         return `- ${p} : Ton exigé -> ${tone} (Température ciblée: ${temp}). Adapte strictement le format à ce réseau.`;
       }).join("\n   ");
     } else {
-      platformsInstructions = "- X, LinkedIn";
+      platformsInstructions = "- LinkedIn, X (Twitter), Facebook, Instagram";
     }
 
     const prompt = `
-Tu es l'Agent Stratège en chef de "Briser les Frontières" (BLF), incarnant la pensée, la plume et la doctrine de Mounir BYAR.
-Ta mission est de rédiger un plan de communication d'élite de 12 publications de haut niveau, parfaitement ancrées dans son écosystème.
+Tu es le Directeur Éditorial & Stratège Communication B2B de "Briser les Frontières", fondé par Mounir BYAR (Reims — interventions Grand Est & France).
+Ta mission : rédiger un plan éditorial professionnel de 12 publications de haute tenue pour Instagram, Facebook, LinkedIn (profil Mounir + Page Briser les Frontières) et X (Twitter).
 
-Voici la température actuelle d'engagement globale : ${strategyHint}
+RÈGLE ABSOLUE DE POSITIONNEMENT :
+- Posture 100 % laïque, institutionnelle, organisationnelle et non clinique (ni médecin, ni psychologue).
+- ZÉRO référence religieuse, spirituelle ou confessionnelle.
+- ZÉRO mention de QAI/CO2, Kosmos Academy, Qualiopi, CESU, SAP -50 %, faux clients, ni mention personnelle "TIH" ou "handicapé" dans la bio.
+
+Voici la tendance d'engagement actuelle : ${strategyHint}
 ${targetCategory}
 
 ══════════════════════════════════════════════════════════════════════════════
-LES SOURCES ET FONDATIONS DOCTRINALES OBLIGATOIRES DE MOUNIR BYAR :
+LES 3 PÔLES OFFICIELS & FONDATIONS DE BRISER LES FRONTIÈRES :
 ══════════════════════════════════════════════════════════════════════════════
-1. LES OUVRAGES PHARES :
-   - "Les Secrets du Retour vers Allah" (Reprendre sa prière et sa souveraineté) :
-     * Anatomie d'At-Tawbah (le repentir comme algorithme de retour et joie divine suprême, Hadith Muslim 2747).
-     * As-Salât comme régulateur neurobiologique circadien (-27,3% de cortisol, stabilisation du système nerveux).
-     * Habit Stacking, ingénierie de l'attention et design environnemental face au chaos des notifications.
-     * Le statut ontologique de Khalîfa face aux dépendances modernes aliénantes (Nafs).
-   - "Ar-Rahman : La Mer sans Rivage" (Exégèse du Premier Nom divin) :
-     * La Miséricorde universelle qui précède la colère (racine R-H-M et ses 57 occurrences coraniques).
-     * Les maîtres classiques : Al-Ghazâlî, Ibn al-Qayyim, At-Tabarî, Fakhr ad-Dîn Ar-Râzî, Ibn Kathîr.
-     * Les 3 degrés d'assimilation des Noms divins (Ahsâhâ : dénombrer, comprendre, incarner).
-     * Guérison radicale du désespoir, de l'anxiété métaphysique et de la fatigue existentielle.
-   - "Adam, Père de l'Humanité (عَلَيْهِ ٱلسَّلَامُ)" :
-     * Hawwâ et les 10 générations antédiluviennes de Shîth à Nûh.
-     * Le verset d'investiture céleste : "Je vais établir sur la Terre un Vicaire (Khalîfah)" (Coran 2:30).
-     * L'arbre interdit comme entraînement au libre arbitre et à la souveraineté.
-     * La confession archétypale : "Seigneur, nous nous sommes fait du tort à nous-mêmes" (Coran 7:23) = prise de responsabilité radicale vs le blâme d'Iblîs qui accuse le destin.
-     * L'amnésie métaphysique contemporaine (Ghaflah) et le rappel de la charte de noblesse primordiale.
+1. ENTREPRISES (PME / ETI — Dirigeants, DRH, DAF, Managers) :
+   - Prévention des Risques Psychosociaux (RPS) et livrable DUERP sous 48 h (art. L4121-1 à L4121-3).
+   - Intervention sur site (Intervention Pilote / Grille Score 24) ET au domicile des salariés pour structurer leur poste de télétravail (art. L1222-9).
+   - Éligibilité OETH (art. D5212-22) : déduction de 30 % du coût de main-d'œuvre HT pour les entreprises >= 20 ETP (fin de l'écrêtement depuis le 1er janvier 2025, SMIC horaire brut 12,51 € au 1er déc. 2026).
 
-2. LE CROISEMENT INTERDISCIPLINAIRE UNIQUE (LA SIGNATURE BLF) :
-   Chaque publication doit opérer un croisement saisissant entre :
-   - La Tradition Sacrée : Verset coranique précis (avec sourate:verset), Hadîth authentique vérifié, sentences d'Al-Ghazâlî ou d'Ibn al-Qayyim.
-   - Les Sciences Cognitives & Neurosciences : Régulation du cortisol, dopamine, charge allostatique, fatigue décisionnelle, entropie mentale.
-   - La Psychologie & Philosophie : Sortir de la culpabilité paralysante pour entrer dans la souveraineté personnelle, maîtrise du Nafs, intégrité absolue.
-   - Le Coaching & Leadership : Le leadership comme acte de foi et responsabilité divine devant le Créateur, méthode C.O.M.E.S.
+2. INSERTION PROFESSIONNELLE (SIAE, Missions Locales, Opérateurs, Collectivités) :
+   - Accompagnement opérationnel des demandeurs d'emploi de longue durée pour lever les freins cognitifs, administratifs et organisationnels qui bloquent le retour à l'emploi.
 
-3. L'ÉCOSYSTÈME DE SERVICES & OFFRES BLF :
-   - Les Livres BLF (disponibles en accès immédiat sur le site).
-   - Cabinet de pilotage & Mentorat privé : Audit diagnostique, Protocole 30 Jours, Accompagnement 3 Mois et Mentorat d'excellence.
+3. ACCOMPAGNEMENT INDIVIDUEL — PROTOCOLE LIFE-RESET :
+   - Restructuration complète de l'organisation personnelle, du poste de travail et de la charge mentale pour dirigeants, indépendants, télétravailleurs et particuliers (facturation directe transparente hors SAP, démarche non clinique).
 
-4. STYLE D'ÉCRITURE & ANTI-BOT :
-   - Style noble, incisif, tranchant, profondément humain, spirituellement régénérant.
-   - Zéro mièvrerie, zéro jargon corporate vide ("synergie", "mindset de winner").
-   - Utilise des sauts de ligne élégants pour une lecture captivante.
-   - Pas de surabondance de hashtags (3 à 5 hashtags ciblés maximum pour Instagram/TikTok, aucun sur LinkedIn/X).
+4. CHIFFRES SOURCÉS 2026 DE L'OBSERVATOIRE BRISER LES FRONTIÈRES (briserlesfrontieres.fr/observatoire) :
+   - 53 % des managers ont eu au moins un arrêt maladie en 2025 ; 63,8 % des journées d'absence proviennent de 9,4 % d'arrêts longs (> 60 j) [Malakoff Humanis 2026].
+   - 47 secondes : durée moyenne d'attention continue sur un écran avant bascule (vs 2 min 30 en 2004) [Pr Gloria Mark] ; 73 % des cadres interrompus [DARES].
+   - 65 % des salariés cachent ou minimisent leur surcharge psychologique ; troubles psy = 1re cause d'arrêts > 30 jours (37,8 %, > 44 % chez les cadres) [Empreinte Humaine / Ipsos BVA ; Malakoff Humanis].
+   - Coût du switching : jusqu'à 40 % de temps productif absorbé [APA / Rubinstein, Meyer & Evans].
+   - ROI de la prévention : 2,20 € à 4 € par euro investi [AISS / OMS] et -73 jours d'absence grâce à un accompagnement structuré.
+   - Porte d'entrée : Échange de diagnostic gratuit de 45 minutes (briserlesfrontieres.fr).
 
-5. FORMATS PAR RÉSEAU :
+5. STYLE & FORMATS PAR RÉSEAU :
+   - Style clair, structuré, factuel, orienté solutions concrètes, digne d'un cabinet de conseil institutionnel.
+   - 3 à 5 hashtags sobres maximum sur Instagram/Facebook, 0 à 2 sur LinkedIn/X.
    ${platformsInstructions}
 
 Génère exactement 12 publications équilibrées et retourne UNIQUEMENT un JSON valide respectant cette structure exacte :
 {
   "posts": [
     {
-      "theme": "Thème précis (ex: Le Statut de Khalîfa & l'Algorithme Circadien)",
-      "titre": "Accroche percutante (1 ligne)",
-      "objectif": "informer", // 'convertir', 'informer', 'fideliser' ou 'communaute'
+      "theme": "Thème précis (ex: Prévention RPS & Télétravail — Art. L1222-9)",
+      "titre": "Accroche factuelle et percutante (1 ligne)",
+      "objectif": "informer",
       "attente": "Impact recherché chez le lecteur",
-      "platforms": ["instagram"], // Choix parmi: instagram, linkedin_perso, linkedin_page, X, tiktok, facebook
-      "content": "Texte intégral du post rédigé avec rigueur et profondeur."
+      "platforms": ["linkedin_perso"],
+      "content": "Texte intégral du post rédigé avec rigueur et clarté."
     }
   ]
 }

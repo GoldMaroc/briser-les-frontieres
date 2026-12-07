@@ -106,8 +106,15 @@ export default function PlanningSocialClient({ lockedPlatform }: PlanningSocialC
     }
   };
 
-  // Hardcoded strategic categories
-  const baseCategories = ["Souveraineté", "Khalifa", "Éveil Spirituel", "Discipline (Nafs)", "Méthode C.O.M.E.S", "Offre / Conversion"];
+  // Catégories stratégiques Briser les Frontières (100 % professionnel & laïque)
+  const baseCategories = [
+    "Prévention RPS & DUERP",
+    "Télétravail & Charge Mentale",
+    "Éligibilité OETH (30 % HT)",
+    "Insertion Longue Durée",
+    "Méthode C.O.M.E.S.",
+    "Protocole Life-Reset"
+  ];
   const dynamicCategories = Array.from(new Set(publications.map(p => p.theme))).filter(c => !baseCategories.includes(c));
   const categories = ["Toutes", ...baseCategories, ...dynamicCategories];
   
@@ -126,21 +133,19 @@ export default function PlanningSocialClient({ lockedPlatform }: PlanningSocialC
 
   const platformFilterOptions = [
     { id: "Tous", label: "Tous les réseaux" },
+    { id: "instagram", label: "Instagram" },
+    { id: "facebook", label: "Facebook" },
     { id: "linkedin_perso", label: "LinkedIn (Mounir)" },
     { id: "linkedin_page", label: "LinkedIn (Page BLF)" },
-    { id: "X", label: "X (Twitter)" },
-    { id: "tiktok", label: "TikTok" },
-    { id: "instagram", label: "Instagram" },
-    { id: "facebook", label: "Facebook" }
+    { id: "X", label: "X (Twitter)" }
   ];
 
   const availablePlatforms = [
+    { id: "instagram", label: "Instagram" },
+    { id: "facebook", label: "Facebook" },
     { id: "linkedin_perso", label: "LinkedIn (Mounir)" },
     { id: "linkedin_page", label: "LinkedIn (Page BLF)" },
-    { id: "X", label: "X" },
-    { id: "tiktok", label: "TikTok" },
-    { id: "instagram", label: "Instagram" },
-    { id: "facebook", label: "Facebook" }
+    { id: "X", label: "X (Twitter)" }
   ];
 
   const togglePlatform = (p: string) => {
@@ -336,24 +341,20 @@ export default function PlanningSocialClient({ lockedPlatform }: PlanningSocialC
     setEditContent(pub.content);
     setIsEditing(false);
 
-    // Résolution 100% automatique du visuel dédié au sujet précis
+    // Résolution automatique du visuel corporate officiel Briser les Frontières
     const pubImg = (pub as any).image_url;
-    if (pubImg && typeof pubImg === "string" && pubImg.startsWith("http") && !pubImg.includes("/api/og/")) {
+    if (pubImg && typeof pubImg === "string" && pubImg.startsWith("http") && !pubImg.includes("/api/og/") && !pubImg.includes("khalifa") && !pubImg.includes("salat") && !pubImg.includes("rahman")) {
       setSelectedImage(pubImg);
     } else {
       const text = ((pub.theme || "") + " " + (pub.titre || "") + " " + (pub.content || "")).toLowerCase();
-      if (text.includes("adam") || text.includes("khalif") || text.includes("vicaire") || text.includes("responsab") || text.includes("arbre") || text.includes("destin")) {
-        setSelectedImage("https://www.briserlesfrontieres.fr/images/instagram/photo_khalifa_sunrise.jpg");
-      } else if (text.includes("prièr") || text.includes("salât") || text.includes("cortisol") || text.includes("neuro") || text.includes("aube") || text.includes("méditat") || text.includes("tawbah")) {
-        setSelectedImage("https://www.briserlesfrontieres.fr/images/instagram/photo_salat_sanctuary.jpg");
-      } else if (text.includes("rahman") || text.includes("miséricorde") || text.includes("anxiété") || text.includes("océan") || text.includes("mer") || text.includes("ghazali") || text.includes("paix")) {
-        setSelectedImage("https://www.briserlesfrontieres.fr/images/instagram/photo_ocean_rahman.jpg");
-      } else if (text.includes("notif") || text.includes("dopamine") || text.includes("distract") || text.includes("focus") || text.includes("ghaflah") || text.includes("écran") || text.includes("attention")) {
-        setSelectedImage("https://www.briserlesfrontieres.fr/images/instagram/photo_executive_focus.jpg");
-      } else if (text.includes("livre") || text.includes("ouvrage") || text.includes("command") || text.includes("lecture") || text.includes("mentorat") || text.includes("cabinet") || text.includes("comes") || text.includes("leader")) {
-        setSelectedImage("https://www.briserlesfrontieres.fr/images/instagram/photo_marketing_flatlay.jpg");
+      if (text.includes("oeth") || text.includes("duerp") || text.includes("pme") || text.includes("entreprise") || text.includes("drh")) {
+        setSelectedImage("https://briserlesfrontieres.fr/images/blf-b2b-strategy.jpg");
+      } else if (text.includes("télétravail") || text.includes("domicile") || text.includes("ergonom") || text.includes("life-reset")) {
+        setSelectedImage("https://briserlesfrontieres.fr/images/blf-sanctuary-light.jpg");
+      } else if (text.includes("mounir") || text.includes("insertion") || text.includes("atelier") || text.includes("diagnostic")) {
+        setSelectedImage("https://briserlesfrontieres.fr/images/mounir-byar-studio.jpg");
       } else {
-        setSelectedImage("https://www.briserlesfrontieres.fr/images/instagram/photo_marketing_flatlay.jpg");
+        setSelectedImage("https://briserlesfrontieres.fr/images/blf-cognitive-precision.jpg");
       }
     }
   };
@@ -663,12 +664,11 @@ export default function PlanningSocialClient({ lockedPlatform }: PlanningSocialC
           <div className="bg-surface/30 border border-border p-3 rounded-sm">
             <div className="text-[10px] text-cream-muted uppercase tracking-wider mb-2 font-bold">Légende</div>
             <div className="space-y-1.5 text-[10px] text-cream-muted">
+              <span className="flex items-center gap-1.5"><div className="w-2 h-2 bg-gradient-to-br from-purple-500 to-pink-500 rounded"></div> Instagram</span>
+              <span className="flex items-center gap-1.5"><div className="w-2 h-2 bg-blue-600 rounded"></div> Facebook</span>
               <span className="flex items-center gap-1.5"><div className="w-2 h-2 bg-[#0A66C2] rounded"></div> LinkedIn (Mounir)</span>
               <span className="flex items-center gap-1.5"><div className="w-2 h-2 bg-sky-600 rounded"></div> LinkedIn (Page BLF)</span>
-              <span className="flex items-center gap-1.5"><div className="w-2 h-2 bg-zinc-400 rounded"></div> X</span>
-              <span className="flex items-center gap-1.5"><div className="w-2 h-2 bg-gradient-to-br from-purple-500 to-pink-500 rounded"></div> Instagram</span>
-              <span className="flex items-center gap-1.5"><div className="w-2 h-2 bg-cyan-500 border border-pink-500 rounded"></div> TikTok</span>
-              <span className="flex items-center gap-1.5"><div className="w-2 h-2 bg-blue-600 rounded"></div> Facebook</span>
+              <span className="flex items-center gap-1.5"><div className="w-2 h-2 bg-zinc-400 rounded"></div> X (Twitter)</span>
               <div className="border-t border-border my-2"></div>
               <span className="flex items-center gap-1.5"><div className="w-2 h-2 bg-gold rounded"></div> En validation</span>
               <span className="flex items-center gap-1.5"><div className="w-2 h-2 bg-emerald rounded"></div> Approuvé</span>
@@ -836,11 +836,11 @@ export default function PlanningSocialClient({ lockedPlatform }: PlanningSocialC
                           onChange={(e) => setSelectedImage(e.target.value)}
                           className="w-full bg-midnight border border-border focus:border-gold p-2 text-xs text-cream rounded outline-none"
                         >
-                          <option value="https://www.briserlesfrontieres.fr/images/instagram/photo_khalifa_sunrise.jpg">🌅 Photo Création : Statut de Khalîfa & Souveraineté (Aube dorée)</option>
-                          <option value="https://www.briserlesfrontieres.fr/images/instagram/photo_salat_sanctuary.jpg">🕌 Photo Sanctuaire : As-Salât & Apaisement Neurobiologique (Recueillement)</option>
-                          <option value="https://www.briserlesfrontieres.fr/images/instagram/photo_ocean_rahman.jpg">🌊 Photo Océan : Ar-Rahman, Mer sans Rivage (Miséricorde & Paix)</option>
-                          <option value="https://www.briserlesfrontieres.fr/images/instagram/photo_executive_focus.jpg">🏙️ Photo Nocturne : Bureau Exécutif, Ghaflah & Maîtrise de l&apos;Attention</option>
-                          <option value="https://www.briserlesfrontieres.fr/images/instagram/photo_marketing_flatlay.jpg">📚 Photo Marketing Prestige : Ouvrage, Plume dorée & Marbre d&apos;Élite</option>
+                          <option value="https://briserlesfrontieres.fr/images/blf-cognitive-precision.jpg">🧠 Neuro-ergonomie &amp; Clarté Cognitive (Briser les Frontières)</option>
+                          <option value="https://briserlesfrontieres.fr/images/blf-b2b-strategy.jpg">🏢 Stratégie B2B, RPS, DUERP &amp; OETH 30 % HT</option>
+                          <option value="https://briserlesfrontieres.fr/images/blf-sanctuary-light.jpg">🏠 Télétravail à Domicile &amp; Ergonomie (art. L1222-9)</option>
+                          <option value="https://briserlesfrontieres.fr/images/blf-hero-studio.jpg">📐 Environnement de Travail &amp; Méthode C.O.M.E.S.</option>
+                          <option value="https://briserlesfrontieres.fr/images/mounir-byar-studio.jpg">👤 Portrait Institutionnel — Mounir Byar (Fondateur)</option>
                         </select>
                         <input 
                           type="url"

@@ -4,6 +4,8 @@ import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Button from "@/components/ui/Button";
 import PlanningSocialClient from "./PlanningSocialClient";
+import AdminCrmClient from "./AdminCrmClient";
+import AdminRpsReportClient from "./AdminRpsReportClient";
 
 interface Subscriber {
   id: string;
@@ -113,7 +115,7 @@ interface RendezVousItem {
   stripePaymentIntentId?: string;
 }
 
-type TabType = "rendezvous" | "candidatures" | "audits" | "messages" | "gifts" | "newsletter" | "testimonials" | "planning" | "planning_linkedin_perso" | "planning_linkedin_page" | "planning_X" | "planning_tiktok" | "planning_instagram" | "planning_facebook";
+type TabType = "crm" | "rps_report" | "rendezvous" | "candidatures" | "audits" | "messages" | "gifts" | "newsletter" | "testimonials" | "planning" | "planning_linkedin_perso" | "planning_linkedin_page" | "planning_X" | "planning_instagram" | "planning_facebook";
 
 export default function AdminClient() {
   const [password, setPassword] = useState("");
@@ -122,7 +124,8 @@ export default function AdminClient() {
   const [loginStep, setLoginStep] = useState<1 | 2>(1); // 1 = main password, 2 = OTP double factor
   const [timeLeft, setTimeLeft] = useState(300); // 5 minutes en secondes (300s)
   const [isAuthenticated, setIsAuthenticated] = useState(false);
-  const [activeTab, setActiveTab] = useState<TabType>("rendezvous");
+  const [activeTab, setActiveTab] = useState<TabType>("crm");
+  const [rpsClientName, setRpsClientName] = useState<string>("");
   const [rdvFilter, setRdvFilter] = useState<"all" | "valide_paye" | "abandon_avant_paiement" | "paiement_refuse">("all");
   
   const [data, setData] = useState<{
@@ -527,14 +530,14 @@ export default function AdminClient() {
         
         <div className="text-center space-y-3 mb-8">
           <span className="text-[10px] tracking-[0.35em] uppercase text-gold font-bold block">
-            Accès Hautement Sécurisé
+            Accès Privé 2FA · Direction
           </span>
           <h2 className="font-heading text-3xl font-light text-cream leading-tight">
-            Console Cabinet BLF
+            Briser les Frontières — Admin
           </h2>
           <p className="text-xs text-cream-muted leading-relaxed">
             {loginStep === 1 
-              ? "Saisissez la clé d'accès principale pour initier le protocole de vérification de souveraineté administrative."
+              ? "Saisissez votre clé d'accès principale pour accéder au CRM Contacts, au Studio Rapport RPS (14 pages) et au pilotage des réseaux sociaux."
               : "Double Facteur Activé : Un code OTP secret unique a été expédié à l'adresse byarmounir@gmail.com."}
           </p>
         </div>
@@ -655,8 +658,8 @@ export default function AdminClient() {
       {/* Header Admin */}
       <div className="flex flex-col md:flex-row items-center justify-between border-b border-border pb-4 gap-4 shrink-0">
         <div className="space-y-1 text-center md:text-left">
-          <span className="text-[10px] tracking-[0.3em] uppercase text-emerald font-bold">Cabinet de Pilotage</span>
-          <h2 className="font-heading text-3xl text-cream font-light">Administration des Cohortes</h2>
+          <span className="text-[10px] tracking-[0.3em] uppercase text-emerald font-bold">Briser les Frontières · Espace Direction (Privé 2FA)</span>
+          <h2 className="font-heading text-3xl text-cream font-light">CRM, Diagnostics RPS &amp; Réseaux Sociaux</h2>
         </div>
         <button
           onClick={handleLogout}
@@ -683,19 +686,20 @@ export default function AdminClient() {
         <div className="flex items-center justify-between">
           <span className="text-[10px] uppercase tracking-widest text-gold font-bold flex items-center gap-1.5">
             <span className="w-2 h-2 rounded-full bg-gold animate-pulse"></span>
-            Menu Rapide Mobile
+            Navigation Direction
           </span>
           <span className="text-[10px] px-2 py-0.5 rounded-full bg-gold/15 text-gold border border-gold/30 font-semibold">
-            {activeTab === "rendezvous" ? "📅 Rendez-vous Doctolib" :
+            {activeTab === "crm" ? "📇 CRM Contacts & Mail Pro" :
+             activeTab === "rps_report" ? "📊 Rapport RPS (14 p.)" :
+             activeTab === "rendezvous" ? "📅 Rendez-vous (45 min)" :
              activeTab === "planning_instagram" ? "📸 Instagram" : 
              activeTab === "planning_facebook" ? "📘 Facebook" : 
              activeTab === "planning_linkedin_perso" ? "💼 LinkedIn (Mounir)" :
-             activeTab === "planning_linkedin_page" ? "🏢 LinkedIn (Page)" :
-             activeTab === "planning_X" ? "𝕏 Twitter" :
-             activeTab === "candidatures" ? "📋 Candidatures" :
-             activeTab === "audits" ? "🔍 Audits" :
+             activeTab === "planning_linkedin_page" ? "🏢 LinkedIn (Page BLF)" :
+             activeTab === "planning_X" ? "𝕏 X (Twitter)" :
+             activeTab === "candidatures" ? "📋 Demandes" :
+             activeTab === "audits" ? "🔍 Score 24" :
              activeTab === "messages" ? "✉️ Messages" :
-             activeTab === "gifts" ? "🎁 Cadeaux" :
              activeTab === "newsletter" ? "📰 Newsletter" :
              activeTab === "testimonials" ? "⭐ Avis" : activeTab}
           </span>
@@ -705,66 +709,46 @@ export default function AdminClient() {
         <select
           value={activeTab}
           onChange={(e) => {
-            if (e.target.value === "link_tiktok") {
-              window.location.href = "/admin/social/tiktok";
-            } else if (e.target.value === "link_crm") {
-              window.location.href = "/admin/crm";
-            } else {
-              setActiveTab(e.target.value as TabType);
-              setSuccessMsg("");
-              setErrorMsg("");
-            }
+            setActiveTab(e.target.value as TabType);
+            setSuccessMsg("");
+            setErrorMsg("");
           }}
           className="w-full bg-midnight border border-gold/40 text-cream p-3 rounded-sm text-xs font-semibold focus:outline-none focus:border-gold"
         >
-          <optgroup label="Relationnel & Ventes">
-            <option value="link_crm">📇 CRM Contacts &amp; Messagerie Pro ↗</option>
-            <option value="rendezvous">📅 Rendez-vous Doctolib ({data.rendezVous?.length || 0})</option>
-            <option value="candidatures">📋 Candidatures ({data.candidatures.length})</option>
-            <option value="audits">🔍 Audits ({data.audits.length})</option>
-            <option value="messages">✉️ Messages ({data.contacts?.length || 0})</option>
-            <option value="gifts">🎁 Cadeaux ({data.gifts?.length || 0})</option>
+          <optgroup label="Pilotage Clients & Diagnostics">
+            <option value="crm">📇 CRM Contacts &amp; Messagerie Pro</option>
+            <option value="rps_report">📊 Studio Rapport Diagnostic RPS (14 p. PDF)</option>
+            <option value="rendezvous">📅 Rendez-vous &amp; Échanges ({data.rendezVous?.length || 0})</option>
+            <option value="messages">✉️ Messages Formulaires ({data.contacts?.length || 0})</option>
+            <option value="candidatures">📋 Demandes d&apos;Accompagnement ({data.candidatures.length})</option>
+            <option value="audits">🔍 Diagnostics Score 24 ({data.audits.length})</option>
           </optgroup>
-          <optgroup label="Usines à Contenu (IA)">
-            <option value="planning_instagram">📸 Agent Instagram (Stratégie & Publications)</option>
-            <option value="planning_facebook">📘 Agent Facebook</option>
-            <option value="planning_linkedin_perso">💼 Agent LinkedIn (Mounir)</option>
-            <option value="planning_linkedin_page">🏢 Agent LinkedIn (Page BLF)</option>
-            <option value="planning_X">𝕏 Agent X (Twitter)</option>
-            <option value="link_tiktok">🎬 TikTok Studio (IA) ↗</option>
+          <optgroup label="Réseaux Sociaux (IA — Briser les Frontières)">
+            <option value="planning_instagram">📸 Instagram (Stratégie &amp; Publications)</option>
+            <option value="planning_facebook">📘 Facebook</option>
+            <option value="planning_linkedin_perso">💼 LinkedIn (Mounir Byar)</option>
+            <option value="planning_linkedin_page">🏢 LinkedIn (Page Briser les Frontières)</option>
+            <option value="planning_X">𝕏 X (Twitter)</option>
           </optgroup>
-          <optgroup label="Marketing & Réputation">
-            <option value="newsletter">📰 Newsletter ({data.subscribers.length})</option>
-            <option value="testimonials">⭐ Avis Modération ({data.testimonials.length})</option>
+          <optgroup label="Veille & Réputation">
+            <option value="newsletter">📰 Abonnés Newsletter ({data.subscribers.length})</option>
+            <option value="testimonials">⭐ Avis Clients ({data.testimonials.length})</option>
           </optgroup>
         </select>
 
-        {/* Défilement horizontal des boutons réseaux sociaux */}
+        {/* Défilement horizontal rapide */}
         <div className="flex gap-2 overflow-x-auto pb-1 custom-scrollbar">
           {[
-            { key: "link_crm", label: "📇 CRM Contacts & Mail Pro ↗", isLink: "/admin/crm" },
-            { key: "rendezvous", label: `📅 RDV Doctolib (${data.rendezVous?.length || 0})`, highlight: true },
-            { key: "planning_instagram", label: "📸 Instagram", highlight: true },
-            { key: "planning_facebook", label: "📘 Facebook", highlight: true },
+            { key: "crm", label: "📇 CRM & Mail Pro", highlight: true },
+            { key: "rps_report", label: "📊 Rapport RPS (14 p.)", highlight: true },
+            { key: "rendezvous", label: `📅 RDV (${data.rendezVous?.length || 0})` },
+            { key: "messages", label: `✉️ Messages (${data.contacts?.length || 0})` },
+            { key: "planning_instagram", label: "📸 Instagram" },
+            { key: "planning_facebook", label: "📘 Facebook" },
             { key: "planning_linkedin_perso", label: "💼 LinkedIn Mounir" },
             { key: "planning_linkedin_page", label: "🏢 LinkedIn Page" },
-            { key: "planning_X", label: "𝕏 Twitter" },
-            { key: "link_tiktok", label: "🎬 TikTok Studio ↗", isLink: "/admin/social/tiktok" },
-            { key: "candidatures", label: `Candidatures (${data.candidatures.length})` },
-            { key: "audits", label: `Audits (${data.audits.length})` },
-            { key: "messages", label: `Messages (${data.contacts?.length || 0})` },
+            { key: "planning_X", label: "𝕏 X (Twitter)" },
           ].map(tab => {
-            if ("isLink" in tab && tab.isLink) {
-              return (
-                <a
-                  key={tab.key}
-                  href={tab.isLink}
-                  className="shrink-0 px-3 py-1.5 text-xs font-semibold rounded-full border border-gold/40 bg-gold/10 text-gold flex items-center gap-1"
-                >
-                  {tab.label}
-                </a>
-              );
-            }
             const isSelected = activeTab === tab.key;
             return (
               <button
@@ -789,36 +773,35 @@ export default function AdminClient() {
       {/* Layout Principal: Sidebar à gauche (desktop), Contenu à droite */}
       <div className="flex flex-col md:flex-row gap-6 flex-1 min-h-0">
         
-        {/* SIDEBAR DE NAVIGATION (affichée en colonne sur desktop, ou repliable sur mobile) */}
+        {/* SIDEBAR DE NAVIGATION (desktop) */}
         <div className="hidden md:flex w-full md:w-64 shrink-0 flex-col gap-6 bg-surface/30 p-4 border border-border rounded-sm overflow-y-auto custom-scrollbar">
         {[
           {
-            title: "Relationnel & Ventes",
+            title: "Pilotage Clients & Diagnostics",
             items: [
-              { key: "link_crm", label: `📇 CRM Contacts & Mail Pro`, count: null, isLink: "/admin/crm" },
-              { key: "rendezvous", label: `📅 RDV Doctolib`, count: data.rendezVous?.length || 0 },
-              { key: "candidatures", label: `Candidatures`, count: data.candidatures.length },
-              { key: "audits", label: `Audits`, count: data.audits.length },
-              { key: "messages", label: `Messages`, count: data.contacts?.length || 0 },
-              { key: "gifts", label: `Cadeaux`, count: data.gifts?.length || 0 },
+              { key: "crm", label: `📇 CRM Contacts & Mail Pro`, count: null },
+              { key: "rps_report", label: `📊 Rapport RPS (14 p. PDF)`, count: null },
+              { key: "rendezvous", label: `📅 Rendez-vous`, count: data.rendezVous?.length || 0 },
+              { key: "messages", label: `✉️ Messages Site`, count: data.contacts?.length || 0 },
+              { key: "candidatures", label: `📋 Demandes`, count: data.candidatures.length },
+              { key: "audits", label: `🔍 Diagnostics`, count: data.audits.length },
             ]
           },
           {
-            title: "Marketing & Réputation",
+            title: "Réseaux Sociaux (IA)",
             items: [
-              { key: "newsletter", label: `Newsletter`, count: data.subscribers.length },
-              { key: "testimonials", label: `Avis Modération`, count: data.testimonials.length },
+              { key: "planning_instagram", label: `📸 Instagram`, count: null },
+              { key: "planning_facebook", label: `📘 Facebook`, count: null },
+              { key: "planning_linkedin_perso", label: `💼 LinkedIn (Mounir)`, count: null },
+              { key: "planning_linkedin_page", label: `🏢 LinkedIn (Page BLF)`, count: null },
+              { key: "planning_X", label: `𝕏 X (Twitter)`, count: null },
             ]
           },
           {
-            title: "Usines à Contenu (IA)",
+            title: "Veille & Réputation",
             items: [
-              { key: "link_tiktok", label: `TikTok Studio (IA)`, count: null, isLink: "/admin/social/tiktok" },
-              { key: "planning_linkedin_perso", label: `Agent LinkedIn (Mounir)`, count: null },
-              { key: "planning_linkedin_page", label: `Agent LinkedIn (Page)`, count: null },
-              { key: "planning_X", label: `Agent X (Twitter)`, count: null },
-              { key: "planning_instagram", label: `Agent Instagram`, count: null },
-              { key: "planning_facebook", label: `Agent Facebook`, count: null }
+              { key: "newsletter", label: `📰 Newsletter`, count: data.subscribers.length },
+              { key: "testimonials", label: `⭐ Avis Clients`, count: data.testimonials.length },
             ]
           }
         ].map((group, idx) => (
@@ -826,20 +809,7 @@ export default function AdminClient() {
             <span className="text-[9px] uppercase tracking-widest text-cream-muted/50 font-bold ml-1 mb-1">
               {group.title}
             </span>
-            {group.items.map((tab) => {
-              if ("isLink" in tab && tab.isLink) {
-                return (
-                  <a
-                    key={tab.key}
-                    href={tab.isLink}
-                    className="py-3 px-4 text-xs font-semibold cursor-pointer rounded-sm transition-all flex justify-between items-center bg-gold/10 text-gold border border-gold/30 hover:bg-gold/20"
-                  >
-                    <span>{tab.label}</span>
-                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-gold/20 text-gold">↗</span>
-                  </a>
-                );
-              }
-              return (
+            {group.items.map((tab) => (
               <button
                 key={tab.key}
                 onClick={() => { setActiveTab(tab.key as TabType); setSuccessMsg(""); setErrorMsg(""); }}
@@ -856,14 +826,49 @@ export default function AdminClient() {
                   </span>
                 )}
               </button>
-            )})}
+            ))}
           </div>
         ))}
         </div>
 
       {/* CONTENU ONGLETS */}
-      <div className="flex-1 min-w-0 bg-midnight-light border border-border p-6 rounded-sm overflow-y-auto custom-scrollbar relative">
+      <div className="flex-1 min-w-0 bg-midnight-light border border-border p-4 sm:p-6 rounded-sm overflow-y-auto custom-scrollbar relative">
         <AnimatePresence mode="wait">
+
+          {/* CRM CONTACTS & MESSAGERIE PRO INTÉGRÉ DANS /ADMIN */}
+          {activeTab === "crm" && (
+            <motion.div
+              key="crm"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.2 }}
+            >
+              <AdminCrmClient
+                embedded
+                onLaunchRpsReport={(clientName) => {
+                  if (clientName) setRpsClientName(clientName);
+                  setActiveTab("rps_report");
+                }}
+              />
+            </motion.div>
+          )}
+
+          {/* STUDIO RAPPORT DIAGNOSTIC RPS (14 PAGES PDF) INTÉGRÉ DANS /ADMIN */}
+          {activeTab === "rps_report" && (
+            <motion.div
+              key="rps_report"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.2 }}
+            >
+              <AdminRpsReportClient
+                initialClientName={rpsClientName}
+                onBackToCrm={() => setActiveTab("crm")}
+              />
+            </motion.div>
+          )}
           
           {/* 0. TABLEAU DES RENDEZ-VOUS DOCTOLIB & SUIVI DES TUNNELS / ABANDONS */}
           {activeTab === "rendezvous" && (
@@ -924,7 +929,7 @@ export default function AdminClient() {
                       <div>
                         <div className="flex items-center gap-2 mb-1">
                           <span className="text-[10px] uppercase tracking-widest font-bold text-gold bg-gold/10 px-2 py-0.5 rounded-full border border-gold/30">
-                            DOCTOLIB PRO // GESTION DU PLANNING &amp; PANIERS
+                            AGENDA &amp; DEMANDES — BRISER LES FRONTIÈRES
                           </span>
                           <span className="text-[10px] text-cream-muted font-mono">
                             {rdvs.length} tentative(s) enregistrée(s)
@@ -1204,9 +1209,9 @@ export default function AdminClient() {
                                   {/* BOUTON RELANCE EMAIL */}
                                   <a
                                     href={`mailto:${r.email}?subject=${encodeURIComponent(
-                                      `Votre rendez-vous avec Mounir BYAR — Cabinet BLF (${r.dateRdv})`
+                                      `Votre rendez-vous — Briser les Frontières (${r.dateRdv})`
                                     )}&body=${encodeURIComponent(
-                                      `Salam ${r.prenom || r.nom},\n\nNous avons bien noté votre intérêt pour une consultation le ${r.dateRdv} à ${r.timeSlot || r.creneau || ""}.\n\nCependant, votre règlement sur la passerelle bancaire n'a pas pu être finalisé (${r.motifAbandon || "Interruption"}).\n\nSouhaitez-vous que nous maintenions votre créneau ou préférez-vous convenir d'un autre horaire ?\n\nBien fraternellement,\nMounir BYAR\nCabinet Briser les Frontières\nhttps://www.briserlesfrontieres.fr`
+                                      `Bonjour ${r.prenom || r.nom},\n\nNous avons bien noté votre demande de rendez-vous pour le ${r.dateRdv} à ${r.timeSlot || r.creneau || ""}.\n\nSouhaitez-vous confirmer ce créneau ou convenir d'un autre horaire ?\n\nBien cordialement,\nMounir BYAR\nBriser les Frontières — Reims (Grand Est & France)\n06 15 17 77 02 · https://briserlesfrontieres.fr`
                                     )}`}
                                     className="px-3 py-1.5 rounded bg-gold/10 hover:bg-gold/20 text-gold border border-gold/40 text-xs font-mono font-bold flex items-center gap-1.5 transition"
                                   >
@@ -1310,7 +1315,7 @@ export default function AdminClient() {
                         >
                           {/* Coordonnées détaillées de souveraineté */}
                           <div className="bg-midnight/40 border border-border/60 p-4 rounded-sm space-y-2">
-                            <span className="text-[9px] uppercase tracking-wider text-emerald font-semibold block">Coordonnées de Souveraineté :</span>
+                            <span className="text-[9px] uppercase tracking-wider text-emerald font-semibold block">Coordonnées du Contact :</span>
                             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 text-xs leading-relaxed">
                               <p><strong className="text-cream-muted">E-mail :</strong> <a href={`mailto:${c.email}`} className="text-gold underline">{c.email}</a></p>
                               <p><strong className="text-cream-muted">Téléphone :</strong> {c.telephone || "Non renseigné"}</p>
@@ -1330,7 +1335,7 @@ export default function AdminClient() {
                               <strong className="text-xs text-cream uppercase">{c.chargeAllostatique}</strong>
                             </div>
                             <div className="p-3 bg-midnight border border-border rounded-sm">
-                              <span className="text-[9px] uppercase text-cream-muted block mb-1">Impact sur la Salat</span>
+                              <span className="text-[9px] uppercase text-cream-muted block mb-1">Impact Organisationnel</span>
                               <strong className="text-xs text-cream uppercase">{c.salatImpact}</strong>
                             </div>
                           </div>
@@ -1393,7 +1398,7 @@ export default function AdminClient() {
               className="space-y-6"
             >
               {data.audits.length === 0 ? (
-                <p className="text-sm text-cream-muted italic text-center py-16">Aucun bilan de souveraineté cognitive enregistré.</p>
+                <p className="text-sm text-cream-muted italic text-center py-16">Aucun diagnostic Score 24 enregistré pour le moment.</p>
               ) : (
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs border-collapse">
@@ -1627,7 +1632,7 @@ export default function AdminClient() {
 
                           {/* Message d'accompagnement */}
                           <div className="space-y-1.5">
-                            <span className="text-[9px] uppercase tracking-wider text-gold font-semibold block">Message d'Accompagnement Spirituel :</span>
+                            <span className="text-[9px] uppercase tracking-wider text-gold font-semibold block">Message d&apos;Accompagnement :</span>
                             <p className="text-xs leading-relaxed text-cream-muted whitespace-pre-line p-4 bg-midnight/30 border border-border/60 rounded-sm italic">
                               « {gift.message} »
                             </p>
@@ -1862,7 +1867,7 @@ export default function AdminClient() {
                     <strong className="text-sm text-cream uppercase">{popupCand.chargeAllostatique}</strong>
                   </div>
                   <div className="p-4 bg-midnight/50 border border-border rounded-sm">
-                    <span className="text-[9px] uppercase text-cream-muted block mb-2">Impact sur la Salat</span>
+                    <span className="text-[9px] uppercase text-cream-muted block mb-2">Impact Organisationnel</span>
                     <strong className="text-sm text-cream uppercase">{popupCand.salatImpact}</strong>
                   </div>
                 </div>

@@ -149,7 +149,15 @@ function StarRating({
   );
 }
 
-export default function AdminCrmClient() {
+interface AdminCrmClientProps {
+  embedded?: boolean;
+  onLaunchRpsReport?: (clientName: string) => void;
+}
+
+export default function AdminCrmClient({
+  embedded = false,
+  onLaunchRpsReport,
+}: AdminCrmClientProps = {}) {
   const [authStatus, setAuthStatus] = useState<"loading" | "ok" | "unauth">("loading");
   const [contacts, setContacts] = useState<CrmContact[]>([]);
   const [view, setView] = useState<ViewMode>("list");
@@ -546,9 +554,9 @@ export default function AdminCrmClient() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F5F4F0] text-[#0B192C]">
+    <div className={embedded ? "bg-[#F5F4F0] text-[#0B192C] rounded-lg overflow-hidden border border-slate-300 shadow-sm" : "min-h-screen bg-[#F5F4F0] text-[#0B192C]"}>
       {/* EN-TÊTE CRM PRIVÉ */}
-      <header className="sticky top-0 z-40 bg-[#0B192C] text-white border-b-4 border-[#B88A65] px-5 py-3.5">
+      <header className={`${embedded ? "" : "sticky top-0 z-40"} bg-[#0B192C] text-white border-b-4 border-[#B88A65] px-5 py-3.5`}>
         <div className="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-3">
           <div>
             <div className="flex items-center gap-2.5">
@@ -565,6 +573,15 @@ export default function AdminCrmClient() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
+            {onLaunchRpsReport && (
+              <button
+                type="button"
+                onClick={() => onLaunchRpsReport(view === "detail" && activeContact ? activeContact.organisme : "")}
+                className="px-3.5 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 border border-emerald-400/50 text-white text-xs font-bold cursor-pointer"
+              >
+                📊 Rapport RPS (14 p.)
+              </button>
+            )}
             <button
               onClick={openNewContactPage}
               className="px-3.5 py-2 rounded-lg bg-[#0F5C45] hover:bg-[#0a4533] text-white text-xs font-bold cursor-pointer"
@@ -590,12 +607,14 @@ export default function AdminCrmClient() {
             >
               📤 Export CSV
             </button>
-            <Link
-              href="/admin"
-              className="px-3 py-2 rounded-lg border border-white/25 hover:bg-white/10 text-slate-200 text-xs font-semibold"
-            >
-              ← Admin
-            </Link>
+            {!embedded && (
+              <Link
+                href="/admin"
+                className="px-3 py-2 rounded-lg border border-white/25 hover:bg-white/10 text-slate-200 text-xs font-semibold"
+              >
+                ← Admin
+              </Link>
+            )}
           </div>
         </div>
       </header>
@@ -751,6 +770,15 @@ export default function AdminCrmClient() {
                               >
                                 ✉ Mail pro
                               </button>
+                              {onLaunchRpsReport && (
+                                <button
+                                  onClick={() => onLaunchRpsReport(c.organisme)}
+                                  className="px-2 py-1.5 rounded-md border border-[#B88A65] bg-[#FDF8F3] hover:bg-[#F5E9DC] text-[#7A5433] font-bold cursor-pointer"
+                                  title="Générer un rapport Diagnostic RPS (14 pages PDF) pour ce client"
+                                >
+                                  📊
+                                </button>
+                              )}
                             </div>
                           </td>
                         </tr>
@@ -794,13 +822,24 @@ export default function AdminCrmClient() {
 
               <div className="flex flex-wrap items-center gap-2.5">
                 {!isCreating && (
-                  <button
-                    type="button"
-                    onClick={() => openEmailComposer(activeContact)}
-                    className="px-4 py-2.5 rounded-lg bg-[#0F5C45] hover:bg-[#0a4533] text-white text-xs font-bold cursor-pointer"
-                  >
-                    ✉ Envoyer un e-mail pro (sans Outlook)
-                  </button>
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => openEmailComposer(activeContact)}
+                      className="px-4 py-2.5 rounded-lg bg-[#0F5C45] hover:bg-[#0a4533] text-white text-xs font-bold cursor-pointer"
+                    >
+                      ✉ Envoyer un e-mail pro (sans Outlook)
+                    </button>
+                    {onLaunchRpsReport && (
+                      <button
+                        type="button"
+                        onClick={() => onLaunchRpsReport(activeContact.organisme)}
+                        className="px-4 py-2.5 rounded-lg bg-[#B88A65] hover:bg-[#9c724f] text-white text-xs font-bold cursor-pointer"
+                      >
+                        📊 Rapport RPS (14 p.)
+                      </button>
+                    )}
+                  </>
                 )}
                 <button
                   type="submit"

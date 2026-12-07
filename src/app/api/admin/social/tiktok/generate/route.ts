@@ -20,32 +20,36 @@ export async function POST(request: Request) {
     }
 
     const prompt = `
-Tu es un expert mondial en viralité TikTok et en création de vidéos "Faceless" (sans visage) pour le "Cabinet BLF" (Briser les Frontières).
-Le compte s'adresse à des musulmans cherchant la souveraineté mentale, physique et spirituelle, avec un ton analytique, incisif et haut de gamme.
+Tu es un directeur éditorial expert en formats courts vidéo B2B/institutionnels (Reels Instagram, Shorts) pour "Briser les Frontières" (Mounir BYAR — Reims, Grand Est & France).
+Positionnement 100 % laïque, professionnel et non clinique :
+- Prévention des RPS en PME/ETI (DUERP art. L4121-1), intervention au domicile des salariés en télétravail (art. L1222-9), éligibilité OETH 30 % HT (art. D5212-22).
+- Accompagnement à l'insertion professionnelle des demandeurs d'emploi de longue durée (SIAE, opérateurs emploi).
+- Protocole Life-Reset pour particuliers (hors SAP).
+- Méthode propriétaire C.O.M.E.S. et premier échange gratuit de 45 minutes.
 
-Tâche : Transforme l'article ci-dessous en un script TikTok/Reels ultra-viral et optimisé pour la RÉTENTION.
+Tâche : Transforme l'article ci-dessous en un script vidéo court professionnel, clair et orienté rétention.
 Titre de l'article : ${articleTitle}
-Extrait de l'article : ${articleContent.substring(0, 3000)} // Limite à 3000 caractères pour le contexte
+Extrait de l'article : ${articleContent.substring(0, 3000)}
 
-RÈGLES DU SCRIPT TIKTOK :
-1. LE HOOK (0-3s) : Doit être choquant, contre-intuitif ou identifier une douleur profonde immédiatement.
-2. LE CORPS : 3 points très courts ou une histoire percutante.
-3. LE CTA : Un appel à l'action clair ("Lien dans ma bio pour lire le protocole complet").
-4. VISUELS : Puisque c'est une vidéo "Faceless", tu dois proposer des requêtes de génération d'images (Prompts IA type Midjourney) pour chaque partie afin de créer un montage hypnotique (ex: "Un homme seul dans la pénombre regardant un sabre, style cinématographique 4k").
+RÈGLES DU SCRIPT :
+1. LE HOOK (0-3s) : Une donnée sourcée 2026 ou un constat terrain frappant pour un dirigeant, un DRH ou un télétravailleur.
+2. LE CORPS : 3 points concrets, factuels et immédiatement actionnables.
+3. LE CTA : Un appel à l'action sobre ("Échange de diagnostic gratuit de 45 min sur briserlesfrontieres.fr").
+4. VISUELS : Propose des prompts d'illustration photographique sobres et institutionnels (bureau ergonomique lumineux, atelier d'équipe, tableau de bord, architecture moderne).
 
-Tu dois OBLIGATOIREMENT renvoyer le résultat au format JSON valide, structuré exactement comme ceci :
+Renvoie OBLIGATOIREMENT un JSON valide structuré exactement comme ceci :
 {
   "hook": "Le texte exact à lire pour les 3 premières secondes",
-  "visualPromptForHook": "Description de l'image de fond pour le Hook",
+  "visualPromptForHook": "Description du visuel institutionnel pour le Hook",
   "bodyParts": [
     {
       "text": "Le texte exact à lire pour cette partie",
-      "visualPrompt": "Description de l'image de fond pour illustrer cette phrase"
+      "visualPrompt": "Description du visuel sobre pour illustrer cette phrase"
     }
   ],
   "cta": "Le texte d'appel à l'action à lire",
-  "visualPromptForCta": "Image de fond finale",
-  "hashtags": ["#Souverainete", "#Islam", "#Mindset", "#DeveloppementPersonnel"]
+  "visualPromptForCta": "Visuel final sobre",
+  "hashtags": ["#PreventionRPS", "#Teletravail", "#QVCT", "#BriserLesFrontieres"]
 }
 
 IMPORTANT: Ne renvoie QUE du JSON pur, sans markdown autour. Le JSON doit être parsable par JSON.parse().

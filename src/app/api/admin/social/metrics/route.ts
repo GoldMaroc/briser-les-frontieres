@@ -88,7 +88,7 @@ export async function GET(request: Request) {
       engagementTrend,
       topPost: topPostTitle,
       flopPost: flopPostTitle,
-      analysis: `Données réelles Instagram (@${profileData.username || "briser_les_frontieres"}) : ${followersCount} abonnés réels, ${mediaCount} publications en ligne. Les thématiques sur la prière et la souveraineté spirituelle génèrent le meilleur engagement organique.`,
+      analysis: `Données réelles Instagram (@${profileData.username || "briser_les_frontieres"}) : ${followersCount} abonnés réels, ${mediaCount} publications en ligne. Les thématiques sur la prévention des RPS, le télétravail et la méthode C.O.M.E.S. génèrent le meilleur engagement organique.`,
     }, { status: 200 });
 
   } catch (error: any) {

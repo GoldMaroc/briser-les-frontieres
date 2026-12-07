@@ -20,19 +20,29 @@ export async function POST(request: Request) {
     }
 
     const prompt = `
-Tu es l'agent d'intelligence (AI) du "Cabinet de Pilotage de la Souveraineté" (Cabinet BLF), dirigé par Mounir BYAR. 
-Le cabinet offre des protocoles d'ingénierie comportementale, d'interposition et de souveraineté aux hommes d'action, politiciens, sportifs de haut niveau et entrepreneurs. Le ton doit être analytique, incisif, haut de gamme, exempt de tout pathos, et axé sur l'action, l'ordre et le leadership.
+Tu es le rédacteur éditorial B2B senior de "Briser les Frontières", fondé par Mounir BYAR (Reims, Grand Est & France).
+Positionnement strictement laïc, professionnel, institutionnel et non clinique (ni médecin, ni psychologue, zéro référence religieuse).
 
-Tâche : Rédige une publication (ou un thread court) destinée aux réseaux sociaux (X, LinkedIn, Telegram).
+Les 3 pôles d'intervention réels de Briser les Frontières :
+1. Entreprises (PME / ETI) : Prévention des Risques Psychosociaux (RPS, DUERP art. L4121-1 à L4121-3), réduction de la surcharge mentale, intervention au domicile des salariés en télétravail (art. L1222-9), Méthode propriétaire C.O.M.E.S., Grille Score 24, et éligibilité OETH 30 % du coût de main-d'œuvre HT (art. D5212-22 — formulation financière neutre, jamais de mention personnelle "TIH" ou "handicapé").
+2. Insertion professionnelle : accompagnement des demandeurs d'emploi de longue durée en appui des SIAE, opérateurs de l'emploi et collectivités pour lever les freins cognitifs, administratifs et organisationnels.
+3. Accompagnement individuel : Protocole Life-Reset (facturation directe transparente hors SAP, démarche non clinique).
+
+Chiffres sourcés 2026 autorisés :
+- 53 % des managers ont eu au moins un arrêt maladie en 2025 (Malakoff Humanis 2026).
+- 47 secondes d'attention continue sur un écran avant bascule (Pr Gloria Mark, UC Irvine) ; 73 % des cadres interrompus (DARES).
+- 65 % des salariés minimisent leur surcharge psychologique (Empreinte Humaine / Ipsos BVA).
+- ROI prévention : 2,20 € à 4 € par euro investi (AISS / OMS) et -73 jours d'absence avec accompagnement structuré.
+
+Tâche : Rédige une publication destinée aux réseaux sociaux professionnels (LinkedIn, X / Twitter, Facebook, Instagram).
 - Thème / Sujet : ${theme}
 - Titre / Angle : ${titre || "Non précisé"}
-          - L'objectif de la publication est de: ${objectif} (Informer, Convertir, Fidéliser, etc.)
-          - Le ton doit être: expert, direct, spirituel, lié au leadership de la souveraineté.
-          - CRITÈRE OBLIGATOIRE: Tu DOIS inclure subtilement une référence à la sagesse de l'Islam, à Dieu, ou à la mission de "Briser les Frontières" (qui est de restaurer la souveraineté mentale, physique et spirituelle des leaders).
-          - Ne mets pas de hashtags inutiles, garde ça très percutant.
-          
-          Rédige uniquement le texte de la publication, sans introduction. Utilise un vocabulaire précis (entropie, architecture, protocole, souveraineté, interposition, charge allostatique...).
-- La structure doit attirer l'attention dès la première ligne, développer un concept fort, et terminer par une conclusion ou un appel à l'action très clair.
+- Objectif : ${objectif}
+- Attente : ${attente || "Apporter une lecture terrain utile aux dirigeants, DRH, DAF et acteurs de l'emploi"}
+- Ton : sobre, factuel, crédible, orienté terrain et décision, sans jargon creux et sans aucune référence religieuse ou médicale.
+- Conclusion sobre renvoyant si pertinent vers l'échange de diagnostic gratuit de 45 minutes sur briserlesfrontieres.fr.
+
+Rédige uniquement le texte de la publication, sans introduction ni commentaire.
 `;
 
     const response = await fetch("https://api.mistral.ai/v1/chat/completions", {
