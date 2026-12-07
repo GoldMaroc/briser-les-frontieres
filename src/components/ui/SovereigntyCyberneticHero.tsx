@@ -125,11 +125,11 @@ export default function SovereigntyCyberneticHero() {
             Reims, Grand Est &amp; France · Entreprises, Insertion &amp; Individuel
           </p>
 
-          <h1 className="font-heading font-extrabold text-3xl sm:text-5xl leading-[1.1] tracking-[-0.025em] max-w-[22ch]">
+          <h1 className="font-heading font-extrabold text-3xl sm:text-5xl leading-[1.1] tracking-[-0.025em] max-w-3xl">
             Prévention des RPS, télétravail et sortie de surcharge mentale — concrètement.
           </h1>
 
-          <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-[62ch]">
+          <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-3xl">
             J&apos;interviens sur site en entreprise, au domicile des salariés en télétravail, auprès des demandeurs d&apos;emploi de longue durée et en accompagnement individuel (Protocole Life-Reset). Premier échange de diagnostic gratuit de 45 minutes.
           </p>
 

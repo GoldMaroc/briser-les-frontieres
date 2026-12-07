@@ -5,7 +5,6 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import ThemeToggle from "@/components/ui/ThemeToggle";
 
 const navSteps = [
   { href: "/#domaines", label: "Domaines" },
@@ -67,8 +66,7 @@ export default function Header() {
         </nav>
 
         {/* 3. UN SEUL CTA À DROITE */}
-        <div className="hidden md:flex items-center gap-3 shrink-0">
-          <ThemeToggle />
+        <div className="hidden md:flex items-center shrink-0">
           <Link
             href="/#contact"
             className="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-[#0B192C] hover:bg-[#087B53] dark:bg-white dark:text-[#0B192C] dark:hover:bg-slate-200 text-white text-[12px] font-heading font-bold tracking-wide transition-colors whitespace-nowrap"
@@ -78,8 +76,7 @@ export default function Header() {
         </div>
 
         {/* MOBILE TOGGLE */}
-        <div className="flex md:hidden items-center gap-2">
-          <ThemeToggle />
+        <div className="flex md:hidden items-center">
           <button
             type="button"
             aria-label={mobileMenuOpen ? "Fermer le menu" : "Ouvrir le menu"}
