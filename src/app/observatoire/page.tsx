@@ -95,7 +95,7 @@ export default function ObservatoirePage() {
               Mesurez la réalité de votre propre équipe avec la Grille Score 24.
             </h2>
             <p className="text-sm text-slate-300 leading-relaxed">
-              Les moyennes nationales donnent le contexte ; seule une mesure terrain révèle vos frictions exactes. Démarrez par un échange de cadrage gratuit de 15 minutes (éligibilité OETH 30 % HT sur les prestations intellectuelles de Briser les Frontières, art. D5212-22).
+              Les moyennes nationales donnent le contexte ; seule une mesure terrain révèle vos frictions exactes. Démarrez par un échange de diagnostic gratuit de 45 minutes (éligibilité OETH 30 % HT sur les prestations intellectuelles de Briser les Frontières, art. D5212-22).
             </p>
           </div>
 
@@ -104,7 +104,7 @@ export default function ObservatoirePage() {
               href="/#contact"
               className="inline-flex items-center justify-center px-6 py-3.5 bg-[#0F5C45] hover:bg-[#0B4937] text-white text-xs sm:text-sm font-heading font-bold tracking-wide transition-colors whitespace-nowrap"
             >
-              Réserver un échange gratuit (15 min)
+              Réserver un échange gratuit (45 min)
             </Link>
             <Link
               href="/oeth#simulateur"

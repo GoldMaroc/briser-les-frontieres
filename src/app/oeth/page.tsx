@@ -74,7 +74,7 @@ export default function OethPage() {
               href="/#contact"
               className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-white/25 hover:bg-white/10 text-white text-xs font-heading font-bold uppercase tracking-wider"
             >
-              <span>Réserver un échange de cadrage gratuit (15 min)</span>
+              <span>Réserver un échange de diagnostic gratuit (45 min)</span>
             </Link>
           </div>
         </div>

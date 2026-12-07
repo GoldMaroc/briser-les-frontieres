@@ -34,7 +34,7 @@ const MONTHS_DATA = [
 ];
 
 const SLOTS = ["09:00", "10:30", "12:00", "14:00", "15:30", "17:00"];
-const MOTIF_UNIQUE = "Échange de cadrage gratuit — 15 min (Téléphone ou Visio)";
+const MOTIF_UNIQUE = "Échange de diagnostic & cadrage gratuit — 45 min (Téléphone ou Visio)";
 
 export default function AgendaDoctolib() {
   const [screen, setScreen] = useState<"calendar" | "form" | "confirmed">("calendar");
@@ -328,7 +328,7 @@ export default function AgendaDoctolib() {
             disabled={isSubmitting}
             className="w-full py-3 rounded-full bg-[#0B192C] hover:bg-[#087B53] dark:bg-white dark:text-[#0B192C] text-white text-xs font-heading font-bold tracking-wide transition-colors cursor-pointer disabled:opacity-50"
           >
-            {isSubmitting ? "Envoi..." : "Confirmer l'échange gratuit (15 min)"}
+            {isSubmitting ? "Envoi..." : "Confirmer l'échange gratuit (45 min)"}
           </button>
         </form>
       )}

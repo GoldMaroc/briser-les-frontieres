@@ -8,7 +8,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import ThemeToggle from "@/components/ui/ThemeToggle";
 
 const navSteps = [
-  { href: "/#pilote", label: "Intervention Pilote" },
+  { href: "/#domaines", label: "Domaines" },
   { href: "/#methode", label: "Méthode" },
   { href: "/observatoire", label: "Observatoire" },
   { href: "/oeth", label: "OETH −30 %" },
@@ -73,7 +73,7 @@ export default function Header() {
             href="/#contact"
             className="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-[#0B192C] hover:bg-[#087B53] dark:bg-white dark:text-[#0B192C] dark:hover:bg-slate-200 text-white text-[12px] font-heading font-bold tracking-wide transition-colors whitespace-nowrap"
           >
-            Échange gratuit 15 min
+            Échange gratuit 45 min
           </Link>
         </div>
 
@@ -117,7 +117,7 @@ export default function Header() {
                 onClick={() => setMobileMenuOpen(false)}
                 className="mt-2 inline-flex items-center justify-center px-5 py-3 rounded-full bg-[#0B192C] dark:bg-white dark:text-[#0B192C] text-white text-xs font-heading font-bold tracking-wide"
               >
-                Échange gratuit 15 min
+                Échange gratuit 45 min
               </Link>
             </div>
           </motion.div>

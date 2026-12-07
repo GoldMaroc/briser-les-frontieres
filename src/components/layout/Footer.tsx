@@ -48,7 +48,7 @@ export default function Footer() {
               download
               className="text-[#E2BA6E] hover:text-white transition-colors font-medium"
             >
-              Brochure B2B (4 p. · PDF)
+              Brochure complète (6 p. · PDF)
             </a>
             <Link href="/conditions-generales" className="hover:text-white transition-colors">
               Mentions légales

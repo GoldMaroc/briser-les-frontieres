@@ -232,7 +232,7 @@ export default function OethSimulator({ compact = false }: { compact?: boolean }
               href="/#contact"
               className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-slate-900 hover:bg-[#087B53] dark:bg-[#E2BA6E] dark:hover:bg-[#F3D28A] text-white dark:text-[#0A1128] text-xs font-heading font-bold uppercase tracking-wider transition-all shadow-sm"
             >
-              <span>Échange de cadrage gratuit (15 min)</span>
+              <span>Échange de diagnostic gratuit (45 min)</span>
               <ArrowIcon className="w-3.5 h-3.5" />
             </Link>
           </div>

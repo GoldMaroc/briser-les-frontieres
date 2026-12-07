@@ -49,15 +49,17 @@ export const metadata: Metadata = {
     template: "%s | Briser les Frontières",
   },
   description:
-    "Intervention opérationnelle en entreprise (PME 20 à 150 salariés, Reims, Grand Est & France) : réduction de la surcharge mentale, prévention RPS intégrable au DUERP, Méthode propriétaire C.O.M.E.S. et éligibilité OETH 30 % HT (art. D5212-22).",
+    "Prévention des RPS (DUERP), ergonomie du télétravail chez les salariés (art. L1222-9), accompagnement des demandeurs d'emploi de longue durée et Protocole Life-Reset. Méthode propriétaire C.O.M.E.S. · Éligibilité OETH 30 % HT (art. D5212-22) · Reims, Grand Est & France.",
   keywords: [
     "prévention RPS PME",
+    "télétravail domicile salariés L1222-9",
+    "demandeurs d'emploi de longue durée",
+    "Protocole Life-Reset",
     "surcharge mentale entreprise",
     "DUERP L4121-1",
     "méthode C.O.M.E.S.",
     "Grille Score 24",
     "déduction OETH article D5212-22",
-    "télétravail L1222-9",
     "Reims Marne Grand Est",
     "Mounir Byar",
   ],
@@ -67,9 +69,9 @@ export const metadata: Metadata = {
     locale: "fr_FR",
     url: "https://briserlesfrontieres.fr",
     siteName: "Briser les Frontières",
-    title: "Briser les Frontières — Prévention RPS, Organisation & Éligibilité OETH",
+    title: "Briser les Frontières — Prévention RPS, Télétravail, Insertion & Life-Reset",
     description:
-      "Intervention terrain en PME (20 à 150 salariés) : Intervention Pilote, Grille Score 24, livrable DUERP sous 48 h et éligibilité OETH 30 % HT (art. D5212-22).",
+      "Prévention des RPS (DUERP), intervention télétravail au domicile des salariés (art. L1222-9), accompagnement des demandeurs d'emploi de longue durée et Protocole Life-Reset (hors SAP). Échange de diagnostic gratuit de 45 min · Éligibilité OETH 30 % HT.",
     images: [
       {
         url: "/og-briser-les-frontieres.jpg",
@@ -81,9 +83,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Briser les Frontières — Prévention RPS, Organisation & OETH",
+    title: "Briser les Frontières — Prévention RPS, Télétravail, Insertion & Life-Reset",
     description:
-      "Intervention Pilote en PME, Méthode propriétaire C.O.M.E.S., conformité DUERP et éligibilité OETH 30 % HT (art. D5212-22).",
+      "Prévention RPS (DUERP), télétravail au domicile (art. L1222-9), demandeurs d'emploi de longue durée et Protocole Life-Reset. Échange de diagnostic gratuit 45 min · OETH 30 % HT.",
     images: ["/og-briser-les-frontieres.jpg"],
   },
   icons: {
@@ -139,7 +141,7 @@ export default function RootLayout({
                 "jobTitle": "Fondateur de Briser les Frontières",
               },
               "description":
-                "Intervention opérationnelle en PME (20 à 150 salariés, Reims, Grand Est & France) : réduction de la surcharge mentale, prévention RPS intégrable au DUERP, Méthode propriétaire C.O.M.E.S., Grille Score 24 et éligibilité OETH 30 % HT (art. D5212-22).",
+                "Prévention des RPS (DUERP art. L4121-1 à L4121-3), intervention télétravail au domicile des salariés (art. L1222-9), accompagnement des demandeurs d'emploi de longue durée et Protocole Life-Reset (facturation directe hors SAP). Méthode propriétaire C.O.M.E.S., Grille Score 24, échange de diagnostic gratuit de 45 min et éligibilité OETH 30 % HT (art. D5212-22) — Reims, Grand Est & France.",
             }),
           }}
         />
