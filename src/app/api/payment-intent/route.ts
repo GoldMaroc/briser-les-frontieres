@@ -62,7 +62,7 @@ export async function POST(request: Request) {
       payment_method_types: ["card"],
       description:
         validInstallments > 1
-          ? `${product.title} — Échéance 1/${validInstallments} (Sans frais - 0% Riba)`
+          ? `${product.title} — Échéance 1/${validInstallments} (Sans frais)`
           : `${product.title} — Règlement intégral`,
       metadata: {
         offerId: product.id,
@@ -168,7 +168,7 @@ export async function PUT(request: Request) {
       customer: customerId,
       description:
         validInstallments > 1
-          ? `${product.title} — Échéance 1/${validInstallments} (0% Riba) — ${fullName}`
+          ? `${product.title} — Échéance 1/${validInstallments} (Sans frais) — ${fullName}`
           : `${product.title} — ${fullName}`,
       metadata: {
         offerId: product.id,
@@ -260,7 +260,7 @@ export async function GET(request: Request) {
           const totalFormatted = formatEuros(product.totalCents);
           const scheduleText =
             installments > 1
-              ? `Paiement en ${installments}x sans frais (0% Riba) — 1ère échéance réglée : ${amountFormatted} (Total : ${totalFormatted})`
+              ? `Paiement en ${installments}x sans frais — 1ère échéance réglée : ${amountFormatted} (Total : ${totalFormatted})`
               : `Règlement comptant intégral : ${amountFormatted}`;
 
           try {

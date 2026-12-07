@@ -996,13 +996,6 @@ export async function sendWelcomeEmail(email: string) {
 }
 
 /**
- * Conservé pour compatibilité API cron (désactivé / neutre)
- */
-export async function sendFajrEmail(_email: string, _ville: string) {
-  return;
-}
-
-/**
  * Envoie un email hebdomadaire de veille professionnelle B2B
  */
 export async function sendWeeklyAdviceEmail(email: string) {

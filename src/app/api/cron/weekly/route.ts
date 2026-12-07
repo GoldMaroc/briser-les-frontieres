@@ -14,12 +14,12 @@ export async function GET(request: Request) {
     // Instead of sending the email to everyone directly, we ask the AI to generate a draft.
     // The admin will review and approve it from the dashboard.
     const themes = [
-      "Fatigue Décisionnelle et Entropie Numérique",
-      "Le Khuchu dans un monde de distraction",
-      "Restaurer son mandat de Khalifa",
-      "La discipline du Nafs face à l'immédiateté",
-      "L'Ingénierie Spatiale : Purifier son environnement de travail",
-      "As-Salat : Le premier système de gestion du temps"
+      "Prévention des Risques Psychosociaux (RPS) et mise à jour du DUERP",
+      "Télétravail à domicile (art. L1222-9) : réduire la surcharge cognitive et l'isolement",
+      "Éligibilité OETH (30 % HT) : optimiser sa contribution tout en finançant la prévention",
+      "Interruptions numériques et fragmentation attentionnelle en PME/ETI",
+      "Insertion longue durée : lever les freins organisationnels au retour à l'emploi",
+      "Méthode C.O.M.E.S. et Grille Score 24 : piloter la charge mentale par les faits"
     ];
     // Pick a random theme for this week
     const randomTheme = themes[Math.floor(Math.random() * themes.length)];

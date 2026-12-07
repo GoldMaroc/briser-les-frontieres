@@ -73,15 +73,15 @@ export async function GET(request: Request) {
       );
     `;
 
-    // 6. Table : Pratiques Quotidiennes (Invocations, Versets, etc.)
+    // 6. Table : Pratiques Quotidiennes (Routines organisationnelles & exercices C.O.M.E.S.)
     await client.sql`
       CREATE TABLE IF NOT EXISTS pratiques_quotidiennes (
           id_pratique SERIAL PRIMARY KEY,
           id_utilisateur INT NOT NULL REFERENCES utilisateurs(id_utilisateur) ON DELETE CASCADE,
-          type_pratique VARCHAR(100) NOT NULL, -- 'Invocation', 'Verset', 'Méditation', 'Exercice'
+          type_pratique VARCHAR(100) NOT NULL, -- 'Organisation', 'Ergonomie', 'Routine', 'Exercice'
           titre VARCHAR(255) NOT NULL,
           instructions TEXT,
-          frequence VARCHAR(100), -- 'Matin et Soir', '1 fois par jour'
+          frequence VARCHAR(100), -- 'Quotidien', 'Hebdomadaire'
           actif BOOLEAN DEFAULT TRUE,
           date_creation TIMESTAMP DEFAULT CURRENT_TIMESTAMP
       );
