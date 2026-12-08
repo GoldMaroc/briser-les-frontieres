@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { createCoachingClient, getCoachingClients } from "@/lib/coaching-db";
+import { requireAdminApiAuth } from "@/lib/adminAuth";
 import { z } from "zod";
 
 const ClientSchema = z.object({
@@ -12,8 +13,9 @@ const ClientSchema = z.object({
 });
 
 export async function GET() {
+  const authErr = await requireAdminApiAuth();
+  if (authErr) return authErr;
   try {
-    // Note: Ajouter la vérification de session Admin ici
     const result = await getCoachingClients();
     if (!result.success) {
       return NextResponse.json({ message: result.message }, { status: 500 });
@@ -25,8 +27,9 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
+  const authErr = await requireAdminApiAuth();
+  if (authErr) return authErr;
   try {
-    // Note: Ajouter la vérification de session Admin ici
     const bodyRaw = await request.json();
     const parsed = ClientSchema.safeParse(bodyRaw);
     

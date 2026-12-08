@@ -1,8 +1,10 @@
 import { NextResponse } from "next/server";
 import { sql } from "@vercel/postgres";
-import { sendWeeklyAdviceEmail } from "@/lib/mail"; // Assuming we have a general broadcast function, we might need a generic send broadcast function
+import { requireAdminApiAuth } from "@/lib/adminAuth";
 
-export async function GET(request: Request) {
+export async function GET() {
+  const authErr = await requireAdminApiAuth();
+  if (authErr) return authErr;
   try {
     const { rows } = await sql`SELECT * FROM ai_drafts WHERE status = 'pending' ORDER BY created_at DESC`;
     return NextResponse.json({ drafts: rows }, { status: 200 });
@@ -13,6 +15,8 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
+  const authErr = await requireAdminApiAuth();
+  if (authErr) return authErr;
   try {
     const body = await request.json();
     const { draftId, action, modifiedContent } = body; // action can be 'approve' or 'reject'

@@ -1,7 +1,10 @@
 import { NextResponse } from "next/server";
 import { setSocialTokens } from "@/lib/db";
+import { requireAdminApiAuth } from "@/lib/adminAuth";
 
 export async function GET(request: Request) {
+  const authErr = await requireAdminApiAuth();
+  if (authErr) return authErr;
   const { searchParams } = new URL(request.url);
   const code = searchParams.get("code");
   const error = searchParams.get("error");

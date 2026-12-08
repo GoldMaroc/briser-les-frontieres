@@ -1,7 +1,10 @@
 import { NextResponse } from "next/server";
 import { sql } from "@vercel/postgres";
+import { requireAdminApiAuth } from "@/lib/adminAuth";
 
-export async function GET(request: Request) {
+export async function GET() {
+  const authErr = await requireAdminApiAuth();
+  if (authErr) return authErr;
   try {
     await sql`
       CREATE TABLE IF NOT EXISTS admin_config (

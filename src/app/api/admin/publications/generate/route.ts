@@ -1,6 +1,9 @@
 import { NextResponse } from "next/server";
+import { requireAdminApiAuth } from "@/lib/adminAuth";
 
 export async function POST(request: Request) {
+  const authErr = await requireAdminApiAuth();
+  if (authErr) return authErr;
   try {
     const { theme, objectif, titre, attente } = await request.json();
 

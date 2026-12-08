@@ -1,7 +1,10 @@
 import { NextResponse } from "next/server";
 import { getGeminiApiKey, setGeminiApiKey } from "@/lib/db";
+import { requireAdminApiAuth } from "@/lib/adminAuth";
 
 export async function GET() {
+  const authErr = await requireAdminApiAuth();
+  if (authErr) return authErr;
   try {
     const dbKey = await getGeminiApiKey();
     const hasKey = !!(process.env.GEMINI_API_KEY || dbKey);
@@ -12,6 +15,8 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
+  const authErr = await requireAdminApiAuth();
+  if (authErr) return authErr;
   try {
     const { key } = await request.json();
     if (!key || typeof key !== "string" || key.trim().length === 0) {

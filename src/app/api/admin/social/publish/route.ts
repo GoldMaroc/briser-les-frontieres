@@ -1,8 +1,11 @@
 import { NextResponse } from "next/server";
 import { publishPublication } from "@/lib/social";
 import { updatePublication } from "@/lib/db";
+import { requireAdminApiAuth } from "@/lib/adminAuth";
 
 export async function POST(request: Request) {
+  const authErr = await requireAdminApiAuth();
+  if (authErr) return authErr;
   try {
     const { id, content, platforms, imageUrl } = await request.json();
     

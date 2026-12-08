@@ -1,8 +1,11 @@
 import { NextResponse } from "next/server";
 import { getGeminiApiKey, setGeminiApiKey } from "@/lib/db";
 import { resolveInstagramImage } from "@/lib/social";
+import { requireAdminApiAuth } from "@/lib/adminAuth";
 
 export async function POST(request: Request) {
+  const authErr = await requireAdminApiAuth();
+  if (authErr) return authErr;
   try {
     const { metrics, platforms, category, temperatures, customApiKey } = await request.json();
 

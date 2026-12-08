@@ -1,8 +1,11 @@
 import { NextResponse } from "next/server";
 import { sql } from "@vercel/postgres";
 import { getClientModules, assignModuleToClient } from "@/lib/coaching-db";
+import { requireAdminApiAuth } from "@/lib/adminAuth";
 
 export async function GET(request: Request, context: { params: Promise<{ id: string }> }) {
+  const authErr = await requireAdminApiAuth();
+  if (authErr) return authErr;
   try {
     const { id } = await context.params;
     // 1. Récupérer le client
@@ -27,6 +30,8 @@ export async function GET(request: Request, context: { params: Promise<{ id: str
 }
 
 export async function POST(request: Request, context: { params: Promise<{ id: string }> }) {
+  const authErr = await requireAdminApiAuth();
+  if (authErr) return authErr;
   try {
     const { id } = await context.params;
     const body = await request.json();
@@ -54,6 +59,8 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
 }
 
 export async function DELETE(request: Request, context: { params: Promise<{ id: string }> }) {
+  const authErr = await requireAdminApiAuth();
+  if (authErr) return authErr;
   try {
     const { id } = await context.params;
     const { searchParams } = new URL(request.url);

@@ -1,7 +1,10 @@
 import { db } from '@vercel/postgres';
 import { NextResponse } from 'next/server';
+import { requireAdminApiAuth } from '@/lib/adminAuth';
 
-export async function GET(request: Request) {
+export async function GET() {
+  const authErr = await requireAdminApiAuth();
+  if (authErr) return authErr;
   // Cette route permet d'initialiser les tables SQL proposées
   try {
     const client = await db.connect();

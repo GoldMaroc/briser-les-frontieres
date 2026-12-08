@@ -1,6 +1,9 @@
 import { NextResponse } from "next/server";
+import { requireAdminApiAuth } from "@/lib/adminAuth";
 
 export async function GET(request: Request) {
+  const authErr = await requireAdminApiAuth();
+  if (authErr) return authErr;
   const clientId = process.env.FACEBOOK_CLIENT_ID;
 
   if (!clientId) {
