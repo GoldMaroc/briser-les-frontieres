@@ -183,11 +183,17 @@ function StarRating({
 interface AdminCrmClientProps {
   embedded?: boolean;
   onLaunchRpsReport?: (clientName: string) => void;
+  onLaunchPapripact?: (company: {
+    raison_sociale: string;
+    siret?: string;
+    etablissement_site?: string;
+  }) => void;
 }
 
 export default function AdminCrmClient({
   embedded = false,
   onLaunchRpsReport,
+  onLaunchPapripact,
 }: AdminCrmClientProps = {}) {
   const [authStatus, setAuthStatus] = useState<"loading" | "ok" | "unauth">("loading");
   const [contacts, setContacts] = useState<CrmContact[]>([]);
@@ -1154,6 +1160,22 @@ export default function AdminCrmClient({
                         className="px-4 py-2.5 rounded-lg bg-[#B88A65] hover:bg-[#9c724f] text-white text-xs font-bold cursor-pointer"
                       >
                         📊 Rapport RPS (14 p.)
+                      </button>
+                    )}
+                    {onLaunchPapripact && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          onLaunchPapripact({
+                            raison_sociale: activeContact.organisme,
+                            etablissement_site: [activeContact.adresse, activeContact.cp, activeContact.ville]
+                              .filter(Boolean)
+                              .join(" "),
+                          })
+                        }
+                        className="px-4 py-2.5 rounded-lg bg-[#1E293B] hover:bg-slate-800 text-white text-xs font-bold cursor-pointer"
+                      >
+                        🛡️ Ouvrir PAPRIPACT
                       </button>
                     )}
                   </>

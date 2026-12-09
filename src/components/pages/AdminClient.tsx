@@ -6,6 +6,7 @@ import Button from "@/components/ui/Button";
 import PlanningSocialClient from "./PlanningSocialClient";
 import AdminCrmClient from "./AdminCrmClient";
 import AdminRpsReportClient from "./AdminRpsReportClient";
+import AdminPapripactClient from "./AdminPapripactClient";
 
 interface Subscriber {
   id: string;
@@ -115,7 +116,7 @@ interface RendezVousItem {
   stripePaymentIntentId?: string;
 }
 
-type TabType = "crm" | "rps_report" | "rendezvous" | "candidatures" | "audits" | "messages" | "gifts" | "newsletter" | "testimonials" | "planning" | "planning_linkedin_perso" | "planning_linkedin_page" | "planning_X" | "planning_instagram" | "planning_facebook";
+type TabType = "crm" | "papripact" | "rps_report" | "rendezvous" | "candidatures" | "audits" | "messages" | "gifts" | "newsletter" | "testimonials" | "planning" | "planning_linkedin_perso" | "planning_linkedin_page" | "planning_X" | "planning_instagram" | "planning_facebook";
 
 export default function AdminClient() {
   const [password, setPassword] = useState("");
@@ -126,6 +127,11 @@ export default function AdminClient() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [activeTab, setActiveTab] = useState<TabType>("crm");
   const [rpsClientName, setRpsClientName] = useState<string>("");
+  const [papripactPrefill, setPapripactPrefill] = useState<{
+    raison_sociale?: string;
+    siret?: string;
+    etablissement_site?: string;
+  } | null>(null);
   const [rdvFilter, setRdvFilter] = useState<"all" | "valide_paye" | "abandon_avant_paiement" | "paiement_refuse">("all");
   
   const [data, setData] = useState<{
@@ -690,8 +696,9 @@ export default function AdminClient() {
           </span>
           <span className="text-[10px] px-2 py-0.5 rounded-full bg-gold/15 text-gold border border-gold/30 font-semibold">
             {activeTab === "crm" ? "📇 CRM Contacts & Mail Pro" :
+             activeTab === "papripact" ? "🛡️ PAPRIPACT (CSE & Exports)" :
              activeTab === "rps_report" ? "📊 Rapport RPS (14 p.)" :
-             activeTab === "rendezvous" ? "📅 Rendez-vous (45 min)" :
+             activeTab === "rendezvous" ? "📅 Rendez-vous (15 min)" :
              activeTab === "planning_instagram" ? "📸 Instagram" : 
              activeTab === "planning_facebook" ? "📘 Facebook" : 
              activeTab === "planning_linkedin_perso" ? "💼 LinkedIn (Mounir)" :
@@ -717,6 +724,7 @@ export default function AdminClient() {
         >
           <optgroup label="Pilotage Clients & Diagnostics">
             <option value="crm">📇 CRM Contacts &amp; Messagerie Pro</option>
+            <option value="papripact">🛡️ PAPRIPACT (Gestion, Aide &amp; Exports)</option>
             <option value="rps_report">📊 Studio Rapport Diagnostic RPS (14 p. PDF)</option>
             <option value="rendezvous">📅 Rendez-vous &amp; Échanges ({data.rendezVous?.length || 0})</option>
             <option value="messages">✉️ Messages Formulaires ({data.contacts?.length || 0})</option>
@@ -740,6 +748,7 @@ export default function AdminClient() {
         <div className="flex gap-2 overflow-x-auto pb-1 custom-scrollbar">
           {[
             { key: "crm", label: "📇 CRM & Mail Pro", highlight: true },
+            { key: "papripact", label: "🛡️ PAPRIPACT", highlight: true },
             { key: "rps_report", label: "📊 Rapport RPS (14 p.)", highlight: true },
             { key: "rendezvous", label: `📅 RDV (${data.rendezVous?.length || 0})` },
             { key: "messages", label: `✉️ Messages (${data.contacts?.length || 0})` },
@@ -780,6 +789,7 @@ export default function AdminClient() {
             title: "Pilotage Clients & Diagnostics",
             items: [
               { key: "crm", label: `📇 CRM Contacts & Mail Pro`, count: null },
+              { key: "papripact", label: `🛡️ PAPRIPACT (CSE & Exports)`, count: null },
               { key: "rps_report", label: `📊 Rapport RPS (14 p. PDF)`, count: null },
               { key: "rendezvous", label: `📅 Rendez-vous`, count: data.rendezVous?.length || 0 },
               { key: "messages", label: `✉️ Messages Site`, count: data.contacts?.length || 0 },
@@ -850,7 +860,24 @@ export default function AdminClient() {
                   if (clientName) setRpsClientName(clientName);
                   setActiveTab("rps_report");
                 }}
+                onLaunchPapripact={(company) => {
+                  setPapripactPrefill(company);
+                  setActiveTab("papripact");
+                }}
               />
+            </motion.div>
+          )}
+
+          {/* MODULE PAPRIPACT COMPLET (GESTION, AIDE INTERACTIVE & EXPORTS PDF/XLSX/CSV/XML) */}
+          {activeTab === "papripact" && (
+            <motion.div
+              key="papripact"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.2 }}
+            >
+              <AdminPapripactClient embedded prefillCompany={papripactPrefill} />
             </motion.div>
           )}
 
