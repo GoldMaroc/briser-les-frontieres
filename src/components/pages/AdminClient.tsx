@@ -7,6 +7,7 @@ import PlanningSocialClient from "./PlanningSocialClient";
 import AdminCrmClient from "./AdminCrmClient";
 import AdminRpsReportClient from "./AdminRpsReportClient";
 import AdminPapripactClient from "./AdminPapripactClient";
+import AdminMissionsClient from "./AdminMissionsClient";
 
 interface Subscriber {
   id: string;
@@ -116,7 +117,7 @@ interface RendezVousItem {
   stripePaymentIntentId?: string;
 }
 
-type TabType = "crm" | "papripact" | "rps_report" | "rendezvous" | "candidatures" | "audits" | "messages" | "gifts" | "newsletter" | "testimonials" | "planning" | "planning_linkedin_perso" | "planning_linkedin_page" | "planning_X" | "planning_instagram" | "planning_facebook";
+type TabType = "crm" | "missions" | "papripact" | "rps_report" | "rendezvous" | "candidatures" | "audits" | "messages" | "gifts" | "newsletter" | "testimonials" | "planning" | "planning_linkedin_perso" | "planning_linkedin_page" | "planning_X" | "planning_instagram" | "planning_facebook";
 
 export default function AdminClient() {
   const [password, setPassword] = useState("");
@@ -696,6 +697,7 @@ export default function AdminClient() {
           </span>
           <span className="text-[10px] px-2 py-0.5 rounded-full bg-gold/15 text-gold border border-gold/30 font-semibold">
             {activeTab === "crm" ? "📇 CRM Contacts & Mail Pro" :
+             activeTab === "missions" ? "📁 Missions & Rapports B2B" :
              activeTab === "papripact" ? "🛡️ PAPRIPACT (CSE & Exports)" :
              activeTab === "rps_report" ? "📊 Rapport RPS (14 p.)" :
              activeTab === "rendezvous" ? "📅 Rendez-vous (15 min)" :
@@ -724,6 +726,7 @@ export default function AdminClient() {
         >
           <optgroup label="Pilotage Clients & Diagnostics">
             <option value="crm">📇 CRM Contacts &amp; Messagerie Pro</option>
+            <option value="missions">📁 Missions &amp; Rapports B2B (Suite 6 modules)</option>
             <option value="papripact">🛡️ PAPRIPACT (Gestion, Aide &amp; Exports)</option>
             <option value="rps_report">📊 Studio Rapport Diagnostic RPS (14 p. PDF)</option>
             <option value="rendezvous">📅 Rendez-vous &amp; Échanges ({data.rendezVous?.length || 0})</option>
@@ -748,6 +751,7 @@ export default function AdminClient() {
         <div className="flex gap-2 overflow-x-auto pb-1 custom-scrollbar">
           {[
             { key: "crm", label: "📇 CRM & Mail Pro", highlight: true },
+            { key: "missions", label: "📁 Missions & Rapports B2B", highlight: true },
             { key: "papripact", label: "🛡️ PAPRIPACT", highlight: true },
             { key: "rps_report", label: "📊 Rapport RPS (14 p.)", highlight: true },
             { key: "rendezvous", label: `📅 RDV (${data.rendezVous?.length || 0})` },
@@ -789,6 +793,7 @@ export default function AdminClient() {
             title: "Pilotage Clients & Diagnostics",
             items: [
               { key: "crm", label: `📇 CRM Contacts & Mail Pro`, count: null },
+              { key: "missions", label: `📁 Missions & Rapports B2B`, count: null },
               { key: "papripact", label: `🛡️ PAPRIPACT (CSE & Exports)`, count: null },
               { key: "rps_report", label: `📊 Rapport RPS (14 p. PDF)`, count: null },
               { key: "rendezvous", label: `📅 Rendez-vous`, count: data.rendezVous?.length || 0 },
@@ -864,6 +869,22 @@ export default function AdminClient() {
                   setPapripactPrefill(company);
                   setActiveTab("papripact");
                 }}
+              />
+            </motion.div>
+          )}
+
+          {/* HUB MISSIONS & RAPPORTS B2B (6 MODULES INTERCONNECTÉS) */}
+          {activeTab === "missions" && (
+            <motion.div
+              key="missions"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.2 }}
+            >
+              <AdminMissionsClient
+                embedded
+                onOpenPapripact={() => setActiveTab("papripact")}
               />
             </motion.div>
           )}
