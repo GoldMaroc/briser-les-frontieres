@@ -31,10 +31,29 @@ const STATUTS = [
   "Mail envoyé",
   "En attente de réponse",
   "À relancer",
-  "RDV 45 min calé",
+  "RDV 15 min calé",
   "Proposition / Devis envoyé",
   "Partenaire / Client actif",
+  "Clôturé / Sans suite",
   "Refus / Sans suite",
+];
+
+const SEGMENTS_B2B = [
+  "Priorité 1 · PME 50–249 sal.",
+  "Priorité 2 · PME 11–49 sal.",
+  "Priorité 3 · ESS & Insertion",
+];
+
+const SEQUENCE_STAGES = [
+  "À préparer",
+  "J1 - Email envoyé",
+  "J3 - LinkedIn",
+  "J6 - Appel",
+  "J12 - Relance valeur",
+  "J21 - Clôture",
+  "RDV 15 min calé",
+  "Client actif",
+  "STOP (Liste repoussoir)",
 ];
 
 const PRIORITES = ["P1 - Prioritaire", "P2 - Important", "P3 - Secondaire"];
@@ -65,7 +84,7 @@ function emptyContact(): CrmContact {
     horaires: "",
     public_effectif: "",
     notes: "",
-    source: "Ajout manuel CRM",
+    source: "Base publique INSEE / SIRENE (Annuaire des Entreprises)",
     statut: "À contacter",
     eu_tel: "Non",
     date_appel: "",
@@ -76,8 +95,17 @@ function emptyContact(): CrmContact {
     date_reponse: "",
     date_relance: "",
     nb_relances: 0,
-    prochaine_action: "Premier contact",
+    prochaine_action: "J1 : vérifier email pro + envoyer email PAPRIPACT/DUERP",
     emailHistory: [],
+    siren: "",
+    codeNaf: "",
+    segmentB2B: "",
+    sequenceStage: "À préparer",
+    dateJ1: "",
+    linkedinUrl: "",
+    optedOut: false,
+    optedOutAt: "",
+    optedOutReason: "",
   };
 }
 
@@ -85,16 +113,19 @@ function todayISO() {
   return new Date().toISOString().split("T")[0];
 }
 
-function addDaysISO(days: number) {
-  return new Date(Date.now() + days * 86400000).toISOString().split("T")[0];
+function addDaysISO(days: number, fromIso?: string) {
+  const base = fromIso ? new Date(fromIso + "T12:00:00") : new Date();
+  if (Number.isNaN(base.getTime())) return todayISO();
+  return new Date(base.getTime() + days * 86400000).toISOString().split("T")[0];
 }
 
 function isRelanceDue(c: CrmContact) {
+  if (c.optedOut) return false;
   if (c.statut === "À relancer") return true;
   if (
     c.date_relance &&
     c.date_relance <= todayISO() &&
-    !["Partenaire / Client actif", "Refus / Sans suite"].includes(c.statut)
+    !["Partenaire / Client actif", "Refus / Sans suite", "Clôturé / Sans suite"].includes(c.statut)
   ) {
     return true;
   }
@@ -164,11 +195,14 @@ export default function AdminCrmClient({
   const [activeContact, setActiveContact] = useState<CrmContact | null>(null);
   const [isCreating, setIsCreating] = useState(false);
 
-  // Filtres liste
+  // Filtres liste + onglet Liste repoussoir RGPD
+  const [listTab, setListTab] = useState<"active" | "repoussoir">("active");
   const [search, setSearch] = useState("");
   const [fCat, setFCat] = useState("");
   const [fPole, setFPole] = useState("");
   const [fStatut, setFStatut] = useState("");
+  const [fSegment, setFSegment] = useState("");
+  const [fStage, setFStage] = useState("");
   const [fMinStars, setFMinStars] = useState<number>(0);
   const [fEmailOnly, setFEmailOnly] = useState(false);
   const [fRelanceOnly, setFRelanceOnly] = useState(false);
@@ -177,15 +211,17 @@ export default function AdminCrmClient({
   const [mailTo, setMailTo] = useState("");
   const [mailCc, setMailCc] = useState("");
   const [mailSubject, setMailSubject] = useState("");
-  const [mailType, setMailType] = useState("Présentation Brochure 6p");
+  const [mailType, setMailType] = useState("J1 — PAPRIPACT 2027 (50–249)");
   const [includeSignature, setIncludeSignature] = useState(true);
-  const [attachBrochure, setAttachBrochure] = useState(true);
+  const [attachBrochure, setAttachBrochure] = useState(false);
   const [sendingMail, setSendingMail] = useState(false);
   const editorRef = useRef<HTMLDivElement | null>(null);
 
   // Notifications & états
   const [saving, setSaving] = useState(false);
   const [syncing, setSyncing] = useState(false);
+  const [importingSirene, setImportingSirene] = useState(false);
+  const [showCallScript, setShowCallScript] = useState(false);
   const [toast, setToast] = useState<{ msg: string; tone: "ok" | "err" } | null>(null);
 
   const showToast = (msg: string, tone: "ok" | "err" = "ok") => {
@@ -216,35 +252,45 @@ export default function AdminCrmClient({
     fetchContacts();
   }, []);
 
-  // KPIs temps réel
+  // KPIs temps réel (distinction base active vs Liste repoussoir RGPD)
   const kpis = useMemo(() => {
-    const total = contacts.length;
-    const withMail = contacts.filter((c) => c.email || c.email_sec).length;
-    const called = contacts.filter((c) => c.eu_tel === "Oui").length;
-    const mailed = contacts.filter((c) => c.mail_envoye === "Oui").length;
-    const waiting = contacts.filter(
+    const active = contacts.filter((c) => !c.optedOut);
+    const repoussoir = contacts.filter((c) => c.optedOut).length;
+    const total = active.length;
+    const withMail = active.filter((c) => c.email || c.email_sec).length;
+    const called = active.filter((c) => c.eu_tel === "Oui").length;
+    const mailed = active.filter((c) => c.mail_envoye === "Oui").length;
+    const waiting = active.filter(
       (c) => c.statut === "En attente de réponse" || c.reponse === "En attente"
     ).length;
-    const relDue = contacts.filter(isRelanceDue).length;
-    const rdv = contacts.filter(
-      (c) => c.statut === "RDV 45 min calé" || c.statut === "Partenaire / Client actif"
+    const relDue = active.filter(isRelanceDue).length;
+    const rdv = active.filter(
+      (c) =>
+        c.statut === "RDV 15 min calé" ||
+        c.statut === "RDV 45 min calé" ||
+        c.sequenceStage === "RDV 15 min calé" ||
+        c.statut === "Partenaire / Client actif"
     ).length;
-    return { total, withMail, called, mailed, waiting, relDue, rdv };
+    return { total, repoussoir, withMail, called, mailed, waiting, relDue, rdv };
   }, [contacts]);
 
   // Filtrage
   const filteredContacts = useMemo(() => {
     const q = search.trim().toLowerCase();
     return contacts.filter((c) => {
+      if (listTab === "repoussoir" ? !c.optedOut : c.optedOut) return false;
       if (fCat && c.categorie !== fCat) return false;
       if (fPole && c.pole !== fPole) return false;
       if (fStatut && c.statut !== fStatut) return false;
+      if (fSegment && c.segmentB2B !== fSegment) return false;
+      if (fStage && (c.sequenceStage || "À préparer") !== fStage) return false;
       if (fMinStars > 0 && (c.rating || 0) < fMinStars) return false;
       if (fEmailOnly && !(c.email || c.email_sec)) return false;
       if (fRelanceOnly && !isRelanceDue(c)) return false;
       if (q) {
         const hay = [
-          c.id, c.organisme, c.categorie, c.sous_cat, c.pole, c.nom, c.prenom,
+          c.id, c.organisme, c.siren, c.codeNaf, c.segmentB2B, c.sequenceStage,
+          c.categorie, c.sous_cat, c.pole, c.nom, c.prenom,
           c.fonction, c.interlocuteur_cible, c.email, c.tel_std, c.adresse, c.ville, c.notes, c.source,
         ]
           .join(" ")
@@ -253,7 +299,7 @@ export default function AdminCrmClient({
       }
       return true;
     });
-  }, [contacts, search, fCat, fPole, fStatut, fMinStars, fEmailOnly, fRelanceOnly]);
+  }, [contacts, listTab, search, fCat, fPole, fStatut, fSegment, fStage, fMinStars, fEmailOnly, fRelanceOnly]);
 
   // Ouvrir fiche complète
   const openContactPage = (c: CrmContact) => {
@@ -360,7 +406,98 @@ export default function AdminCrmClient({
     }
   };
 
-  // Export CSV Outlook
+  // Importer en 1 clic le Lot 1 SIRENE (25 PME actives Marne 51 / Grand Reims)
+  const handleImportSireneLot1 = async () => {
+    setImportingSirene(true);
+    try {
+      const res = await fetch("/api/admin/crm", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "import_sirene_lot1" }),
+      });
+      const json = await res.json();
+      if (!res.ok) throw new Error(json.error);
+      setContacts(json.contacts);
+      showToast(
+        json.added > 0
+          ? `${json.added} PME vérifiées Marne (51) importées depuis INSEE / SIRENE !`
+          : "Les 25 PME du Lot 1 SIRENE sont déjà présentes dans votre CRM."
+      );
+    } catch {
+      showToast("Erreur lors de l'import Lot 1 SIRENE.", "err");
+    } finally {
+      setImportingSirene(false);
+    }
+  };
+
+  // Inscrire / retirer un contact de la Liste repoussoir RGPD (CNIL 2026 — STOP immédiat)
+  const handleToggleOptOut = async (contact: CrmContact, enableOptOut: boolean) => {
+    let reason = contact.optedOutReason || "";
+    if (enableOptOut) {
+      const input = prompt(
+        `Confirmer l'inscription de « ${contact.organisme} » sur la Liste repoussoir RGPD ?\nMotif / canal d'opposition (ex. Réponse STOP par email, refus téléphone) :`,
+        "Réponse STOP par email (art. 21 RGPD)"
+      );
+      if (input === null) return;
+      reason = input.trim() || "Opposition STOP (art. 21 RGPD)";
+    } else if (!confirm(`Retirer « ${contact.organisme} » de la Liste repoussoir RGPD ?`)) {
+      return;
+    }
+
+    const updated: CrmContact = {
+      ...contact,
+      optedOut: enableOptOut,
+      optedOutAt: enableOptOut ? todayISO() : "",
+      optedOutReason: enableOptOut ? reason : "",
+      statut: enableOptOut ? "Refus / Sans suite" : "À contacter",
+      sequenceStage: enableOptOut ? "STOP (Liste repoussoir)" : "À préparer",
+      prochaine_action: enableOptOut ? "Ne plus recontacter (Liste repoussoir RGPD)" : contact.prochaine_action,
+    };
+
+    setSaving(true);
+    try {
+      const res = await fetch("/api/admin/crm", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ contact: updated }),
+      });
+      const json = await res.json();
+      if (!res.ok) throw new Error(json.error);
+      setContacts(json.contacts);
+      if (activeContact?.id === contact.id) setActiveContact(json.contact);
+      showToast(
+        enableOptOut
+          ? `🚫 ${contact.organisme} inscrit sur la Liste repoussoir RGPD (envoi bloqué).`
+          : `Contact retiré de la Liste repoussoir.`
+      );
+    } catch {
+      showToast("Erreur lors de la mise à jour RGPD.", "err");
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  // Export CSV dédié Liste repoussoir RGPD (registre d'opposition CNIL)
+  const handleExportRepoussoirCsv = () => {
+    const rep = contacts.filter((c) => c.optedOut);
+    const hdr = ["Date opposition", "Organisme", "SIREN", "Nom & Prénom", "Email bloqué", "Motif / Canal"];
+    const esc = (v: unknown) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+    const rows = rep.map((c) =>
+      [c.optedOutAt || todayISO(), c.organisme, c.siren || "", `${c.prenom} ${c.nom}`.trim(), c.email || c.email_sec || "", c.optedOutReason || "Opposition STOP"]
+        .map(esc)
+        .join(";")
+    );
+    const blob = new Blob(["\uFEFF" + [hdr.join(";"), ...rows].join("\r\n")], {
+      type: "text/csv;charset=utf-8",
+    });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `Liste-Repoussoir-RGPD-BLF-${todayISO()}.csv`;
+    a.click();
+    showToast("Registre Liste repoussoir RGPD exporté.");
+  };
+
+  // Export CSV Outlook (exclut automatiquement les contacts en Liste repoussoir)
   const handleExportOutlookCsv = () => {
     const hdr = [
       "Titre", "Prénom", "Nom", "Société", "Fonction",
@@ -371,7 +508,9 @@ export default function AdminCrmClient({
     ];
     const esc = (v: unknown) =>
       `"${String(v ?? "").replace(/"/g, '""').replace(/\r?\n/g, " ")}"`;
-    const rows = contacts.map((c) =>
+    const rows = contacts
+      .filter((c) => !c.optedOut)
+      .map((c) =>
       [
         c.civilite, c.prenom, c.nom || c.organisme, c.organisme, c.fonction,
         c.email, c.email_sec, c.tel_std, c.tel_direct, c.adresse, c.cp, c.ville,
@@ -388,64 +527,119 @@ export default function AdminCrmClient({
     a.href = URL.createObjectURL(blob);
     a.download = `CRM-Briser-les-Frontieres-Outlook-${todayISO()}.csv`;
     a.click();
-    showToast("Export CSV Outlook téléchargé.");
+    showToast("Export CSV Outlook téléchargé (hors Liste repoussoir RGPD).");
   };
 
-  // --- COMPOSITEUR E-MAIL PRO INTÉGRÉ (SANS OUTLOOK) ---
-  const buildTemplateHtml = (tplKey: string, contact: CrmContact | null) => {
-    const salutation = contact?.nom
-      ? `Bonjour ${contact.civilite ? contact.civilite + " " : ""}${contact.nom},`
-      : "Bonjour,";
+  // --- COMPOSITEUR E-MAIL PRO INTÉGRÉ (SANS OUTLOOK · CONFORME CNIL 2026) ---
+  const buildRgpdFooterHtml = (contact: CrmContact | null) => {
+    const src = contact?.source || "base publique INSEE/SIRENE, site entreprise ou LinkedIn";
+    return `<p style="margin-top:18px; padding-top:10px; border-top:1px dashed #CBD5E1; font-size:11.5px; color:#64748B; line-height:1.5;"><em>Mention RGPD (CNIL 2026) : Vos coordonnées professionnelles proviennent de sources publiques (${src}) et sont utilisées uniquement pour cette prise de contact liée à votre fonction (intérêt légitime, art. 6.1.f RGPD). Elles sont conservées 3 ans maximum sans réponse. Pour ne plus recevoir de message, répondez simplement « STOP » (inscription immédiate sur liste repoussoir).</em></p>`;
+  };
 
-    if (tplKey === "voeux") {
+  const buildTemplateHtml = (tplKey: string, contact: CrmContact | null) => {
+    const fullName = [contact?.prenom, contact?.nom].filter(Boolean).join(" ").trim();
+    const salutation = fullName
+      ? `Bonjour ${contact?.civilite ? contact.civilite + " " : ""}${fullName},`
+      : "Bonjour,";
+    const company = contact?.organisme || "[Nom Entreprise]";
+    const rgpd = buildRgpdFooterHtml(contact);
+
+    if (tplKey === "j1_papripact") {
       return `<p>${salutation}</p>
-<p>À l'heure d'ouvrir l'année 2027, je tenais à vous adresser — ainsi qu'à vos équipes et partenaires — mes vœux les plus sincères de santé, de clarté et de réussite.</p>
-<p>Fondateur de <strong>Briser les Frontières</strong> à Reims (interventions Grand Est &amp; France), j'interviens autour de <strong>trois pôles opérationnels</strong> :</p>
-<ul>
-  <li><strong>Entreprises (PME / ETI)</strong> : prévention des RPS (DUERP art. L4121-1), intervention au domicile des salariés en télétravail (art. L1222-9) et éligibilité <strong>OETH 30 % HT</strong> (art. D5212-22).</li>
-  <li><strong>Insertion</strong> : accompagnement des demandeurs d'emploi de longue durée en appui des SIAE, opérateurs et collectivités.</li>
-  <li><strong>Individuel</strong> : Protocole <strong>Life-Reset</strong> (facturation directe hors SAP).</li>
-</ul>
-<p>Je serais ravi d'échanger avec vous lors d'un premier <strong>diagnostic gratuit de 45 minutes</strong> afin d'évoquer vos priorités 2027.</p>`;
+<p>L'étude 2026 de <strong>Malakoff Humanis</strong> confirme que les troubles psychologiques représentent désormais <strong>37,8 % des arrêts de plus de 30 jours</strong> (et 44,4 % chez les cadres), tandis que les arrêts longs concentrent près des deux tiers des journées perdues.</p>
+<p>En vue de la mise à jour annuelle de votre <strong>DUERP</strong> et de la présentation du <strong>PAPRIPACT au CSE</strong> (art. L. 4121-3-1), j'accompagne les PME sur le volet strictement organisationnel des risques psychosociaux : diagnostic rapide et mesurable (référentiels Gollac, Karasek &amp; Grille Score 24) et plan d'actions opérationnel (méthode <strong>C.O.M.E.S.</strong>) livré sous 48 h, sans lourdeur administrative.</p>
+<p>Avez-vous déjà figé le volet RPS de votre programme de prévention chez <strong>${company}</strong> pour l'exercice à venir, ou un <strong>échange de cadrage de 15 minutes</strong> la semaine prochaine serait-il pertinent ?</p>
+<p>Cordialement,</p>${rgpd}`;
+    }
+    if (tplKey === "j1_duerp") {
+      return `<p>${salutation}</p>
+<p>Selon l'étude Absentéisme 2026 de <strong>Malakoff Humanis</strong>, les troubles psychologiques représentent désormais <strong>37,8 % des arrêts de plus de 30 jours</strong> et les arrêts longs concentrent 63,8 % des journées perdues.</p>
+<p>Dans le cadre de la mise à jour annuelle obligatoire de votre <strong>DUERP</strong> et de votre liste d'actions de prévention (art. L. 4121-3), j'accompagne les PME de la Marne et du Grand Est via un <strong>Diagnostic Flash RPS / Conformité DUERP</strong> (1 à 2 jours, livrable opérationnel C.O.M.E.S. remis sous 48 h, éligible <strong>OETH −30 % HT</strong> dès 20 salariés).</p>
+<p>Seriez-vous disponible pour un <strong>échange de cadrage gratuit de 15 minutes</strong> la semaine prochaine afin d'évaluer si cette démarche peut sécuriser votre DUERP chez <strong>${company}</strong> ?</p>
+<p>Cordialement,</p>${rgpd}`;
+    }
+    if (tplKey === "j12_valeur") {
+      return `<p>${salutation}</p>
+<p>Pour compléter mon précédent message sans alourdir votre agenda, je tiens à votre disposition une <strong>synthèse opérationnelle d'1 page</strong> récapitulant les 6 familles de facteurs RPS attendues en revue DUERP / PAPRIPACT (référentiel Gollac / Grille Score 24) ainsi qu'un extrait anonymisé de notre restitution livrée sous 48 h.</p>
+<p>Souhaitez-vous que je vous la transmette par retour d'email, ou préféreriez-vous un <strong>point rapide de 15 minutes</strong> sur les enjeux de <strong>${company}</strong> ?</p>
+<p>Cordialement,</p>${rgpd}`;
+    }
+    if (tplKey === "j21_cloture") {
+      return `<p>${salutation}</p>
+<p>N'ayant pas eu de retour, j'en déduis que le sujet DUERP / prévention RPS n'est pas prioritaire chez <strong>${company}</strong> actuellement. Je clos mes relances afin de ne pas encombrer votre boîte de réception.</p>
+<p>Si le sujet revient à l'ordre du jour lors de votre prochaine préparation CSE ou d'un pic d'absentéisme, je reste joignable directement.</p>
+<p>Bonne continuation,</p>${rgpd}`;
     }
     if (tplKey === "insertion") {
       return `<p>${salutation}</p>
 <p>Je suis <strong>Mounir Byar</strong>, fondateur de <strong>Briser les Frontières</strong> à Reims.</p>
-<p>J'accompagne les <strong>demandeurs d'emploi de longue durée</strong> et publics en parcours d'insertion pour lever les freins cognitifs, administratifs et organisationnels qui bloquent la reprise d'activité (ateliers collectifs concrets de 2h30 ou accompagnement individuel).</p>
-<p>Seriez-vous disponible pour un <strong>échange gratuit de 45 minutes</strong> (téléphone, visio ou passage dans vos locaux) afin de vous présenter concrètement notre démarche et envisager un premier atelier test ?</p>`;
-    }
-    if (tplKey === "b2b") {
-      return `<p>${salutation}</p>
-<p>Je suis <strong>Mounir Byar</strong>, fondateur de <strong>Briser les Frontières</strong> (Reims — Grand Est &amp; France).</p>
-<p>J'interviens directement sur site auprès des équipes encadrantes et <strong>au domicile des salariés en télétravail</strong> (art. L1222-9) pour réduire durablement la surcharge mentale, prévenir les RPS et remettre un plan d'actions sous 48 h directement intégrable au <strong>DUERP</strong>.</p>
-<p>Pour les entreprises de 20 salariés et plus, nos prestations intellectuelles ouvrent droit à une <strong>déduction OETH de 30 % du coût de main-d'œuvre HT</strong> (art. D5212-22, facture ventilée et attestation DSN fournies).</p>
-<p>Je vous propose un <strong>échange de diagnostic gratuit de 45 minutes</strong> pour faire le point sur vos enjeux.</p>`;
+<p>J'accompagne les <strong>structures d'insertion &amp; ESS</strong> (équipes exposées aux exigences émotionnelles et publics en parcours) via un diagnostic organisationnel concret et des ateliers structurés autour de la méthode <strong>C.O.M.E.S.</strong> (démarche strictement non clinique).</p>
+<p>Seriez-vous disponible pour un <strong>échange de cadrage gratuit de 15 minutes</strong> afin d'évoquer vos priorités ?</p>
+<p>Cordialement,</p>${rgpd}`;
     }
     return `<p>${salutation}</p>
-<p>Je me permets de revenir vers vous suite à mon précédent message concernant <strong>Briser les Frontières</strong>.</p>
-<p>Je reste à votre entière disposition pour un premier échange libre et gratuit de <strong>45 minutes</strong> à votre convenance.</p>`;
+<p>Je suis <strong>Mounir Byar</strong>, fondateur de <strong>Briser les Frontières</strong> (Reims — Grand Est &amp; Île-de-France).</p>
+<p>J'interviens sur site auprès des PME/ETI (20 à 250 salariés) et <strong>au domicile des salariés en télétravail</strong> (art. L1222-9) pour réduire la surcharge mentale, prévenir les RPS et remettre un plan d'actions sous 48 h directement intégrable au <strong>DUERP / PAPRIPACT</strong>.</p>
+<p>Pour les entreprises de 20 salariés et plus, nos prestations intellectuelles ouvrent droit à une <strong>déduction OETH de 30 % du coût de main-d'œuvre HT</strong> (art. D5212-22, facture ventilée et attestation DSN fournies).</p>
+<p>Je vous propose un <strong>échange de cadrage gratuit de 15 minutes</strong> pour faire le point sur vos enjeux.</p>
+<p>Cordialement,</p>${rgpd}`;
   };
 
-  const openEmailComposer = (contact: CrmContact | null) => {
+  const openEmailComposer = (contact: CrmContact | null, forcedTpl?: string) => {
+    if (contact?.optedOut) {
+      showToast(`Envoi bloqué (Liste repoussoir RGPD) : ${contact.organisme} a demandé STOP.`, "err");
+      return;
+    }
     setActiveContact(contact);
     setMailTo(contact?.email || contact?.email_sec || "");
     setMailCc("");
-    const isB2B = contact?.pole?.includes("Entreprises");
-    const defaultTpl = isB2B ? "b2b" : contact ? "insertion" : "voeux";
-    setMailType(
-      defaultTpl === "b2b"
-        ? "Offre Pilote RPS / OETH"
-        : defaultTpl === "insertion"
-        ? "Proposition Atelier Insertion"
-        : "Vœux 2027"
-    );
-    setMailSubject(
-      defaultTpl === "b2b"
-        ? "Prévention RPS, télétravail & éligibilité OETH 30 % HT — Briser les Frontières"
-        : defaultTpl === "insertion"
-        ? "Proposition d'atelier terrain — Insertion & retour à l'emploi (Reims)"
-        : "Meilleurs vœux 2027 — Briser les Frontières"
-    );
+    const company = contact?.organisme || "[Nom Entreprise]";
+    const defaultTpl =
+      forcedTpl ||
+      (contact?.segmentB2B?.includes("Priorité 1")
+        ? "j1_papripact"
+        : contact?.segmentB2B?.includes("Priorité 2")
+        ? "j1_duerp"
+        : contact?.pole?.includes("Insertion")
+        ? "insertion"
+        : "j1_papripact");
+
+    const tplMeta: Record<string, { type: string; subject: string; brochure: boolean }> = {
+      j1_papripact: {
+        type: "J1 — PAPRIPACT 2027 (50–249)",
+        subject: `PAPRIPACT 2027 et arrêts longs (> 30 j) chez ${company}`,
+        brochure: false,
+      },
+      j1_duerp: {
+        type: "J1 — DUERP & Flash RPS (11–49)",
+        subject: `Mise à jour DUERP & prévention RPS chez ${company}`,
+        brochure: false,
+      },
+      j12_valeur: {
+        type: "J12 — Relance valeur (Grille Score 24)",
+        subject: `Re: PAPRIPACT / DUERP — Synthèse points de vigilance CSE (1 page)`,
+        brochure: true,
+      },
+      j21_cloture: {
+        type: "J21 — Clôture courtoise (Break-up)",
+        subject: `Re: PAPRIPACT 2027 et arrêts longs (> 30 j) chez ${company}`,
+        brochure: false,
+      },
+      b2b: {
+        type: "Offre Pilote RPS / Télétravail / OETH",
+        subject: `Prévention RPS, télétravail & éligibilité OETH −30 % HT — Briser les Frontières`,
+        brochure: true,
+      },
+      insertion: {
+        type: "Proposition ESS / Insertion",
+        subject: `Prévention surcharge & accompagnement organisationnel — Briser les Frontières`,
+        brochure: true,
+      },
+    };
+    const meta = tplMeta[defaultTpl] || tplMeta.j1_papripact;
+    setMailType(meta.type);
+    setMailSubject(meta.subject);
+    setAttachBrochure(meta.brochure);
     setView("compose");
     setTimeout(() => {
       if (editorRef.current) {
@@ -457,19 +651,32 @@ export default function AdminCrmClient({
 
   const applyTemplate = (tplKey: string) => {
     if (!editorRef.current) return;
+    const company = activeContact?.organisme || "[Nom Entreprise]";
     editorRef.current.innerHTML = buildTemplateHtml(tplKey, activeContact);
-    if (tplKey === "voeux") {
-      setMailSubject("Meilleurs vœux 2027 — Briser les Frontières");
-      setMailType("Vœux 2027");
+    if (tplKey === "j1_papripact") {
+      setMailSubject(`PAPRIPACT 2027 et arrêts longs (> 30 j) chez ${company}`);
+      setMailType("J1 — PAPRIPACT 2027 (50–249)");
+      setAttachBrochure(false);
+    } else if (tplKey === "j1_duerp") {
+      setMailSubject(`Mise à jour DUERP & prévention RPS chez ${company}`);
+      setMailType("J1 — DUERP & Flash RPS (11–49)");
+      setAttachBrochure(false);
+    } else if (tplKey === "j12_valeur") {
+      setMailSubject(`Re: PAPRIPACT / DUERP — Synthèse points de vigilance CSE (1 page)`);
+      setMailType("J12 — Relance valeur (Grille Score 24)");
+      setAttachBrochure(true);
+    } else if (tplKey === "j21_cloture") {
+      setMailSubject(`Re: PAPRIPACT 2027 et arrêts longs (> 30 j) chez ${company}`);
+      setMailType("J21 — Clôture courtoise (Break-up)");
+      setAttachBrochure(false);
     } else if (tplKey === "b2b") {
-      setMailSubject("Prévention RPS, télétravail & éligibilité OETH 30 % HT — Briser les Frontières");
-      setMailType("Offre Pilote RPS / OETH");
+      setMailSubject("Prévention RPS, télétravail & éligibilité OETH −30 % HT — Briser les Frontières");
+      setMailType("Offre Pilote RPS / Télétravail / OETH");
+      setAttachBrochure(true);
     } else if (tplKey === "insertion") {
-      setMailSubject("Proposition d'atelier terrain — Insertion & retour à l'emploi (Reims)");
-      setMailType("Proposition Atelier Insertion");
-    } else {
-      setMailSubject("Relance — Échange gratuit 45 min · Briser les Frontières");
-      setMailType("Relance");
+      setMailSubject("Prévention surcharge & accompagnement organisationnel — Briser les Frontières");
+      setMailType("Proposition ESS / Insertion");
+      setAttachBrochure(true);
     }
   };
 
@@ -595,6 +802,14 @@ export default function AdminCrmClient({
               ✉ Envoyer un e-mail pro
             </button>
             <button
+              onClick={handleImportSireneLot1}
+              disabled={importingSirene}
+              className="px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 border border-[#E2BA6E]/60 text-[#E2BA6E] text-xs font-bold cursor-pointer disabled:opacity-50"
+              title="Importer les 25 PME actives Marne 51 (base officielle INSEE / SIRENE)"
+            >
+              {importingSirene ? "Import SIRENE…" : "📥 Lot 1 SIRENE (25 PME 51)"}
+            </button>
+            <button
               onClick={handleSyncSiteLeads}
               disabled={syncing}
               className="px-3 py-2 rounded-lg border border-white/25 hover:bg-white/10 text-white text-xs font-semibold cursor-pointer disabled:opacity-50"
@@ -625,16 +840,59 @@ export default function AdminCrmClient({
             ================================================================ */}
         {view === "list" && (
           <div className="space-y-5">
+            {/* Onglets Base active vs Liste repoussoir RGPD (CNIL 2026) */}
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="inline-flex rounded-xl border border-[#D8D6CE] bg-white p-1 shadow-xs">
+                <button
+                  type="button"
+                  onClick={() => setListTab("active")}
+                  className={`px-4 py-2 rounded-lg text-xs font-bold transition cursor-pointer ${
+                    listTab === "active"
+                      ? "bg-[#0B192C] text-white"
+                      : "text-[#0B192C] hover:bg-slate-100"
+                  }`}
+                >
+                  📋 Base active B2B ({kpis.total})
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setListTab("repoussoir")}
+                  className={`px-4 py-2 rounded-lg text-xs font-bold transition cursor-pointer ${
+                    listTab === "repoussoir"
+                      ? "bg-red-700 text-white"
+                      : "text-red-800 hover:bg-red-50"
+                  }`}
+                >
+                  🚫 Liste repoussoir RGPD ({kpis.repoussoir})
+                </button>
+              </div>
+              {listTab === "repoussoir" && (
+                <button
+                  type="button"
+                  onClick={handleExportRepoussoirCsv}
+                  className="px-3.5 py-2 rounded-lg bg-red-700 hover:bg-red-800 text-white text-xs font-bold cursor-pointer"
+                >
+                  📥 Exporter le registre d&apos;opposition RGPD (CSV)
+                </button>
+              )}
+            </div>
+
+            {listTab === "repoussoir" && (
+              <div className="p-4 rounded-xl bg-red-50 border border-red-200 text-xs text-red-900 leading-relaxed">
+                <strong>Registre d&apos;opposition CNIL 2026 (RGPD art. 21) :</strong> les contacts ci-dessous ont exercé leur droit d&apos;opposition (« STOP »). Tout envoi d&apos;e-mail depuis votre messagerie pro est <strong>techniquement bloqué côté serveur</strong> pour ces adresses.
+              </div>
+            )}
+
             {/* KPIs */}
             <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
               {[
-                { lbl: "Contacts", val: kpis.total, border: "border-t-[#0B192C]" },
+                { lbl: "Contacts actifs", val: kpis.total, border: "border-t-[#0B192C]" },
                 { lbl: "Emails directs", val: kpis.withMail, border: "border-t-[#0F5C45]" },
                 { lbl: "Eus au tél", val: kpis.called, border: "border-t-[#0B192C]" },
                 { lbl: "Mails envoyés", val: kpis.mailed, border: "border-t-[#0F5C45]" },
                 { lbl: "En attente", val: kpis.waiting, border: "border-t-[#B88A65]" },
                 { lbl: "Relances dues", val: kpis.relDue, border: kpis.relDue > 0 ? "border-t-red-600" : "border-t-[#B88A65]" },
-                { lbl: "RDV 45 min / Clients", val: kpis.rdv, border: "border-t-emerald-600" },
+                { lbl: "RDV 15 min / Clients", val: kpis.rdv, border: "border-t-emerald-600" },
               ].map((k) => (
                 <div key={k.lbl} className={`bg-white border border-[#D8D6CE] border-t-4 ${k.border} rounded-xl p-3.5`}>
                   <div className="text-2xl font-extrabold text-[#0B192C]">{k.val}</div>
@@ -649,9 +907,17 @@ export default function AdminCrmClient({
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="Rechercher organisme, nom, email, tél, ville, notes..."
+                placeholder="Rechercher organisme, SIREN, NAF, nom, email, tél, ville..."
                 className="flex-1 min-w-[220px] px-3 py-2 border border-[#D8D6CE] rounded-lg text-sm"
               />
+              <select value={fSegment} onChange={(e) => setFSegment(e.target.value)} className="px-3 py-2 border border-[#D8D6CE] rounded-lg text-xs font-medium">
+                <option value="">Tous segments SIRENE</option>
+                {SEGMENTS_B2B.map((s) => <option key={s}>{s}</option>)}
+              </select>
+              <select value={fStage} onChange={(e) => setFStage(e.target.value)} className="px-3 py-2 border border-[#D8D6CE] rounded-lg text-xs font-medium">
+                <option value="">Toutes étapes J1–J21</option>
+                {SEQUENCE_STAGES.map((st) => <option key={st}>{st}</option>)}
+              </select>
               <select value={fCat} onChange={(e) => setFCat(e.target.value)} className="px-3 py-2 border border-[#D8D6CE] rounded-lg text-xs font-medium">
                 <option value="">Toutes catégories</option>
                 {CATEGORIES.map((c) => <option key={c}>{c}</option>)}
@@ -721,10 +987,23 @@ export default function AdminCrmClient({
                             <div className="text-[10.5px] text-slate-400 mt-1">{c.id} · {c.priorite.split(" ")[0]}</div>
                           </td>
                           <td className="px-3.5 py-3 align-top">
-                            <div className="font-bold text-[#0B192C] text-[13px]">{c.organisme}</div>
-                            <div className="text-[11px] text-slate-500">{c.categorie}{c.sous_cat ? ` · ${c.sous_cat}` : ""}</div>
-                            <div className="text-[11px] font-semibold text-[#0F5C45]">{c.pole}</div>
-                            <div className="text-[11px] text-slate-500">{c.ville}</div>
+                            <div className="font-bold text-[#0B192C] text-[13px] flex flex-wrap items-center gap-1.5">
+                              <span>{c.organisme}</span>
+                              {c.optedOut && (
+                                <span className="px-1.5 py-0.5 rounded bg-red-100 text-red-800 text-[10px] font-bold">
+                                  🚫 STOP RGPD
+                                </span>
+                              )}
+                            </div>
+                            <div className="text-[11px] text-slate-500">
+                              {c.segmentB2B ? `${c.segmentB2B} · ` : ""}{c.sous_cat || c.categorie}
+                            </div>
+                            <div className="text-[11px] font-semibold text-[#0F5C45]">
+                              {c.pole}{c.siren ? ` · SIREN ${c.siren}` : ""}
+                            </div>
+                            <div className="text-[11px] text-slate-500">
+                              {c.ville}{c.public_effectif ? ` · ${c.public_effectif}` : ""}
+                            </div>
                           </td>
                           <td className="px-3.5 py-3 align-top">
                             {fullName && <div className="font-bold text-[#0B192C]">{fullName}</div>}
@@ -738,13 +1017,20 @@ export default function AdminCrmClient({
                             {c.email ? (
                               <div className="text-[#0F5C45] font-semibold mt-0.5">✉ {c.email}</div>
                             ) : (
-                              <div className="text-[11px] text-amber-700 mt-0.5">Email à demander au tél.</div>
+                              <div className="text-[11px] text-amber-700 mt-0.5">Email à vérifier (site / LinkedIn)</div>
                             )}
                           </td>
                           <td className="px-3.5 py-3 align-top">
-                            <span className="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-[#0B192C]">
-                              {c.statut}
-                            </span>
+                            <div className="flex flex-wrap gap-1">
+                              <span className="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-[#0B192C]">
+                                {c.statut}
+                              </span>
+                              {c.sequenceStage && (
+                                <span className="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#F8F7F4] border border-[#D8D6CE] text-[#0F5C45]">
+                                  {c.sequenceStage}
+                                </span>
+                              )}
+                            </div>
                             <div className="text-[11px] text-slate-500 mt-1">
                               Tél : <strong>{c.eu_tel}</strong> · Mail : <strong>{c.mail_envoye}</strong> · Rép : <strong>{c.reponse}</strong>
                             </div>
@@ -764,9 +1050,10 @@ export default function AdminCrmClient({
                                 Ouvrir fiche
                               </button>
                               <button
+                                disabled={Boolean(c.optedOut)}
                                 onClick={() => openEmailComposer(c)}
-                                className="px-2.5 py-1.5 rounded-md bg-[#0F5C45] hover:bg-[#0a4533] text-white font-bold cursor-pointer"
-                                title="Envoyer un e-mail depuis votre espace pro"
+                                className="px-2.5 py-1.5 rounded-md bg-[#0F5C45] hover:bg-[#0a4533] text-white font-bold cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                                title={c.optedOut ? "Envoi bloqué (Liste repoussoir RGPD)" : "Envoyer un e-mail depuis votre espace pro"}
                               >
                                 ✉ Mail pro
                               </button>
@@ -796,6 +1083,25 @@ export default function AdminCrmClient({
             ================================================================ */}
         {view === "detail" && activeContact && (
           <form onSubmit={handleSaveContact} className="space-y-5">
+            {/* Bandeau RGPD Liste repoussoir si opposition active */}
+            {!isCreating && activeContact.optedOut && (
+              <div className="p-4 rounded-xl bg-red-50 border-2 border-red-300 flex flex-wrap items-center justify-between gap-3 text-xs text-red-900">
+                <div>
+                  <strong className="uppercase tracking-wider">🚫 INSCRIT SUR LISTE REPOUSSOIR RGPD (CNIL 2026)</strong>
+                  <p className="mt-0.5">
+                    Opposition enregistrée le <strong>{activeContact.optedOutAt || "—"}</strong> · Motif : {activeContact.optedOutReason || "STOP"}. Tout envoi d&apos;email est bloqué.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => handleToggleOptOut(activeContact, false)}
+                  className="px-3 py-1.5 rounded-lg border border-red-400 bg-white hover:bg-red-100 text-red-800 font-bold cursor-pointer"
+                >
+                  Retirer de la liste repoussoir
+                </button>
+              </div>
+            )}
+
             {/* Barre d'actions de la fiche */}
             <div className="bg-white border border-[#D8D6CE] rounded-xl p-5 flex flex-wrap items-center justify-between gap-4">
               <div className="space-y-1.5">
@@ -825,11 +1131,22 @@ export default function AdminCrmClient({
                   <>
                     <button
                       type="button"
+                      disabled={Boolean(activeContact.optedOut)}
                       onClick={() => openEmailComposer(activeContact)}
-                      className="px-4 py-2.5 rounded-lg bg-[#0F5C45] hover:bg-[#0a4533] text-white text-xs font-bold cursor-pointer"
+                      className="px-4 py-2.5 rounded-lg bg-[#0F5C45] hover:bg-[#0a4533] text-white text-xs font-bold cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
                     >
                       ✉ Envoyer un e-mail pro (sans Outlook)
                     </button>
+                    {!activeContact.optedOut && (
+                      <button
+                        type="button"
+                        onClick={() => handleToggleOptOut(activeContact, true)}
+                        className="px-3.5 py-2.5 rounded-lg border border-red-300 bg-red-50 hover:bg-red-100 text-red-800 text-xs font-bold cursor-pointer"
+                        title="Conformité CNIL 2026 : bloque tout futur envoi"
+                      >
+                        🚫 STOP (Liste repoussoir)
+                      </button>
+                    )}
                     {onLaunchRpsReport && (
                       <button
                         type="button"
@@ -858,6 +1175,103 @@ export default function AdminCrmClient({
                   </button>
                 )}
               </div>
+            </div>
+
+            {/* SÉQUENCE PROSPECTION B2B 21 JOURS (J1 -> J3 -> J6 -> J12 -> J21) + TRAME APPEL 45 s */}
+            <div className="bg-white border border-[#D8D6CE] rounded-xl p-5 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#ECEAE4] pb-3">
+                <div>
+                  <h2 className="font-extrabold text-sm uppercase tracking-wider text-[#0B192C]">
+                    Séquence multicanale B2B (21 jours) · Objectif : échange 15 min
+                  </h2>
+                  <p className="text-[11px] text-slate-500 mt-0.5">
+                    Date J1 : <strong>{activeContact.dateJ1 || "Non démarrée"}</strong>
+                    {activeContact.dateJ1 && (
+                      <> · J3 LinkedIn : <strong>{addDaysISO(2, activeContact.dateJ1)}</strong> · J6 Appel : <strong>{addDaysISO(5, activeContact.dateJ1)}</strong> · J12 Relance : <strong>{addDaysISO(11, activeContact.dateJ1)}</strong> · J21 Clôture : <strong>{addDaysISO(20, activeContact.dateJ1)}</strong></>
+                    )}
+                  </p>
+                </div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setShowCallScript((v) => !v)}
+                    className="px-3 py-1.5 rounded-lg bg-[#F8F7F4] hover:bg-[#ECEAE4] border border-[#D8D6CE] text-xs font-bold text-[#0B192C] cursor-pointer"
+                  >
+                    📞 {showCallScript ? "Masquer" : "Afficher"} trame d&apos;appel J6 (45 s)
+                  </button>
+                  {!isCreating && !activeContact.optedOut && (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          openEmailComposer(
+                            activeContact,
+                            activeContact.segmentB2B?.includes("Priorité 2") ? "j1_duerp" : "j1_papripact"
+                          )
+                        }
+                        className="px-3 py-1.5 rounded-lg bg-[#0F5C45] text-white text-xs font-bold cursor-pointer"
+                      >
+                        ✉ Email J1
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => openEmailComposer(activeContact, "j12_valeur")}
+                        className="px-3 py-1.5 rounded-lg bg-[#B88A65] text-white text-xs font-bold cursor-pointer"
+                      >
+                        ✉ Relance J12
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => openEmailComposer(activeContact, "j21_cloture")}
+                        className="px-3 py-1.5 rounded-lg bg-slate-700 text-white text-xs font-bold cursor-pointer"
+                      >
+                        ✉ Clôture J21
+                      </button>
+                    </>
+                  )}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2">
+                {SEQUENCE_STAGES.filter((st) => !st.startsWith("STOP")).map((stage) => {
+                  const isCurrent = (activeContact.sequenceStage || "À préparer") === stage;
+                  return (
+                    <button
+                      key={stage}
+                      type="button"
+                      onClick={() =>
+                        setActiveContact({
+                          ...activeContact,
+                          sequenceStage: stage,
+                          dateJ1: stage === "J1 - Email envoyé" && !activeContact.dateJ1 ? todayISO() : activeContact.dateJ1,
+                          statut: stage === "RDV 15 min calé" ? "RDV 15 min calé" : activeContact.statut,
+                        })
+                      }
+                      className={`px-2.5 py-2 rounded-lg text-[11px] font-bold border text-center transition cursor-pointer ${
+                        isCurrent
+                          ? "bg-[#0B192C] text-white border-[#0B192C]"
+                          : "bg-[#F8F7F4] text-[#0B192C] border-[#D8D6CE] hover:border-[#0F5C45]"
+                      }`}
+                    >
+                      {stage}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {showCallScript && (
+                <div className="p-4 rounded-xl bg-[#F8F7F4] border-l-4 border-[#0F5C45] text-xs text-[#0B192C] space-y-2 leading-relaxed">
+                  <div className="font-extrabold uppercase tracking-wider text-[#0F5C45]">
+                    Trame d&apos;appel J6 (45 secondes maximum) — {activeContact.organisme}
+                  </div>
+                  <p>
+                    « Bonjour <strong>{[activeContact.prenom, activeContact.nom].filter(Boolean).join(" ") || "[Prénom Nom]"}</strong>, Mounir Byar de <strong>Briser les Frontières</strong>. Je vous ai adressé un court message la semaine dernière au sujet de la mise à jour de votre DUERP / PAPRIPACT sur le volet risques psychosociaux. Je ne vous retiens que trente secondes : aujourd&apos;hui, l&apos;évaluation RPS et le plan d&apos;actions associé sont-ils gérés en interne ou faites-vous appel à un intervenant extérieur ? »
+                  </p>
+                  <p className="text-slate-600">
+                    <strong>Si « en interne » ou « déjà fait » :</strong> « Très bien. Est-ce que la partie mesure d&apos;efficacité et suivi des indicateurs demandés par le CSE vous prend du temps, ou tout est déjà cadré pour 2027 ? »
+                  </p>
+                </div>
+              )}
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
@@ -1262,6 +1676,75 @@ export default function AdminCrmClient({
                       className="w-full px-3 py-2 border border-[#D8D6CE] rounded-lg"
                     />
                   </div>
+
+                  <div>
+                    <label className="block font-bold text-slate-500 uppercase text-[10px] mb-1">Segment SIRENE B2B</label>
+                    <select
+                      value={activeContact.segmentB2B || ""}
+                      onChange={(e) => setActiveContact({ ...activeContact, segmentB2B: e.target.value })}
+                      className="w-full px-3 py-2 border border-[#D8D6CE] rounded-lg"
+                    >
+                      <option value="">— Non segmenté —</option>
+                      {SEGMENTS_B2B.map((s) => <option key={s}>{s}</option>)}
+                    </select>
+                  </div>
+                  <div className="grid grid-cols-2 gap-2">
+                    <div>
+                      <label className="block font-bold text-slate-500 uppercase text-[10px] mb-1">SIREN</label>
+                      <input
+                        type="text"
+                        value={activeContact.siren || ""}
+                        onChange={(e) => setActiveContact({ ...activeContact, siren: e.target.value })}
+                        placeholder="9 chiffres"
+                        className="w-full px-3 py-2 border border-[#D8D6CE] rounded-lg font-mono"
+                      />
+                    </div>
+                    <div>
+                      <label className="block font-bold text-slate-500 uppercase text-[10px] mb-1">Code NAF</label>
+                      <input
+                        type="text"
+                        value={activeContact.codeNaf || ""}
+                        onChange={(e) => setActiveContact({ ...activeContact, codeNaf: e.target.value })}
+                        placeholder="ex. 11.02A"
+                        className="w-full px-3 py-2 border border-[#D8D6CE] rounded-lg font-mono"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="sm:col-span-2">
+                    <div className="flex items-center justify-between mb-1">
+                      <label className="block font-bold text-slate-500 uppercase text-[10px]">Lien LinkedIn / Recherche décideur</label>
+                      <div className="flex gap-3 text-[11px] font-bold">
+                        {activeContact.siren && (
+                          <a
+                            href={`https://annuaire-entreprises.data.gouv.fr/entreprise/${activeContact.siren}`}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="text-[#0F5C45] hover:underline"
+                          >
+                            🏛 Fiche Annuaire Entreprises ↗
+                          </a>
+                        )}
+                        {activeContact.linkedinUrl && (
+                          <a
+                            href={activeContact.linkedinUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="text-[#0B192C] hover:underline"
+                          >
+                            💼 Ouvrir LinkedIn ↗
+                          </a>
+                        )}
+                      </div>
+                    </div>
+                    <input
+                      type="text"
+                      value={activeContact.linkedinUrl || ""}
+                      onChange={(e) => setActiveContact({ ...activeContact, linkedinUrl: e.target.value })}
+                      placeholder="https://www.linkedin.com/..."
+                      className="w-full px-3 py-2 border border-[#D8D6CE] rounded-lg"
+                    />
+                  </div>
                 </div>
               </div>
             </div>
@@ -1293,14 +1776,16 @@ export default function AdminCrmClient({
             </div>
 
             <div className="p-6 space-y-4">
-              {/* Modèles rapides 1-clic */}
+              {/* Modèles rapides 1-clic (Séquence B2B 21 jours conforme CNIL 2026) */}
               <div className="flex flex-wrap items-center gap-2 pb-3 border-b border-[#ECEAE4]">
-                <span className="text-xs font-bold text-slate-500 uppercase mr-1">Modèles 1-clic :</span>
+                <span className="text-xs font-bold text-slate-500 uppercase mr-1">Modèles B2B + RGPD :</span>
                 {[
-                  { k: "b2b", lbl: "🏢 Entreprise (RPS / Télétravail / OETH)" },
-                  { k: "insertion", lbl: "🤝 Insertion (SIAE / Quartiers)" },
-                  { k: "voeux", lbl: "✨ Vœux 2027 (3 pôles)" },
-                  { k: "relance", lbl: "🔔 Relance courtoise" },
+                  { k: "j1_papripact", lbl: "🎯 J1 · PAPRIPACT (50–249 sal.)" },
+                  { k: "j1_duerp", lbl: "📋 J1 · DUERP Flash (11–49 sal.)" },
+                  { k: "j12_valeur", lbl: "📄 J12 · Relance valeur CSE" },
+                  { k: "j21_cloture", lbl: "👋 J21 · Clôture (Break-up)" },
+                  { k: "b2b", lbl: "🏢 Télétravail & OETH −30 %" },
+                  { k: "insertion", lbl: "🤝 Insertion / ESS" },
                 ].map((tpl) => (
                   <button
                     key={tpl.k}
@@ -1340,7 +1825,7 @@ export default function AdminCrmClient({
                   >
                     <option value="">— Sélectionner un contact ayant un email —</option>
                     {contacts
-                      .filter((c) => c.email || c.email_sec)
+                      .filter((c) => !c.optedOut && (c.email || c.email_sec))
                       .map((c) => (
                         <option key={c.id} value={c.id}>
                           {c.organisme} ({c.email || c.email_sec})
@@ -1466,7 +1951,7 @@ export default function AdminCrmClient({
                       checked={attachBrochure}
                       onChange={(e) => setAttachBrochure(e.target.checked)}
                     />
-                    📄 Inclure les boutons Brochure 6 pages (PDF) &amp; Agenda 45 min
+                    📄 Inclure les boutons Brochure 6 pages (PDF) &amp; Agenda 15 min
                   </label>
                   <label className="flex items-center gap-2 cursor-pointer">
                     <input

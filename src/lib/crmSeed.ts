@@ -45,6 +45,16 @@ export interface CrmContact {
   nb_relances: number;
   prochaine_action: string;
   emailHistory: CrmEmailLog[];
+  // Prospection B2B structurée (SIRENE / Séquence 21 j / Conformité CNIL 2026)
+  siren?: string;
+  codeNaf?: string;
+  segmentB2B?: string;
+  sequenceStage?: string;
+  dateJ1?: string;
+  linkedinUrl?: string;
+  optedOut?: boolean;
+  optedOutAt?: string;
+  optedOutReason?: string;
 }
 
 export const INITIAL_CRM_CONTACTS: CrmContact[] = [

@@ -3,6 +3,7 @@ import { cookies } from "next/headers";
 import { getAdminDbData, verifyAdminSession } from "@/lib/db";
 import { getCrmContacts, saveCrmContacts } from "@/lib/crmDb";
 import type { CrmContact } from "@/lib/crmSeed";
+import { buildSireneLot1Contacts } from "@/lib/sireneLot1";
 
 async function requireAdminSession(): Promise<boolean> {
   const cookieStore = await cookies();
@@ -32,6 +33,27 @@ export async function POST(request: Request) {
   try {
     const body = await request.json();
     const list = await getCrmContacts();
+
+    // Import 1-clic du Lot 1 SIRENE (25 PME actives Marne 51 — Annuaire des Entreprises / INSEE)
+    if (body.action === "import_sirene_lot1") {
+      const existingSirens = new Set(list.map((c) => (c.siren || "").trim()).filter(Boolean));
+      const existingIds = new Set(list.map((c) => c.id));
+      const lot1 = buildSireneLot1Contacts();
+      let added = 0;
+
+      for (const item of lot1) {
+        if (existingIds.has(item.id) || (item.siren && existingSirens.has(item.siren))) continue;
+        list.unshift(item);
+        existingIds.add(item.id);
+        if (item.siren) existingSirens.add(item.siren);
+        added++;
+      }
+
+      if (added > 0) {
+        await saveCrmContacts(list);
+      }
+      return NextResponse.json({ success: true, added, contacts: list });
+    }
 
     // Synchronisation 1-clic des formulaires & rendez-vous du site web
     if (body.action === "sync_site_leads") {
@@ -106,13 +128,13 @@ export async function POST(request: Request) {
           rating: 5,
           priorite: "P1 - Prioritaire",
           categorie: "Entreprise (PME/ETI) & Réseau B2B",
-          sous_cat: "Agenda 45 min Site Web",
+          sous_cat: "Agenda 15 min Site Web",
           pole: "Entreprises RPS & Télétravail",
           organisme: r.adresse || `${r.prenom || ""} ${r.nom || ""}`.trim() || "RDV Site Web",
           civilite: "",
           nom: r.nom || "",
           prenom: r.prenom || "",
-          fonction: "Demande d'échange 45 min",
+          fonction: "Demande d'échange 15 min",
           interlocuteur_cible: `${r.prenom || ""} ${r.nom || ""}`.trim(),
           tel_std: r.telephone || "",
           tel_direct: "",
@@ -126,8 +148,8 @@ export async function POST(request: Request) {
           horaires: "",
           public_effectif: "",
           notes: `Créneau réservé : ${r.dateRdv} à ${r.timeSlot} (${r.typeRdv}) · Statut : ${r.statut}`,
-          source: "Agenda 45 min Site Web",
-          statut: "RDV 45 min calé",
+          source: "Agenda 15 min Site Web",
+          statut: "RDV 15 min calé",
           eu_tel: "Non",
           date_appel: "",
           mail_envoye: "Non",
@@ -137,8 +159,9 @@ export async function POST(request: Request) {
           date_reponse: today,
           date_relance: "",
           nb_relances: 0,
-          prochaine_action: `Préparer l'échange 45 min (${r.dateRdv} ${r.timeSlot})`,
+          prochaine_action: `Préparer l'échange 15 min (${r.dateRdv} ${r.timeSlot})`,
           emailHistory: [],
+          sequenceStage: "RDV 15 min calé",
         };
         list.unshift(newContact);
         if (emailLow) existingEmails.add(emailLow);
@@ -196,6 +219,15 @@ export async function POST(request: Request) {
       nb_relances: Number(payload.nb_relances || 0),
       prochaine_action: payload.prochaine_action || "Premier contact",
       emailHistory: [],
+      siren: payload.siren || "",
+      codeNaf: payload.codeNaf || "",
+      segmentB2B: payload.segmentB2B || "",
+      sequenceStage: payload.sequenceStage || "À préparer",
+      dateJ1: payload.dateJ1 || "",
+      linkedinUrl: payload.linkedinUrl || "",
+      optedOut: Boolean(payload.optedOut),
+      optedOutAt: payload.optedOutAt || "",
+      optedOutReason: payload.optedOutReason || "",
     };
 
     list.unshift(newContact);

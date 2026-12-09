@@ -181,7 +181,7 @@ export default function SovereigntyCyberneticHero() {
                   Intervention Pilote sur site (½ à 1 jour · 5 à 10 personnes)
                 </h3>
                 <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
-                  Diagnostic rapide des frictions opérationnelles, interruptions et zones de surcharge, suivi d&apos;une restitution CODIR et d&apos;un plan d&apos;actions intégrable au DUERP livré sous 48 h (art. L4121-1 à L4121-3).
+                  Diagnostic Flash des frictions opérationnelles, interruptions et zones de surcharge, suivi d&apos;une restitution CODIR et d&apos;un plan d&apos;actions intégrable au DUERP et au PAPRIPACT livré sous 48 h (art. L4121-1 à L4121-3-1).
                 </p>
               </div>
               <p className="pt-3 border-t border-[var(--border)] text-xs font-medium text-[var(--text-primary)]">
@@ -222,6 +222,27 @@ export default function SovereigntyCyberneticHero() {
               </div>
               <p className="pt-3 border-t border-[var(--border)] text-xs font-medium text-[var(--text-primary)]">
                 Suivi CODIR &amp; CSE anonymisé (RGPD n ≥ 5) · Éligible OETH −30 % HT.
+              </p>
+            </div>
+          </div>
+
+          {/* Encadré conformité légale DUERP / PAPRIPACT & ligne de démarcation déontologique */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="p-5 rounded-xl bg-white dark:bg-white/[0.03] border border-[var(--border)] border-l-4 border-l-[#0B192C] space-y-1.5">
+              <p className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#0B192C] dark:text-[#E2BA6E]">
+                Cadre légal · DUERP &amp; PAPRIPACT (Code du travail)
+              </p>
+              <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
+                <strong className="text-[var(--text-primary)]">11 à 49 salariés :</strong> mise à jour annuelle du DUERP et liste d&apos;actions de prévention consignée (art. L4121-3).{" "}
+                <strong className="text-[var(--text-primary)]">50 salariés et plus :</strong> PAPRIPACT annuel obligatoire distinct du DUERP, chiffré et présenté au CSE (art. L4121-3-1), conforme aux principes généraux de prévention (art. L4121-2) et à l&apos;archivage DUERP sur 40 ans.
+              </p>
+            </div>
+            <div className="p-5 rounded-xl bg-white dark:bg-white/[0.03] border border-[var(--border)] border-l-4 border-l-[#0F5C45] space-y-1.5">
+              <p className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#0F5C45] dark:text-[#34D399]">
+                Ligne de démarcation déontologique (DRH &amp; CSE)
+              </p>
+              <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
+                Intervention strictement <strong className="text-[var(--text-primary)]">organisationnelle, factuelle et non clinique</strong> : Briser les Frontières n&apos;est ni médecin ni psychologue. En cas de détresse clinique identifiée, une orientation vers un professionnel de santé externe est proposée uniquement à la demande du salarié.
               </p>
             </div>
           </div>

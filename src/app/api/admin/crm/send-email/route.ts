@@ -49,13 +49,32 @@ export async function POST(request: Request) {
       );
     }
 
+    // Garde-fou CNIL 2026 / RGPD art. 21 : blocage absolu des contacts en Liste repoussoir
+    const crmList = await getCrmContacts();
+    const targetEmailNorm = String(to).trim().toLowerCase();
+    const optedOutMatch = crmList.find(
+      (c) =>
+        c.optedOut === true &&
+        ((contactId && c.id === contactId) ||
+          (c.email && c.email.trim().toLowerCase() === targetEmailNorm) ||
+          (c.email_sec && c.email_sec.trim().toLowerCase() === targetEmailNorm))
+    );
+    if (optedOutMatch) {
+      return NextResponse.json(
+        {
+          error: `Envoi bloqué (Liste repoussoir RGPD) : ${optedOutMatch.organisme} (${to}) a exercé son droit d'opposition STOP${optedOutMatch.optedOutAt ? ` le ${optedOutMatch.optedOutAt}` : ""}.`,
+        },
+        { status: 403 }
+      );
+    }
+
     const brochureBlock = attachBrochure
       ? `
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#F8F7F4" style="margin-top:20px; background-color:#F8F7F4; border:1px solid #B88A65;">
         <tr>
           <td style="padding:16px 18px; font-family:Calibri, 'Segoe UI', Arial, sans-serif;">
             <div style="font-size:11px; font-weight:bold; color:#B88A65; letter-spacing:1.2px; text-transform:uppercase; margin-bottom:4px;">DOCUMENTATION &amp; RENDEZ-VOUS</div>
-            <div style="font-size:14px; font-weight:bold; color:#0B192C; margin-bottom:12px;">Brochure de présentation 2026–2027 (6 pages) &amp; échange gratuit 45 min</div>
+            <div style="font-size:14px; font-weight:bold; color:#0B192C; margin-bottom:12px;">Brochure de présentation 2026–2027 (6 pages) &amp; échange de cadrage gratuit (15 min)</div>
             <table role="presentation" cellpadding="0" cellspacing="0" border="0">
               <tr>
                 <td>
@@ -65,8 +84,8 @@ export async function POST(request: Request) {
                 </td>
                 <td width="10">&nbsp;</td>
                 <td>
-                  <a href="https://briserlesfrontieres.fr/#contact" target="_blank" style="text-decoration:none; border:0;">
-                    <img src="https://briserlesfrontieres.fr/images/btn-echange-45min.png" alt="Échange gratuit (45 min)" width="215" height="40" border="0" style="display:block; width:215px; height:40px; border:0;" />
+                  <a href="https://briserlesfrontieres.fr/#contact" target="_blank" style="display:inline-block; background-color:#0F5C45; color:#FFFFFF; font-size:12px; font-weight:bold; padding:11px 16px; text-decoration:none; border-radius:4px;">
+                    Échange de cadrage gratuit (15 min) →
                   </a>
                 </td>
               </tr>
@@ -90,7 +109,7 @@ export async function POST(request: Request) {
             </td>
             <td valign="middle" style="padding-left:10px;">
               <div style="font-size:15px; font-weight:bold; letter-spacing:1.4px; color:#0B192C;">BRISER LES FRONTIÈRES</div>
-              <div style="font-size:10px; font-weight:bold; letter-spacing:1px; color:#0F5C45; text-transform:uppercase;">PRÉVENTION RPS · TÉLÉTRAVAIL · INSERTION · LIFE-RESET</div>
+              <div style="font-size:10px; font-weight:bold; letter-spacing:1px; color:#0F5C45; text-transform:uppercase;">PRÉVENTION RPS · DUERP / PAPRIPACT · TÉLÉTRAVAIL · OETH −30 %</div>
             </td>
           </tr>
         </table>
@@ -129,14 +148,28 @@ export async function POST(request: Request) {
       html: fullHtml,
     });
 
-    // Mise à jour automatique de la fiche contact + historique d'envoi
+    // Mise à jour automatique de la fiche contact + historique d'envoi + jalon séquence J1/J12/J21
     let updatedContacts = null;
     if (contactId) {
-      const list = await getCrmContacts();
+      const list = crmList;
       const idx = list.findIndex((c) => c.id === contactId);
       if (idx >= 0) {
         const today = new Date().toISOString().split("T")[0];
-        const nextWeek = new Date(Date.now() + 7 * 86400000).toISOString().split("T")[0];
+        const tMail = String(typeMail || "");
+        const isJ1 = tMail.startsWith("J1");
+        const isJ12 = tMail.startsWith("J12");
+        const isJ21 = tMail.startsWith("J21");
+        const nextDays = isJ1 ? 5 : isJ12 ? 9 : 7;
+        const nextFollowUp = isJ21
+          ? ""
+          : new Date(Date.now() + nextDays * 86400000).toISOString().split("T")[0];
+        const nextStage = isJ21
+          ? "J21 - Clôture"
+          : isJ12
+          ? "J12 - Relance valeur"
+          : isJ1
+          ? "J1 - Email envoyé"
+          : list[idx].sequenceStage || "J1 - Email envoyé";
         const logEntry = {
           id: "MAIL-" + Date.now().toString(36).toUpperCase(),
           date: new Date().toLocaleString("fr-FR"),
@@ -149,10 +182,24 @@ export async function POST(request: Request) {
           ...list[idx],
           mail_envoye: "Oui",
           date_mail: today,
+          dateJ1: list[idx].dateJ1 || (isJ1 ? today : list[idx].dateJ1 || today),
+          sequenceStage: nextStage,
           type_mail: typeMail || subject.slice(0, 40),
-          statut: list[idx].statut === "À contacter" ? "En attente de réponse" : list[idx].statut,
+          statut: isJ21
+            ? "Clôturé / Sans suite"
+            : list[idx].statut === "À contacter"
+            ? "En attente de réponse"
+            : list[idx].statut,
           reponse: list[idx].reponse === "Aucune" ? "En attente" : list[idx].reponse,
-          date_relance: list[idx].date_relance || nextWeek,
+          date_relance: nextFollowUp || list[idx].date_relance,
+          nb_relances: isJ12 || isJ21 ? (list[idx].nb_relances || 0) + 1 : list[idx].nb_relances || 0,
+          prochaine_action: isJ1
+            ? "J3 : LinkedIn (sans pitch) puis J6 : Appel 45 s"
+            : isJ12
+            ? "J21 : Email de clôture courtoise si pas de retour"
+            : isJ21
+            ? "Séquence clôturée (garder au chaud pour prochain CSE)"
+            : list[idx].prochaine_action,
           emailHistory: [logEntry, ...(list[idx].emailHistory || [])],
         };
         await saveCrmContacts(list);
