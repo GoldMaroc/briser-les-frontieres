@@ -285,43 +285,44 @@ export default function Fig04EuropeStacked() {
               </div>
             </div>
 
-            <div className="space-y-4">
-              <p className="text-[11px] font-mono text-[#64748B]">
-                Source : {FIG04_EUROPE_SOURCE}.
-              </p>
-              <DataTableToggle
-                id="fig04-table"
-                caption="Données FIG. 04 — Comparaison européenne et concentration des arrêts longs"
-                headers={[
-                  "Pays / Indicateur",
-                  "Moyens de bien travailler",
-                  "Déçus par le travail",
-                  "Source",
-                ]}
-                rows={[
-                  ...FIG04_EUROPE_DATA.map((r) => [
-                    r.country,
-                    `${r.meansToWorkWell} %`,
-                    `${r.disappointedByWork} %`,
-                    "Empreinte Humaine / Ipsos BVA T17 (déc. 2026)",
-                  ]),
-                  [
-                    "Arrêts > 60 jours (France)",
-                    "9,4 % des arrêts",
-                    "63,8 % des journées perdues",
-                    FIG04_STACKED_ABSENCE.source,
-                  ],
-                  [
-                    "Troubles psychologiques (> 30 j)",
-                    "37,8 % des arrêts > 30 j",
-                    "62,2 % autres causes",
-                    FIG04_STACKED_ABSENCE.source,
-                  ],
-                ]}
-              />
-            </div>
+            <p className="text-[11px] font-mono text-[#64748B] pt-3 border-t border-[#D8D6CE]">
+              Source : {FIG04_EUROPE_SOURCE}.
+            </p>
           </div>
         </div>
+
+        {/* Tableau de données sur toute la largeur (2 colonnes réunies) pour une lecture 100 % nette */}
+        <DataTableToggle
+          standalone
+          id="fig04-table"
+          caption="Données FIG. 04 — Comparaison européenne et concentration des arrêts longs"
+          headers={[
+            "Pays / Indicateur",
+            "Moyens de bien travailler",
+            "Déçus par le travail",
+            "Source",
+          ]}
+          rows={[
+            ...FIG04_EUROPE_DATA.map((r) => [
+              r.country,
+              `${r.meansToWorkWell} %`,
+              `${r.disappointedByWork} %`,
+              "Empreinte Humaine / Ipsos BVA T17 (déc. 2026)",
+            ]),
+            [
+              "Arrêts > 60 jours (France)",
+              "9,4 % des arrêts",
+              "63,8 % des journées perdues",
+              FIG04_STACKED_ABSENCE.source,
+            ],
+            [
+              "Troubles psychologiques (> 30 j)",
+              "37,8 % des arrêts > 30 j",
+              "62,2 % autres causes",
+              FIG04_STACKED_ABSENCE.source,
+            ],
+          ]}
+        />
       </div>
     </section>
   );

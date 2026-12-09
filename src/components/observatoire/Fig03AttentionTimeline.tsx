@@ -211,18 +211,19 @@ export default function Fig03AttentionTimeline() {
               })}
             </div>
           </div>
-
-          <DataTableToggle
-            id="fig03-table"
-            caption="Données FIG. 03 — Évolution de la durée moyenne d'attention et jalons scientifiques"
-            headers={["Période / Jalon", "Mesure / Auteur", "Enseignement clé"]}
-            rows={[
-              ...FIG03_ATTENTION_CURVE.map((p) => [p.period, p.label, p.note]),
-              ...FIG03_MILESTONES.map((m) => [m.year, m.author, m.summary]),
-            ]}
-          />
         </div>
       </div>
+
+      <DataTableToggle
+        standalone
+        id="fig03-table"
+        caption="Données FIG. 03 — Évolution de la durée moyenne d'attention et jalons scientifiques"
+        headers={["Période / Jalon", "Mesure / Auteur", "Enseignement clé"]}
+        rows={[
+          ...FIG03_ATTENTION_CURVE.map((p) => [p.period, p.label, p.note]),
+          ...FIG03_MILESTONES.map((m) => [m.year, m.author, m.summary]),
+        ]}
+      />
     </section>
   );
 }

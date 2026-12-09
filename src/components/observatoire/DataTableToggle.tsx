@@ -7,6 +7,13 @@ interface DataTableToggleProps {
   caption: string;
   headers: string[];
   rows: (string | number)[][];
+  standalone?: boolean;
+}
+
+function isMetricCell(cell: string | number): boolean {
+  if (typeof cell === "number") return true;
+  const trimmed = cell.trim();
+  return trimmed.length <= 28 && /\d/.test(trimmed) && !/[.;:]/.test(trimmed);
 }
 
 export default function DataTableToggle({
@@ -14,11 +21,18 @@ export default function DataTableToggle({
   caption,
   headers,
   rows,
+  standalone = false,
 }: DataTableToggleProps) {
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="pt-4 border-t border-[#D8D6CE]">
+    <div
+      className={
+        standalone
+          ? "mt-6 bg-white border border-[#D8D6CE] px-6 sm:px-7 py-5"
+          : "pt-4 border-t border-[#D8D6CE]"
+      }
+    >
       <button
         type="button"
         aria-expanded={open}
@@ -42,7 +56,7 @@ export default function DataTableToggle({
                   <th
                     key={h}
                     scope="col"
-                    className="px-4 py-2.5 font-mono text-[11px] uppercase tracking-wider font-bold whitespace-nowrap"
+                    className="px-4 py-3 font-mono text-[11px] uppercase tracking-wider font-bold"
                   >
                     {h}
                   </th>
@@ -52,16 +66,27 @@ export default function DataTableToggle({
             <tbody className="divide-y divide-[#D8D6CE]/70 text-[#0B192C]">
               {rows.map((row, idx) => (
                 <tr key={idx} className="hover:bg-[#F5F4F0]/50">
-                  {row.map((cell, cIdx) => (
-                    <td
-                      key={cIdx}
-                      className={`px-4 py-2.5 ${
-                        cIdx === 0 ? "font-medium" : "font-mono tabular-nums"
-                      }`}
-                    >
-                      {cell}
-                    </td>
-                  ))}
+                  {row.map((cell, cIdx) => {
+                    const isFirst = cIdx === 0;
+                    const isLast = cIdx === row.length - 1;
+                    const isMetric = !isFirst && isMetricCell(cell);
+                    return (
+                      <td
+                        key={cIdx}
+                        className={`px-4 py-3 align-top leading-relaxed ${
+                          isFirst
+                            ? "font-semibold text-[#0B192C]"
+                            : isMetric
+                            ? "font-mono font-semibold tabular-nums whitespace-nowrap text-[#0B192C]"
+                            : isLast
+                            ? "text-[#475569] font-sans"
+                            : "text-[#0B192C] font-sans"
+                        }`}
+                      >
+                        {cell}
+                      </td>
+                    );
+                  })}
                 </tr>
               ))}
             </tbody>

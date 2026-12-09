@@ -133,20 +133,21 @@ export default function Fig01Waffle() {
               </div>
             </div>
           </div>
-
-          <DataTableToggle
-            id="fig01-table"
-            caption="Données FIG. 01 — Ampleur de l'usure par population"
-            headers={["Indicateur", "Part concernée", "Part non concernée", "Source"]}
-            rows={FIG01_WAFFLE_DATA.map((d) => [
-              d.title,
-              `${d.percent} %`,
-              `${100 - d.percent} %`,
-              d.source,
-            ])}
-          />
         </div>
       </div>
+
+      <DataTableToggle
+        standalone
+        id="fig01-table"
+        caption="Données FIG. 01 — Ampleur de l'usure par population"
+        headers={["Indicateur", "Part concernée", "Part non concernée", "Source"]}
+        rows={FIG01_WAFFLE_DATA.map((d) => [
+          d.title,
+          `${d.percent} %`,
+          `${100 - d.percent} %`,
+          d.source,
+        ])}
+      />
     </section>
   );
 }

@@ -58,18 +58,6 @@ export default function Fig02MentalBars() {
               </div>
             ))}
           </div>
-
-          <DataTableToggle
-            id="fig02-table"
-            caption="Données FIG. 02 — Répartition de l'état psychologique des salariés en France (mai 2026)"
-            headers={["Catégorie", "Part des salariés", "Interprétation", "Source"]}
-            rows={FIG02_MENTAL_BARS.map((b) => [
-              b.label,
-              `${b.percent} %`,
-              b.detail,
-              FIG02_META.source,
-            ])}
-          />
         </div>
 
         {/* Colonne éditoriale droite */}
@@ -104,6 +92,19 @@ export default function Fig02MentalBars() {
           </p>
         </div>
       </div>
+
+      <DataTableToggle
+        standalone
+        id="fig02-table"
+        caption="Données FIG. 02 — Répartition de l'état psychologique des salariés en France (mai 2026)"
+        headers={["Catégorie", "Part des salariés", "Interprétation", "Source"]}
+        rows={FIG02_MENTAL_BARS.map((b) => [
+          b.label,
+          `${b.percent} %`,
+          b.detail,
+          FIG02_META.source,
+        ])}
+      />
     </section>
   );
 }
