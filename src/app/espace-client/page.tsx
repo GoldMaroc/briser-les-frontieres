@@ -44,16 +44,16 @@ export default function EspaceClientPage() {
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
           <div className="p-5 rounded-2xl bg-slate-50 dark:bg-[#0D1B2A]/60 border border-slate-200 dark:border-white/10">
-            <div className="font-heading font-extrabold text-sm text-slate-900 dark:text-white">Cartographie 72 h</div>
-            <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">Diagnostic initial &amp; priorités d&apos;action</p>
+            <div className="font-heading font-extrabold text-sm text-slate-900 dark:text-white">Livrable sous 48 h</div>
+            <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">Diagnostic Gollac / Karasek / UWES &amp; priorités DUERP</p>
           </div>
           <div className="p-5 rounded-2xl bg-slate-50 dark:bg-[#0D1B2A]/60 border border-slate-200 dark:border-white/10">
-            <div className="font-heading font-extrabold text-sm text-slate-900 dark:text-white">Fiches SOP &amp; Suivi</div>
-            <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">Protocoles C.O.M.E.S. &amp; mesure avant/après</p>
+            <div className="font-heading font-extrabold text-sm text-slate-900 dark:text-white">Plan C.O.M.E.S. &amp; Suivi</div>
+            <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">Méthode opérationnelle &amp; re-mesure avant/après J+90</p>
           </div>
           <div className="p-5 rounded-2xl bg-slate-50 dark:bg-[#0D1B2A]/60 border border-slate-200 dark:border-white/10">
             <div className="font-heading font-extrabold text-sm text-slate-900 dark:text-white">Attestations OETH</div>
-            <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">Factures ventilées prêtes pour la DSN d&apos;avril</p>
+            <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">Factures ventilées et attestation officielle DSN d&apos;avril</p>
           </div>
         </div>
       </div>

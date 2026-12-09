@@ -84,7 +84,7 @@ export default function MentionsLegalesPage() {
             5. Conditions commerciales B2B &amp; Éligibilité OETH
           </h2>
           <p>
-            Tout engagement débute par un <strong className="text-[var(--text-primary)]">échange de diagnostic et de cadrage gratuit de 45 minutes</strong> (sans engagement). L&apos;Intervention Pilote / Diagnostic Express, les interventions télétravail au domicile des salariés (art. L1222-9), l&apos;accompagnement des demandeurs d&apos;emploi de longue durée ainsi que le Protocole Life-Reset (facturation directe hors SAP) font l&apos;objet d&apos;un devis écrit préalable précisant le périmètre, la durée, les livrables et les conditions financières.
+            Tout engagement débute par un <strong className="text-[var(--text-primary)]">échange de cadrage gratuit de 15 minutes</strong> (sans engagement). L&apos;Intervention Pilote sur site, les interventions télétravail au domicile des salariés (art. L1222-9), l&apos;accompagnement &amp; ancrage 1 à 3 mois ainsi que les autres cadres d&apos;intervention sur demande (ateliers insertion, accompagnement individuel hors SAP) font l&apos;objet d&apos;un devis écrit préalable précisant le périmètre, la durée, les livrables et les conditions financières.
           </p>
           <p>{OETH_ELIGIBILITY_STATEMENT}</p>
         </section>

@@ -3,46 +3,67 @@
 import { useState, useMemo } from "react";
 import { SITE_CONFIG } from "@/lib/siteConfig";
 
-const MONTHS_DATA = [
-  {
-    key: "dec-2026",
-    label: "décembre 2026",
-    year: 2026,
-    monthIdx: 11,
-    daysInMonth: 31,
-    firstDayOffset: 1,
-    availableDays: [7, 8, 9, 10, 11, 14, 15, 16, 17, 18, 21, 22, 23, 28, 29, 30],
-  },
-  {
-    key: "jan-2027",
-    label: "janvier 2027",
-    year: 2027,
-    monthIdx: 0,
-    daysInMonth: 31,
-    firstDayOffset: 4,
-    availableDays: [4, 5, 6, 7, 8, 11, 12, 13, 14, 15, 18, 19, 20, 21, 22, 25, 26, 27, 28, 29],
-  },
-  {
-    key: "feb-2027",
-    label: "février 2027",
-    year: 2027,
-    monthIdx: 1,
-    daysInMonth: 28,
-    firstDayOffset: 0,
-    availableDays: [1, 2, 3, 4, 5, 8, 9, 10, 11, 12, 15, 16, 17, 18, 19, 22, 23, 24, 25, 26],
-  },
-];
+interface DynamicMonth {
+  key: string;
+  label: string;
+  year: number;
+  monthIdx: number;
+  daysInMonth: number;
+  firstDayOffset: number;
+  availableDays: number[];
+}
 
-const SLOTS = ["09:00", "10:30", "12:00", "14:00", "15:30", "17:00"];
-const MOTIF_UNIQUE = "Échange de diagnostic & cadrage gratuit — 45 min (Téléphone ou Visio)";
+function buildNext3BusinessMonths(): DynamicMonth[] {
+  const now = new Date();
+  const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const months: DynamicMonth[] = [];
+  let offset = 0;
+
+  while (months.length < 3 && offset < 6) {
+    const first = new Date(now.getFullYear(), now.getMonth() + offset, 1);
+    const year = first.getFullYear();
+    const monthIdx = first.getMonth();
+    const daysInMonth = new Date(year, monthIdx + 1, 0).getDate();
+    // Lundi = 0 ... Dimanche = 6
+    const firstDayOffset = (first.getDay() + 6) % 7;
+
+    const availableDays: number[] = [];
+    for (let d = 1; d <= daysInMonth; d++) {
+      const dt = new Date(year, monthIdx, d);
+      const dow = dt.getDay(); // 0=dim, 6=sam
+      if (dow !== 0 && dow !== 6 && dt >= todayMidnight) {
+        availableDays.push(d);
+      }
+    }
+
+    if (availableDays.length > 0) {
+      months.push({
+        key: `${year}-${String(monthIdx + 1).padStart(2, "0")}`,
+        label: first.toLocaleDateString("fr-FR", { month: "long", year: "numeric" }),
+        year,
+        monthIdx,
+        daysInMonth,
+        firstDayOffset,
+        availableDays,
+      });
+    }
+    offset += 1;
+  }
+
+  return months;
+}
+
+const SLOTS = ["09:00", "09:20", "11:00", "14:00", "15:20", "17:00"];
+const MOTIF_UNIQUE = "Échange de cadrage gratuit (15 min · Téléphone ou Visio)";
 
 export default function AgendaDoctolib() {
+  const monthsData = useMemo(() => buildNext3BusinessMonths(), []);
   const [screen, setScreen] = useState<"calendar" | "form" | "confirmed">("calendar");
   const [monthIndex, setMonthIndex] = useState(0);
-  const currentMonth = MONTHS_DATA[monthIndex] || MONTHS_DATA[0];
+  const currentMonth = monthsData[monthIndex] || monthsData[0];
 
-  const [selectedDay, setSelectedDay] = useState<number>(currentMonth.availableDays[0] || 7);
-  const [selectedSlot, setSelectedSlot] = useState<string>("10:30");
+  const [selectedDay, setSelectedDay] = useState<number>(currentMonth?.availableDays[0] || 1);
+  const [selectedSlot, setSelectedSlot] = useState<string>("09:20");
 
   const [nom, setNom] = useState("");
   const [organisation, setOrganisation] = useState("");
@@ -182,7 +203,7 @@ export default function AgendaDoctolib() {
                   onClick={() => {
                     if (monthIndex > 0) {
                       setMonthIndex(monthIndex - 1);
-                      setSelectedDay(MONTHS_DATA[monthIndex - 1].availableDays[0] || 1);
+                      setSelectedDay(monthsData[monthIndex - 1].availableDays[0] || 1);
                     }
                   }}
                   disabled={monthIndex === 0}
@@ -194,12 +215,12 @@ export default function AgendaDoctolib() {
                 <button
                   type="button"
                   onClick={() => {
-                    if (monthIndex < MONTHS_DATA.length - 1) {
+                    if (monthIndex < monthsData.length - 1) {
                       setMonthIndex(monthIndex + 1);
-                      setSelectedDay(MONTHS_DATA[monthIndex + 1].availableDays[0] || 1);
+                      setSelectedDay(monthsData[monthIndex + 1].availableDays[0] || 1);
                     }
                   }}
-                  disabled={monthIndex >= MONTHS_DATA.length - 1}
+                  disabled={monthIndex >= monthsData.length - 1}
                   className="w-8 h-8 rounded-lg border border-slate-300 dark:border-white/20 flex items-center justify-center text-xs font-bold text-slate-800 dark:text-white disabled:opacity-30 cursor-pointer"
                   aria-label="Mois suivant"
                 >
@@ -328,7 +349,7 @@ export default function AgendaDoctolib() {
             disabled={isSubmitting}
             className="w-full py-3 rounded-full bg-[#0B192C] hover:bg-[#087B53] dark:bg-white dark:text-[#0B192C] text-white text-xs font-heading font-bold tracking-wide transition-colors cursor-pointer disabled:opacity-50"
           >
-            {isSubmitting ? "Envoi..." : "Confirmer l'échange gratuit (45 min)"}
+            {isSubmitting ? "Envoi..." : "Confirmer l'échange de cadrage gratuit (15 min)"}
           </button>
         </form>
       )}

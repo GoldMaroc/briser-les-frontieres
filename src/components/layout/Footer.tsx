@@ -22,6 +22,8 @@ export default function Footer() {
             <span className="text-slate-400">·</span>
             <span>{SITE_CONFIG.founder}</span>
             <span className="text-slate-400">·</span>
+            <span>{SITE_CONFIG.zone}</span>
+            <span className="text-slate-400">·</span>
             <span>{SITE_CONFIG.address}</span>
           </div>
 

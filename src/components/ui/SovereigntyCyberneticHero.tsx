@@ -33,12 +33,12 @@ const COMPARISON_ROWS = [
     terrain: "Observation directe des postes (sur site et au domicile en télétravail), des flux et des outils.",
   },
   {
-    classic: "Gestion du stress renvoyée sur le seul salarié ou demandeur d'emploi.",
+    classic: "Gestion du stress renvoyée sur le seul salarié ou manager.",
     terrain: "Action concrète sur l'environnement, les priorités, les interruptions et les freins organisationnels.",
   },
   {
     classic: "Aucun indicateur mesurable ni traçabilité direction.",
-    terrain: "Grille Score 24 avant/après et plan d'actions livré sous 48 h intégrable au DUERP.",
+    terrain: "Diagnostic structuré (référentiels Gollac, Karasek-Johnson & UWES) et plan d'actions C.O.M.E.S. livré sous 48 h intégrable au DUERP.",
   },
 ];
 
@@ -66,7 +66,7 @@ const COMES_STEPS = [
   {
     letter: "S",
     title: "Stabiliser",
-    desc: "Ancrer des repères autonomes et mesurer leur tenue via la Grille Score 24.",
+    desc: "Ancrer des repères autonomes et re-mesurer les écarts à J+90 (référentiels Gollac/Karasek & Grille Score 24).",
   },
 ];
 
@@ -101,8 +101,8 @@ export default function SovereigntyCyberneticHero() {
           adresse: entreprise || "Non précisé",
           codePostal: "00000",
           ville: "France",
-          typeRelation: "cadrage_45min",
-          formuleAccompagnement: "cadrage_45min",
+          typeRelation: "cadrage_15min",
+          formuleAccompagnement: "cadrage_15min",
           livreSelection: "aucun",
           message: `[Contact: ${contactInfo}] ${message}`,
         }),
@@ -122,113 +122,114 @@ export default function SovereigntyCyberneticHero() {
       <section className="bg-[#0B192C] text-white border-b border-white/10">
         <div className="max-w-[1040px] mx-auto px-5 sm:px-8 py-20 sm:py-28 space-y-8">
           <p className="text-xs font-mono uppercase tracking-[0.16em] text-[#E2BA6E]">
-            Reims, Grand Est &amp; France · Entreprises, Insertion &amp; Individuel
+            PME &amp; ETI (20 À 250 SALARIÉS) · REIMS, GRAND EST &amp; ÎLE-DE-FRANCE
           </p>
 
           <h1 className="font-heading font-extrabold text-3xl sm:text-5xl leading-[1.1] tracking-[-0.025em] max-w-3xl">
-            Prévention des RPS, télétravail et sortie de surcharge mentale — concrètement.
+            Réduisez la surcharge mentale et l&apos;absentéisme de vos équipes — concrètement.
           </h1>
 
           <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-3xl">
-            J&apos;interviens sur site en entreprise, au domicile des salariés en télétravail, auprès des demandeurs d&apos;emploi de longue durée et en accompagnement individuel (Protocole Life-Reset). Premier échange de diagnostic gratuit de 45 minutes.
+            Diagnostic terrain sur site et en télétravail (art. L1222-9), basé sur les référentiels Gollac, Karasek et UWES. Plan d&apos;actions opérationnel livré sous 48 h, directement intégrable à votre DUERP.
           </p>
 
           <div className="flex flex-wrap items-center gap-6 pt-2">
             <a
               href="#contact"
-              className="inline-flex items-center justify-center px-6 py-3.5 rounded-full bg-[#087B53] hover:bg-[#065F41] text-white text-sm font-heading font-bold transition-colors"
+              className="inline-flex items-center justify-center px-6 py-3.5 rounded-full bg-[#0F5C45] hover:bg-[#0B4937] text-white text-sm font-heading font-bold transition-colors"
             >
-              Réserver un échange gratuit (45 min)
+              Échange de cadrage gratuit (15 min)
             </a>
             <a
               href="#domaines"
               className="text-sm font-medium text-slate-300 hover:text-white transition-colors"
             >
-              Voir mes domaines d&apos;intervention ↓
+              Voir les formats d&apos;intervention ↓
             </a>
           </div>
 
           <p className="pt-6 border-t border-white/10 text-xs sm:text-sm text-slate-300 flex flex-wrap items-center gap-x-4 gap-y-2">
-            <span>+15 000 diagnostics terrain</span>
+            <span>20 ans de coordination terrain (+15 000 visites)</span>
             <span className="text-[#E2BA6E]">·</span>
-            <span>Prévention RPS &amp; DUERP (48 h)</span>
+            <span>Livrable DUERP sous 48 h</span>
             <span className="text-[#E2BA6E]">·</span>
             <span>Éligible OETH −30 % HT</span>
           </p>
         </div>
       </section>
 
-      {/* 2. MES DOMAINES D'EXPERTISE & PUBLICS ACCOMPAGNÉS */}
-      <section id="domaines" className="py-20 sm:py-28 bg-slate-50/70 dark:bg-white/[0.02] border-b border-[var(--border)]">
+      {/* 2. LES 3 FORMATS D'INTERVENTION ENTREPRISE */}
+      <section id="domaines" className="py-20 sm:py-28 bg-[#F8F7F4] dark:bg-white/[0.02] border-b border-[var(--border)]">
         <div className="max-w-[1040px] mx-auto px-5 sm:px-8 space-y-12">
-          <div className="space-y-3 max-w-[62ch]">
+          <div className="space-y-3 max-w-[64ch]">
             <h2 className="font-heading font-extrabold text-2xl sm:text-3xl text-[var(--text-primary)] tracking-tight">
-              Mes domaines d&apos;intervention &amp; publics accompagnés
+              Trois formats d&apos;intervention conçus pour les PME &amp; ETI
             </h2>
             <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
-              Une même exigence d&apos;ingénierie du réel déclinée pour les entreprises, les acteurs de l&apos;insertion et les personnes exposées à la surcharge mentale.
+              Une démarche 100 % organisationnelle, factuelle et non clinique : diagnostic structuré (référentiels Gollac, Karasek-Johnson &amp; UWES) et méthode opérationnelle C.O.M.E.S.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {/* Pôle 1 : Entreprises, RPS & Télétravail */}
-            <div id="pilote" className="p-7 rounded-2xl bg-[var(--surface)] border border-[#087B53]/50 space-y-3 flex flex-col justify-between">
+            {/* Format 1 : Intervention Pilote sur site */}
+            <div id="pilote" className="p-7 rounded-2xl bg-[var(--surface)] border border-[#0F5C45]/50 space-y-3 flex flex-col justify-between">
               <div className="space-y-3">
-                <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#087B53] dark:text-[#34D399]">
-                  Entreprises (B2B) · RPS &amp; Télétravail
+                <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#0F5C45] dark:text-[#34D399]">
+                  Format 01 · Diagnostic Express
                 </span>
                 <h3 className="font-heading font-bold text-lg text-[var(--text-primary)]">
-                  Prévention RPS, équipes &amp; télétravail au domicile
+                  Intervention Pilote sur site (½ à 1 jour · 5 à 10 personnes)
                 </h3>
                 <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
-                  <strong>Intervention Pilote</strong> sur site (½ à 1 journée, 5 à 10 personnes) et <strong>intervention chez vos salariés</strong> pour structurer leur poste de télétravail (art. L1222-9). Diagnostic Grille Score 24 anonymisé (RGPD) et plan d&apos;actions sous 48 h intégrable au DUERP (art. L4121-1 à L4121-3).
+                  Diagnostic rapide des frictions opérationnelles, interruptions et zones de surcharge, suivi d&apos;une restitution CODIR et d&apos;un plan d&apos;actions intégrable au DUERP livré sous 48 h (art. L4121-1 à L4121-3).
                 </p>
               </div>
               <p className="pt-3 border-t border-[var(--border)] text-xs font-medium text-[var(--text-primary)]">
-                Publics : Dirigeants, DRH, DAF, managers, salariés en télétravail · Éligible OETH −30 % HT.
+                Idéal pour tester la démarche sur une équipe pilote · Éligible OETH −30 % HT.
               </p>
             </div>
 
-            {/* Pôle 2 : Demandeurs d'emploi de longue durée */}
+            {/* Format 2 : Télétravail & postes au domicile */}
             <div className="p-7 rounded-2xl bg-[var(--surface)] border border-[var(--border)] space-y-3 flex flex-col justify-between">
               <div className="space-y-3">
                 <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#B88A65]">
-                  Insertion &amp; Retour à l&apos;emploi
+                  Format 02 · Travail Hybride (Art. L1222-9)
                 </span>
                 <h3 className="font-heading font-bold text-lg text-[var(--text-primary)]">
-                  Demandeurs d&apos;emploi de longue durée
+                  Télétravail &amp; postes au domicile (art. L1222-9)
                 </h3>
                 <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
-                  Accompagnement opérationnel pour lever les freins cognitifs, organisationnels et périphériques qui bloquent la reprise d&apos;activité : structuration du quotidien, gestion de la charge administrative et remobilisation concrète avant ou pendant l&apos;entrée en poste.
+                  Intervention directe au domicile des salariés volontaires pour réguler la charge de travail, clarifier la séparation vie professionnelle / vie personnelle et instaurer une hygiène numérique durable.
                 </p>
               </div>
               <p className="pt-3 border-t border-[var(--border)] text-xs font-medium text-[var(--text-primary)]">
-                Interlocuteurs : Structures d&apos;insertion, opérateurs de l&apos;emploi, collectivités et bénéficiaires.
+                Encadré B2B (art. L1222-9), sécurisé URSSAF · Plan d&apos;actions livré sous 48 h.
               </p>
             </div>
 
-            {/* Pôle 3 : Protocole Life-Reset */}
+            {/* Format 3 : Accompagnement & Ancrage */}
             <div className="p-7 rounded-2xl bg-[var(--surface)] border border-[var(--border)] space-y-3 flex flex-col justify-between">
               <div className="space-y-3">
                 <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#0B192C] dark:text-slate-300">
-                  Individuel · Protocole Life-Reset
+                  Format 03 · Transformation Mesurable
                 </span>
                 <h3 className="font-heading font-bold text-lg text-[var(--text-primary)]">
-                  Accompagnement Life-Reset (hors SAP)
+                  Accompagnement &amp; Ancrage (1 à 3 mois)
                 </h3>
                 <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
-                  Restructuration complète de l&apos;organisation personnelle, de l&apos;espace de travail et de la charge mentale pour les dirigeants, indépendants, salariés en télétravail et particuliers souhaitant retrouver clarté et autonomie durable.
+                  Déploiement sur mesure de la méthode opérationnelle C.O.M.E.S. auprès des équipes et managers, accompagnement des rituels de travail et re-mesure objective avant/après à J+90.
                 </p>
               </div>
               <p className="pt-3 border-t border-[var(--border)] text-xs font-medium text-[var(--text-primary)]">
-                Facturation directe transparente sur devis (hors Services à la Personne) · Démarche non clinique.
+                Suivi CODIR &amp; CSE anonymisé (RGPD n ≥ 5) · Éligible OETH −30 % HT.
               </p>
             </div>
           </div>
 
-          <p className="text-sm text-[var(--text-secondary)]">
-            Chaque accompagnement débute par un <strong>échange de diagnostic gratuit de 45 minutes</strong> ; la suite se décide librement sur devis (Intervention Pilote ou accompagnement 1 à 3 mois).
-          </p>
+          {/* Bandeau discret 1 ligne pour autres cadres sans diluer le Hero */}
+          <div className="px-5 py-3.5 rounded-xl bg-white dark:bg-white/[0.03] border border-[var(--border)] text-xs sm:text-sm text-[var(--text-secondary)]">
+            <strong className="text-[var(--text-primary)]">Autres cadres d&apos;intervention sur demande :</strong> ateliers collectifs pour structures d&apos;insertion &amp; accompagnement individuel de dirigeants/indépendants (hors SAP, démarche non clinique).
+          </div>
         </div>
       </section>
 
@@ -292,14 +293,14 @@ export default function SovereigntyCyberneticHero() {
         </div>
       </section>
 
-      {/* 4. LA MÉTHODE C.O.M.E.S. + PROTOCOLE LIFE-RESET + APERÇU OETH */}
+      {/* 4. DIAGNOSTIC STRUCTURÉ, MÉTHODE C.O.M.E.S. & LIVRABLES 48 H + OETH */}
       <section id="methode" className="max-w-[1040px] mx-auto px-5 sm:px-8 py-20 sm:py-28 space-y-12 border-b border-[var(--border)]">
-        <div className="space-y-3 max-w-[62ch]">
+        <div className="space-y-3 max-w-[66ch]">
           <h2 className="font-heading font-extrabold text-2xl sm:text-3xl text-[var(--text-primary)] tracking-tight">
-            Méthode propriétaire C.O.M.E.S. &amp; Protocole Life-Reset
+            Diagnostic structuré (Gollac, Karasek-Johnson &amp; UWES) et méthode opérationnelle C.O.M.E.S.
           </h2>
           <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
-            Cinq étapes d&apos;ingénierie organisationnelle pour les entreprises et les structures d&apos;insertion, complétées par le <strong>Protocole Life-Reset</strong> pour l&apos;accompagnement individuel et le télétravail.
+            Nos évaluations reposent sur les référentiels scientifiques reconnus en prévention des RPS (rapport Gollac, modèle Karasek-Johnson SUMER et engagement UWES), complétés par notre outil interne de suivi (Grille Score 24) et traduits en plan d&apos;actions opérationnel en 5 piliers.
           </p>
         </div>
 
@@ -319,14 +320,68 @@ export default function SovereigntyCyberneticHero() {
           ))}
         </div>
 
-        {/* Encadré sobre OETH (tableau barème réservé à /oeth) */}
+        {/* BLOC VISUEL SOBRE : CE QUE VOUS RECEVEZ SOUS 48 H */}
+        <div className="rounded-2xl bg-[#F8F7F4] dark:bg-white/[0.02] border border-[var(--border)] p-6 sm:p-8 space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div className="space-y-1.5 max-w-[62ch]">
+              <p className="text-[11px] font-mono font-bold uppercase tracking-[0.16em] text-[#0F5C45] dark:text-[#34D399]">
+                Livrable direction &amp; CSE
+              </p>
+              <h3 className="font-heading font-extrabold text-xl sm:text-2xl text-[var(--text-primary)] tracking-tight">
+                Ce que vous recevez sous 48 h
+              </h3>
+              <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
+                Un rapport de restitution anonyme (seuil RGPD n ≥ 5) directement exploitable en CODIR, partageable au CSE et annexable au DUERP.
+              </p>
+            </div>
+            <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400 shrink-0">
+              Extrait anonymisé du rapport de restitution (14 pages)
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <figure className="space-y-2.5">
+              <div className="relative aspect-[1190/1684] w-full rounded-xl overflow-hidden border border-slate-300 dark:border-white/15 bg-white shadow-sm">
+                <Image
+                  src="/images/livrable-codir-extrait.jpg"
+                  alt="Extrait anonymisé du rapport de restitution (14 pages) — Tableau de bord CODIR"
+                  fill
+                  sizes="(max-width: 768px) 100vw, 480px"
+                  className="object-contain bg-white"
+                />
+              </div>
+              <figcaption className="text-xs text-[var(--text-secondary)] flex items-center justify-between gap-2">
+                <strong className="text-[var(--text-primary)]">Tableau de bord CODIR (p. 3)</strong>
+                <span className="font-mono text-[11px] text-slate-500">Extrait anonymisé (14 p.)</span>
+              </figcaption>
+            </figure>
+
+            <figure className="space-y-2.5">
+              <div className="relative aspect-[1190/1684] w-full rounded-xl overflow-hidden border border-slate-300 dark:border-white/15 bg-white shadow-sm">
+                <Image
+                  src="/images/livrable-duerp-comes-extrait.jpg"
+                  alt="Extrait anonymisé du rapport de restitution (14 pages) — Plan d'actions DUERP C.O.M.E.S."
+                  fill
+                  sizes="(max-width: 768px) 100vw, 480px"
+                  className="object-contain bg-white"
+                />
+              </div>
+              <figcaption className="text-xs text-[var(--text-secondary)] flex items-center justify-between gap-2">
+                <strong className="text-[var(--text-primary)]">Plan d&apos;actions DUERP C.O.M.E.S. (p. 13)</strong>
+                <span className="font-mono text-[11px] text-slate-500">Extrait anonymisé (14 p.)</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        {/* Encadré sobre OETH sécurisé juridiquement */}
         <div className="rounded-2xl bg-[#0B192C] text-white p-8 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-          <div className="space-y-2 max-w-[62ch]">
+          <div className="space-y-2 max-w-[64ch]">
             <h3 className="font-heading font-bold text-xl text-white">
               Éligibilité OETH : 30 % du coût de main-d&apos;œuvre HT déductibles
             </h3>
             <p className="text-sm text-slate-300 leading-relaxed">
-              Pour les entreprises de 20 salariés et plus (art. D5212-22), les prestations intellectuelles de Briser les Frontières ouvrent droit à une déduction OETH jusqu&apos;à 30 % HT, avec facture ventilée et attestation DSN fournie.
+              Au titre des prestations éligibles visées par l&apos;article D5212-22 du Code du travail, les entreprises assujetties (≥ 20 salariés) bénéficient d&apos;une déduction égale à 30 % du coût de main-d&apos;œuvre HT, systématiquement accompagnée d&apos;une facture ventilée et de l&apos;attestation annuelle officielle exploitable en DSN d&apos;avril.
             </p>
           </div>
           <Link
@@ -339,7 +394,7 @@ export default function SovereigntyCyberneticHero() {
       </section>
 
       {/* 5. QUI INTERVIENT ? */}
-      <section id="intervenant" className="py-20 sm:py-28 bg-slate-50/70 dark:bg-white/[0.02] border-b border-[var(--border)]">
+      <section id="intervenant" className="py-20 sm:py-28 bg-[#F8F7F4] dark:bg-white/[0.02] border-b border-[var(--border)]">
         <div className="max-w-[1040px] mx-auto px-5 sm:px-8">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-center">
             <div className="md:col-span-4 flex justify-center md:justify-start">
@@ -359,13 +414,13 @@ export default function SovereigntyCyberneticHero() {
                 {SITE_CONFIG.founder} — Fondateur
               </h2>
               <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed max-w-[58ch]">
-                Plus de 20 ans en conduite de projets complexes et plus de 15 000 diagnostics de terrain réalisés. J&apos;interviens directement en entreprise, chez les salariés en télétravail et en accompagnement individuel, sans sous-traitance, dans une démarche 100 % organisationnelle et strictement non clinique (ni médecin, ni psychologue).
+                Plus de 20 ans de coordination terrain et plus de 15 000 visites et diagnostics réalisés. J&apos;interviens directement en entreprise et au domicile des salariés en télétravail, sans sous-traitance, dans une démarche 100 % organisationnelle et strictement non clinique (ni médecin, ni psychologue).
               </p>
               <div className="pt-1">
                 <a
                   href={SITE_CONFIG.brochurePdfPath}
                   download
-                  className="inline-flex items-center gap-2 text-sm font-semibold text-[#087B53] dark:text-[#E2BA6E] hover:underline"
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-[#0F5C45] dark:text-[#E2BA6E] hover:underline"
                 >
                   <span>Télécharger la brochure complète (6 pages · PDF)</span>
                   <span aria-hidden="true">↓</span>
@@ -376,19 +431,19 @@ export default function SovereigntyCyberneticHero() {
         </div>
       </section>
 
-      {/* 6. PASSAGE À L'ACTION UNIQUE (45 MINUTES GRATUIT) */}
+      {/* 6. PASSAGE À L'ACTION UNIQUE (15 MINUTES GRATUIT) */}
       <section id="contact" className="max-w-[1040px] mx-auto px-5 sm:px-8 py-20 sm:py-28 space-y-10">
         <div className="space-y-3 max-w-[60ch]">
           <h2 className="font-heading font-extrabold text-2xl sm:text-3xl text-[var(--text-primary)] tracking-tight">
-            Parlons de votre situation — 45 minutes, sans engagement.
+            Échange de cadrage gratuit (15 min) — sans engagement.
           </h2>
           <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
-            Choisissez un créneau pour un échange de diagnostic gratuit de 45 minutes (entreprise, télétravail, insertion ou Life-Reset) ou contactez-moi directement.
+            Choisissez un créneau de 15 minutes pour faire le point sur vos enjeux (équipe pilote, télétravail art. L1222-9, DUERP ou déduction OETH) ou contactez-moi directement.
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Agenda simplifié à 1 seul motif (45 min) */}
+          {/* Agenda dynamique sur les 3 prochains mois ouvrés */}
           <div className="lg:col-span-8">
             <AgendaDoctolib />
           </div>
@@ -400,7 +455,7 @@ export default function SovereigntyCyberneticHero() {
                 <p className="text-xs font-mono uppercase text-slate-500">Téléphone direct</p>
                 <a
                   href={SITE_CONFIG.phoneHref}
-                  className="font-heading font-bold text-lg text-[var(--text-primary)] hover:text-[#087B53] dark:hover:text-[#E2BA6E]"
+                  className="font-heading font-bold text-lg text-[var(--text-primary)] hover:text-[#0F5C45] dark:hover:text-[#E2BA6E]"
                 >
                   {SITE_CONFIG.phoneDisplay}
                 </a>
@@ -409,21 +464,21 @@ export default function SovereigntyCyberneticHero() {
                 <p className="text-xs font-mono uppercase text-slate-500">Email</p>
                 <a
                   href={`mailto:${SITE_CONFIG.email}`}
-                  className="font-semibold text-[var(--text-primary)] hover:text-[#087B53] dark:hover:text-[#E2BA6E] break-all"
+                  className="font-semibold text-[var(--text-primary)] hover:text-[#0F5C45] dark:hover:text-[#E2BA6E] break-all"
                 >
                   {SITE_CONFIG.email}
                 </a>
               </div>
               <div>
-                <p className="text-xs font-mono uppercase text-slate-500">Localisation</p>
-                <p className="text-[var(--text-secondary)]">Reims (Marne) · Grand Est &amp; France</p>
+                <p className="text-xs font-mono uppercase text-slate-500">Zone d&apos;intervention</p>
+                <p className="text-[var(--text-secondary)]">Reims (Marne) · Grand Est &amp; Île-de-France</p>
               </div>
 
               <div className="pt-3 border-t border-[var(--border)]">
                 <button
                   type="button"
                   onClick={() => setShowMiniForm((v) => !v)}
-                  className="text-xs font-semibold text-[#087B53] dark:text-[#E2BA6E] hover:underline cursor-pointer text-left"
+                  className="text-xs font-semibold text-[#0F5C45] dark:text-[#E2BA6E] hover:underline cursor-pointer text-left"
                 >
                   {showMiniForm
                     ? "Masquer le formulaire écrit"
@@ -435,7 +490,7 @@ export default function SovereigntyCyberneticHero() {
             {showMiniForm && (
               <div className="p-6 rounded-2xl bg-[var(--surface)] border border-[var(--border)]">
                 {sent ? (
-                  <p className="text-sm font-medium text-[#087B53] dark:text-[#34D399]">
+                  <p className="text-sm font-medium text-[#0F5C45] dark:text-[#34D399]">
                     Message envoyé. Je vous réponds sous 24 à 48 h ouvrées.
                   </p>
                 ) : (
@@ -445,37 +500,37 @@ export default function SovereigntyCyberneticHero() {
                       type="text"
                       value={nom}
                       onChange={(e) => setNom(e.target.value)}
-                      placeholder="Nom *"
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-white/20 bg-[var(--bg)] text-xs text-[var(--text-primary)] focus:outline-none focus:border-[#087B53]"
+                      placeholder="Nom & prénom *"
+                      className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-white/20 bg-[var(--bg)] text-xs text-[var(--text-primary)] focus:outline-none focus:border-[#0F5C45]"
                     />
                     <input
                       type="text"
                       value={entreprise}
                       onChange={(e) => setEntreprise(e.target.value)}
-                      placeholder="Entreprise / Structure / Particulier"
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-white/20 bg-[var(--bg)] text-xs text-[var(--text-primary)] focus:outline-none focus:border-[#087B53]"
+                      placeholder="Entreprise & fonction"
+                      className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-white/20 bg-[var(--bg)] text-xs text-[var(--text-primary)] focus:outline-none focus:border-[#0F5C45]"
                     />
                     <input
                       required
                       type="text"
                       value={contactInfo}
                       onChange={(e) => setContactInfo(e.target.value)}
-                      placeholder="Téléphone ou Email *"
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-white/20 bg-[var(--bg)] text-xs text-[var(--text-primary)] focus:outline-none focus:border-[#087B53]"
+                      placeholder="Téléphone ou Email professionnel *"
+                      className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-white/20 bg-[var(--bg)] text-xs text-[var(--text-primary)] focus:outline-none focus:border-[#0F5C45]"
                     />
                     <textarea
                       required
                       rows={3}
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
-                      placeholder="Votre situation (RPS, télétravail, insertion ou Life-Reset) *"
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-white/20 bg-[var(--bg)] text-xs text-[var(--text-primary)] focus:outline-none focus:border-[#087B53]"
+                      placeholder="Votre besoin (équipe pilote, télétravail, DUERP ou OETH) *"
+                      className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-white/20 bg-[var(--bg)] text-xs text-[var(--text-primary)] focus:outline-none focus:border-[#0F5C45]"
                     />
                     {formError && <p className="text-xs text-red-600">{formError}</p>}
                     <button
                       type="submit"
                       disabled={sending}
-                      className="w-full py-2.5 rounded-full bg-[#0B192C] hover:bg-[#087B53] dark:bg-white dark:text-[#0B192C] text-white text-xs font-heading font-bold transition-colors cursor-pointer disabled:opacity-50"
+                      className="w-full py-2.5 rounded-full bg-[#0B192C] hover:bg-[#0F5C45] dark:bg-white dark:text-[#0B192C] text-white text-xs font-heading font-bold transition-colors cursor-pointer disabled:opacity-50"
                     >
                       {sending ? "Envoi..." : "Envoyer"}
                     </button>

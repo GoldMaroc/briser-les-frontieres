@@ -45,22 +45,20 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   title: {
-    default: "Briser les Frontières — Prévention RPS, Organisation & Éligibilité OETH | Mounir Byar",
+    default: "Briser les Frontières — Prévention RPS PME/ETI, Télétravail & DUERP | Mounir Byar",
     template: "%s | Briser les Frontières",
   },
   description:
-    "Prévention des RPS (DUERP), ergonomie du télétravail chez les salariés (art. L1222-9), accompagnement des demandeurs d'emploi de longue durée et Protocole Life-Reset. Méthode propriétaire C.O.M.E.S. · Éligibilité OETH 30 % HT (art. D5212-22) · Reims, Grand Est & France.",
+    "Réduisez la surcharge mentale et l'absentéisme en PME/ETI (20 à 250 salariés). Diagnostic terrain sur site et en télétravail (art. L1222-9) selon Gollac, Karasek & UWES. Livrable DUERP sous 48 h · Éligible OETH −30 % HT (art. D5212-22) · Reims, Grand Est & Île-de-France.",
   keywords: [
-    "prévention RPS PME",
+    "prévention RPS PME ETI",
+    "réduction surcharge mentale entreprise",
     "télétravail domicile salariés L1222-9",
-    "demandeurs d'emploi de longue durée",
-    "Protocole Life-Reset",
-    "surcharge mentale entreprise",
-    "DUERP L4121-1",
-    "méthode C.O.M.E.S.",
-    "Grille Score 24",
+    "diagnostic Gollac Karasek UWES",
+    "livrable DUERP 48h L4121-1",
+    "méthode opérationnelle C.O.M.E.S.",
     "déduction OETH article D5212-22",
-    "Reims Marne Grand Est",
+    "Reims Grand Est Île-de-France",
     "Mounir Byar",
   ],
   authors: [{ name: "Mounir Byar" }],
@@ -69,9 +67,9 @@ export const metadata: Metadata = {
     locale: "fr_FR",
     url: "https://briserlesfrontieres.fr",
     siteName: "Briser les Frontières",
-    title: "Briser les Frontières — Prévention RPS, Télétravail, Insertion & Life-Reset",
+    title: "Briser les Frontières — Prévention RPS PME/ETI, Télétravail & DUERP (48 h)",
     description:
-      "Prévention des RPS (DUERP), intervention télétravail au domicile des salariés (art. L1222-9), accompagnement des demandeurs d'emploi de longue durée et Protocole Life-Reset (hors SAP). Échange de diagnostic gratuit de 45 min · Éligibilité OETH 30 % HT.",
+      "Diagnostic terrain sur site et en télétravail (art. L1222-9) basé sur Gollac, Karasek et UWES pour PME/ETI (20 à 250 salariés). Plan d'actions DUERP sous 48 h · Échange de cadrage gratuit (15 min) · Éligible OETH −30 % HT.",
     images: [
       {
         url: "/og-briser-les-frontieres.jpg",
@@ -83,9 +81,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Briser les Frontières — Prévention RPS, Télétravail, Insertion & Life-Reset",
+    title: "Briser les Frontières — Prévention RPS PME/ETI, Télétravail & DUERP",
     description:
-      "Prévention RPS (DUERP), télétravail au domicile (art. L1222-9), demandeurs d'emploi de longue durée et Protocole Life-Reset. Échange de diagnostic gratuit 45 min · OETH 30 % HT.",
+      "Diagnostic terrain sur site et télétravail (art. L1222-9) · Référentiels Gollac, Karasek & UWES · Livrable DUERP sous 48 h · Éligible OETH −30 % HT · Reims, Grand Est & Île-de-France.",
     images: ["/og-briser-les-frontieres.jpg"],
   },
   icons: {
@@ -141,7 +139,7 @@ export default function RootLayout({
                 "jobTitle": "Fondateur de Briser les Frontières",
               },
               "description":
-                "Prévention des RPS (DUERP art. L4121-1 à L4121-3), intervention télétravail au domicile des salariés (art. L1222-9), accompagnement des demandeurs d'emploi de longue durée et Protocole Life-Reset (facturation directe hors SAP). Méthode propriétaire C.O.M.E.S., Grille Score 24, échange de diagnostic gratuit de 45 min et éligibilité OETH 30 % HT (art. D5212-22) — Reims, Grand Est & France.",
+                "Prévention des RPS et réduction de la surcharge mentale pour PME & ETI (20 à 250 salariés) : diagnostic terrain sur site et en télétravail (art. L1222-9) basé sur les référentiels Gollac, Karasek-Johnson et UWES, méthode opérationnelle C.O.M.E.S., livrable DUERP sous 48 h et éligibilité OETH 30 % HT (art. D5212-22) — Reims, Grand Est & Île-de-France.",
             }),
           }}
         />

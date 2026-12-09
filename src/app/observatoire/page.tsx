@@ -11,7 +11,7 @@ import Fig06Dumbbell from "@/components/observatoire/Fig06Dumbbell";
 export const metadata: Metadata = {
   title: "Observatoire Cognitif & Santé au Travail — Données 2024–2026",
   description:
-    "Données publiques sourcées sur la surcharge mentale, l'absentéisme, l'attention et la santé psychologique en entreprise (Malakoff Humanis, Empreinte Humaine, DARES, Pr Gloria Mark) et mécanique Grille Score 24 / Méthode C.O.M.E.S.",
+    "Données publiques sourcées sur la surcharge mentale, l'absentéisme, l'attention et la santé psychologique en PME/ETI (Malakoff Humanis, Empreinte Humaine, DARES, Pr Gloria Mark) et diagnostic structuré (Gollac, Karasek-Johnson, UWES & méthode C.O.M.E.S.).",
 };
 
 const KPI_TONE_COLORS = {
@@ -40,7 +40,7 @@ export default function ObservatoirePage() {
             </h1>
 
             <p className="text-sm sm:text-base text-[#475569] leading-relaxed max-w-[66ch]">
-              Briser les Frontières s&apos;appuie exclusivement sur des données de santé publique, d&apos;absentéisme et de neurosciences cognitives vérifiées pour fonder un diagnostic opérationnel mesurable (<strong>Grille Score 24</strong>), dans une démarche 100 % organisationnelle et non clinique.
+              Briser les Frontières s&apos;appuie exclusivement sur des données de santé publique, d&apos;absentéisme et de neurosciences cognitives vérifiées pour fonder un <strong>diagnostic structuré (référentiels Gollac, Karasek-Johnson &amp; UWES) et la méthode opérationnelle C.O.M.E.S.</strong> (complétés par notre outil interne Grille Score 24), dans une démarche 100 % organisationnelle et non clinique.
             </p>
           </div>
 
@@ -89,13 +89,13 @@ export default function ObservatoirePage() {
         <div className="bg-[#0B192C] text-white p-8 sm:p-12 border border-[#0B192C] flex flex-col lg:flex-row lg:items-center justify-between gap-8">
           <div className="space-y-3 max-w-[60ch]">
             <p className="text-[11px] font-mono uppercase tracking-[0.16em] text-[#B88A65] font-bold">
-              DIAGNOSTIC TERRAIN · GRILLE SCORE 24
+              DIAGNOSTIC STRUCTURÉ · GOLLAC, KARASEK-JOHNSON &amp; UWES
             </p>
             <h2 className="font-heading font-extrabold text-2xl sm:text-3xl tracking-tight leading-tight text-white">
-              Mesurez la réalité de votre propre équipe avec la Grille Score 24.
+              Mesurez objectivement la réalité de votre propre équipe sous 48 h.
             </h2>
             <p className="text-sm text-slate-300 leading-relaxed">
-              Les moyennes nationales donnent le contexte ; seule une mesure terrain révèle vos frictions exactes. Démarrez par un échange de diagnostic gratuit de 45 minutes (éligibilité OETH 30 % HT sur les prestations intellectuelles de Briser les Frontières, art. D5212-22).
+              Les moyennes nationales donnent le contexte ; seul un diagnostic structuré (référentiels Gollac, Karasek-Johnson &amp; UWES, méthode opérationnelle C.O.M.E.S.) révèle vos frictions exactes. Démarrez par un échange de cadrage gratuit de 15 minutes (éligibilité OETH 30 % HT au titre de l&apos;art. D5212-22).
             </p>
           </div>
 
@@ -104,7 +104,7 @@ export default function ObservatoirePage() {
               href="/#contact"
               className="inline-flex items-center justify-center px-6 py-3.5 bg-[#0F5C45] hover:bg-[#0B4937] text-white text-xs sm:text-sm font-heading font-bold tracking-wide transition-colors whitespace-nowrap"
             >
-              Réserver un échange gratuit (45 min)
+              Échange de cadrage gratuit (15 min)
             </Link>
             <Link
               href="/oeth#simulateur"

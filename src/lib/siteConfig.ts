@@ -13,7 +13,7 @@ export const SITE_CONFIG = {
   founder: "Mounir Byar",
   siren: "513 852 020",
   address: "1 Rue Charles Marq, 51100 Reims",
-  zone: "Reims, Marne, Grand Est & France entière",
+  zone: "Reims, Grand Est & Île-de-France",
   phoneDisplay: "06 15 17 77 02",
   phoneHref: "tel:+33615177702",
   email: "contact@briserlesfrontieres.fr",
@@ -55,7 +55,7 @@ export const OETH_BRACKETS = [
  * Formulation financière neutre, exacte et non stigmatisante (blocs OETH / DAF).
  */
 export const OETH_ELIGIBILITY_STATEMENT =
-  "Éligibilité OETH (art. D5212-22 du Code du travail) : les prestations intellectuelles de Briser les Frontières ouvrent droit, pour les entreprises assujetties (≥ 20 ETP), à une déduction égale à 30 % du coût de main-d'œuvre HT (plafonnée à 50 % de la contribution brute si le taux d'emploi direct est < 3 %, ou 75 % s'il est ≥ 3 %). Facture ventilée (part main-d'œuvre) et attestation annuelle fournies pour votre DSN d'avril.";
+  "Transparence réglementaire OETH (art. D5212-22 du Code du travail) : les prestations intellectuelles éligibles réalisées par Briser les Frontières ouvrent droit, pour les entreprises assujetties (≥ 20 ETP), à une déduction légale égale à 30 % du coût de main-d'œuvre HT (plafonnée à 50 % de la contribution brute si le taux d'emploi direct est < 3 %, ou 75 % s'il est ≥ 3 %). Chaque mission s'accompagne systématiquement d'une facture ventilée (part main-d'œuvre) et de l'attestation annuelle officielle exploitable en DSN d'avril.";
 
 export function formatEuros(val: number): string {
   return new Intl.NumberFormat("fr-FR", {

@@ -69,9 +69,9 @@ export default function Header() {
         <div className="hidden md:flex items-center shrink-0">
           <Link
             href="/#contact"
-            className="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-[#0B192C] hover:bg-[#087B53] dark:bg-white dark:text-[#0B192C] dark:hover:bg-slate-200 text-white text-[12px] font-heading font-bold tracking-wide transition-colors whitespace-nowrap"
+            className="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-[#0B192C] hover:bg-[#0F5C45] dark:bg-white dark:text-[#0B192C] dark:hover:bg-slate-200 text-white text-[12px] font-heading font-bold tracking-wide transition-colors whitespace-nowrap"
           >
-            Échange gratuit 45 min
+            Échange de cadrage gratuit (15 min)
           </Link>
         </div>
 
@@ -114,7 +114,7 @@ export default function Header() {
                 onClick={() => setMobileMenuOpen(false)}
                 className="mt-2 inline-flex items-center justify-center px-5 py-3 rounded-full bg-[#0B192C] dark:bg-white dark:text-[#0B192C] text-white text-xs font-heading font-bold tracking-wide"
               >
-                Échange gratuit 45 min
+                Échange de cadrage gratuit (15 min)
               </Link>
             </div>
           </motion.div>

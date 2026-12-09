@@ -230,17 +230,17 @@ export default function OethSimulator({ compact = false }: { compact?: boolean }
           <div className="pt-2 flex flex-col sm:flex-row gap-3">
             <Link
               href="/#contact"
-              className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-slate-900 hover:bg-[#087B53] dark:bg-[#E2BA6E] dark:hover:bg-[#F3D28A] text-white dark:text-[#0A1128] text-xs font-heading font-bold uppercase tracking-wider transition-all shadow-sm"
+              className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-slate-900 hover:bg-[#0F5C45] dark:bg-[#E2BA6E] dark:hover:bg-[#F3D28A] text-white dark:text-[#0A1128] text-xs font-heading font-bold uppercase tracking-wider transition-all shadow-sm"
             >
-              <span>Échange de diagnostic gratuit (45 min)</span>
+              <span>Échange de cadrage gratuit (15 min)</span>
               <ArrowIcon className="w-3.5 h-3.5" />
             </Link>
           </div>
         </div>
       </div>
 
-      <div className="px-6 py-3 bg-slate-100/80 dark:bg-white/[0.03] border-t border-slate-200 dark:border-white/10 text-[11px] font-mono text-slate-600 dark:text-slate-400">
-        Simulation indicative basée sur les règles OETH en vigueur (SMIC horaire {SMIC_HORAIRE_BRUT.toFixed(2).replace(".", ",")} € · fin de l&apos;écrêtement OETH au 1er janvier 2025, calcul sans amortisseur depuis la DOETH 2025 / DSN d&apos;avril, échéances des 5 ou 15 mai). Briser les Frontières intègre ces leviers OETH dans le cadrage des entreprises éligibles.
+      <div className="px-6 py-3.5 bg-slate-100/80 dark:bg-white/[0.03] border-t border-slate-200 dark:border-white/10 text-[11px] font-mono text-slate-600 dark:text-slate-400 leading-relaxed">
+        Fondement réglementaire : la déduction de 30 % du coût de main-d&apos;œuvre HT s&apos;applique au titre des prestations éligibles visées par l&apos;article D5212-22 du Code du travail (SMIC horaire {SMIC_HORAIRE_BRUT.toFixed(2).replace(".", ",")} € · fin de l&apos;écrêtement OETH au 1er janvier 2025). Chaque intervention est systématiquement accompagnée de la facture ventilée (part main-d&apos;œuvre) et de l&apos;attestation annuelle officielle exploitable lors de votre DSN d&apos;avril (échéances des 5 ou 15 mai).
       </div>
     </div>
   );

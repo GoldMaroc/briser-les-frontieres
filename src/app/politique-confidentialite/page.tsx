@@ -42,7 +42,7 @@ export default function PolitiqueConfidentialitePage() {
             2. Données collectées et finalités
           </h2>
           <p>
-            Les données recueillies via le formulaire de contact et la prise de rendez-vous (nom, prénom, fonction, entreprise, email, téléphone, message) sont utilisées exclusivement pour organiser votre échange de diagnostic gratuit de 45 minutes et préparer un éventuel devis.
+            Les données recueillies via le formulaire de contact et la prise de rendez-vous (nom, prénom, fonction, entreprise, email, téléphone, message) sont utilisées exclusivement pour organiser votre échange de cadrage gratuit de 15 minutes et préparer un éventuel devis.
           </p>
           <p>
             Lors d&apos;une Intervention Pilote ou d&apos;un accompagnement C.O.M.E.S., les échanges individuels restent strictement confidentiels : la direction reçoit exclusivement des{" "}
