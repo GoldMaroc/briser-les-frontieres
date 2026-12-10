@@ -44,26 +44,31 @@ const COMPARISON_ROWS = [
 
 const COMES_STEPS = [
   {
+    slug: "clarifier",
     letter: "C",
     title: "Clarifier",
     desc: "Identifier les priorités réelles, les interruptions récurrentes et les zones de flou.",
   },
   {
+    slug: "organiser",
     letter: "O",
     title: "Organiser",
     desc: "Structurer les flux de travail, les plages de concentration et le poste en télétravail.",
   },
   {
+    slug: "maitriser",
     letter: "M",
     title: "Maîtriser",
     desc: "Poser des règles simples sur les messageries, les urgences et les réunions.",
   },
   {
+    slug: "energiser",
     letter: "É",
     title: "Énergiser",
     desc: "Rééquilibrer les rythmes opérationnels et l'environnement au poste pour limiter l'usure.",
   },
   {
+    slug: "stabiliser",
     letter: "S",
     title: "Stabiliser",
     desc: "Ancrer des repères autonomes et re-mesurer les écarts à J+90 (référentiels Gollac/Karasek & Grille Score 24).",
@@ -327,18 +332,40 @@ export default function SovereigntyCyberneticHero() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
           {COMES_STEPS.map((step) => (
-            <div key={step.letter} className="p-5 rounded-xl bg-[var(--surface)] border border-[var(--border)] space-y-2.5">
-              <div className="w-9 h-9 rounded-lg bg-[#0B192C] text-[#E2BA6E] font-heading font-extrabold text-base flex items-center justify-center">
-                {step.letter}
+            <Link
+              key={step.slug}
+              href={`/methode/${step.slug}`}
+              className="group p-5 rounded-xl bg-[var(--surface)] border border-[var(--border)] hover:border-[#0F5C45] hover:shadow-md transition-all flex flex-col justify-between space-y-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F5C45]"
+            >
+              <div className="space-y-2.5">
+                <div className="w-9 h-9 rounded-lg bg-[#0B192C] group-hover:bg-[#0F5C45] text-[#E2BA6E] group-hover:text-white font-heading font-extrabold text-base flex items-center justify-center transition-colors">
+                  {step.letter}
+                </div>
+                <h3 className="font-heading font-bold text-base text-[var(--text-primary)] group-hover:text-[#0F5C45] dark:group-hover:text-[#E2BA6E] transition-colors">
+                  {step.title}
+                </h3>
+                <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
+                  {step.desc}
+                </p>
               </div>
-              <h3 className="font-heading font-bold text-base text-[var(--text-primary)]">
-                {step.title}
-              </h3>
-              <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
-                {step.desc}
-              </p>
-            </div>
+              <span className="inline-flex items-center gap-1 text-[11px] font-heading font-bold text-[#0F5C45] dark:text-[#E2BA6E] pt-1">
+                <span>Voir la page complète</span>
+                <span aria-hidden="true" className="group-hover:translate-x-0.5 transition-transform">→</span>
+              </span>
+            </Link>
           ))}
+        </div>
+
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <p className="text-xs text-[var(--text-secondary)]">
+            Cliquez sur un pilier pour consulter ses données vérifiées (2024–2026), son graphique et son protocole terrain.
+          </p>
+          <Link
+            href="/methode"
+            className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#087B53] dark:text-[#E2BA6E] hover:underline"
+          >
+            <span>Découvrir la vue complète C.O.M.E.S. →</span>
+          </Link>
         </div>
 
         {/* BLOC VISUEL SOBRE : CE QUE VOUS RECEVEZ SOUS 48 H */}

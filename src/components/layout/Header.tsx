@@ -48,7 +48,9 @@ export default function Header() {
         {/* 2. TROIS LIENS AU CENTRE */}
         <nav aria-label="Navigation principale" className="hidden md:flex items-center gap-8">
           {navSteps.map((step) => {
-            const isActive = pathname === step.href;
+            const isActive =
+              pathname === step.href ||
+              (step.href === "/#methode" && pathname?.startsWith("/methode"));
             return (
               <Link
                 key={step.href}
